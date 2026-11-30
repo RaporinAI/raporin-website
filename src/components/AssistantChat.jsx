@@ -21,6 +21,7 @@ const ACTION_LINKS = {
   INDIR: "/hesabim", // uygulama Hesabım > Genel bakış'tan indirilir (giriş gerekir)
   KAYIT: "/kayit",
   HESABIM: "/hesabim",
+  SIFRE: "/sifremi-unuttum",
 };
 
 const MAX_CHARS = 500;
@@ -66,7 +67,7 @@ const TEXT = {
       disabled: "Asistan şu an kapalı. Destek ekibimiz WhatsApp'tan yardımcı olabilir.",
       unavailable: "Şu an cevap veremiyorum. Biraz sonra tekrar deneyin ya da destek ekibimize yazın.",
     },
-    actions: { PAKETLER: "Paketleri gör", INDIR: "Uygulamayı indir", KAYIT: "Ücretsiz kayıt ol", HESABIM: "Hesabıma git" },
+    actions: { PAKETLER: "Paketleri gör", INDIR: "Uygulamayı indir", KAYIT: "Ücretsiz kayıt ol", HESABIM: "Hesabıma git", SIFRE: "Şifremi sıfırla" },
   },
   en: {
     launcher: "Ask RaporinAI Assistant",
@@ -105,7 +106,7 @@ const TEXT = {
       disabled: "The assistant is offline. Our support team can help on WhatsApp.",
       unavailable: "I can't answer right now. Try again shortly or contact our support team.",
     },
-    actions: { PAKETLER: "See plans", INDIR: "Download the app", KAYIT: "Sign up free", HESABIM: "Go to my account" },
+    actions: { PAKETLER: "See plans", INDIR: "Download the app", KAYIT: "Sign up free", HESABIM: "Go to my account", SIFRE: "Reset password" },
   },
 };
 
