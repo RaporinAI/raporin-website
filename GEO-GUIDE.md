@@ -35,6 +35,8 @@ Yapılandırılmış verinin sayfadaki içerikle uyuşması gerekir; işaretleme
 
 Bu gözlem bütün AI arama botlarının engellendiğini kanıtlamaz. Örneğin canlı çıktıda OAI-SearchBot, Claude-SearchBot ve PerplexityBot için uygulamanın açık izinleri var. Google eşit özgüllükte izin/engel çatışmasında daha az kısıtlayıcı kuralı kullanır; tüm botların davranışını buna dayanarak varsaymamalıyız. [Google robots.txt yorumu](https://developers.google.com/crawling/docs/robots-txt/robots-txt-spec).
 
+**13 Aralık 2026 güncellemesi:** Cloudflare > Security > Settings > AI Crawler and Agent access policies'te Training "Disallow" → "Allow", Agents "Block on pages with ads" → "Allow" yapıldı (Search zaten Allow; Bot Preference Sync açık). Canlı robots.txt'deki Cloudflare yönetilen bloğu ve `Disallow: /` satırları kalktı; artık yalnızca uygulamanın `robots.js` kuralları var. Aşağıdaki adımlar bu nedenle tamamlandı.
+
 Yayın sorumlusunun yapacağı işlem:
 
 1. Cloudflare’da `raporin.com` alanının bot ayarlarını inceleyin. Managed robots içeriği ile uygulamanın kurallarını tek, tutarlı politika haline getirin. Yönetilen blok kapatılacaksa mevcut eğitim tercihini uygulama tarafında ayrıca koruyun; görünürlük için eğitim izni şart varsayılmamalıdır.
