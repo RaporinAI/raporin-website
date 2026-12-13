@@ -6,6 +6,7 @@ const baseUrl = "https://raporin.com";
 // Statik sayfalar. Yeni bir sayfa eklendiğinde buraya da eklenmelidir.
 const staticRoutes = [
   { path: "", changeFrequency: "weekly", priority: 1 },
+  { path: "/fiyatlandirma", changeFrequency: "weekly", priority: 0.9 },
   { path: "/kayit", changeFrequency: "monthly", priority: 0.9 },
   { path: "/hakkimizda", changeFrequency: "monthly", priority: 0.8 },
   { path: "/blog", changeFrequency: "weekly", priority: 0.8 },

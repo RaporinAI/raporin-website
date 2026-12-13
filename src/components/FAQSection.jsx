@@ -5,10 +5,9 @@ import { motion } from "framer-motion";
 import { FaChevronDown, FaQuestionCircle } from "react-icons/fa";
 import { homeFaqs } from "../lib/homeFaqs";
 
-export default function FAQSection() {
+export default function FAQSection({ faqs = homeFaqs }) {
   const [openIndex, setOpenIndex] = useState(null);
 
-  const faqs = homeFaqs;
 
   const toggleFAQ = (categoryIndex, questionIndex) => {
     const index = `${categoryIndex}-${questionIndex}`;

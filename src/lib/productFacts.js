@@ -1,66 +1,77 @@
-import { PRICING_PLANS } from "./pricingPlans";
-
 export const SITE_URL = "https://raporin.com";
 
-// SoftwareApplication ve llms.txt için kamuya açık ürün bilgileri.
+// Ana sayfa, llms.txt ve şemada aynı sayı yazar; güncellenince tek yerden değişir.
+export const PHARMACY_COUNT = "1.300+";
+
+// SoftwareApplication, llms.txt ve web asistanı için kamuya açık ürün bilgileri. Fiyat rakamları burada yazmaz:
+// admin paneldeki katalogdan pricingFacts ile üretilir.
 export const product = {
   name: "RaporinAI",
-  description: "RaporinAI, Türkiye’deki eczaneler için yapay zeka destekli bir reçete ve rapor kontrol programıdır. Medula’dan reçete aktarımı, PDF ile tekil rapor kontrolü, toplu analiz ve reçete–rapor doz karşılaştırması sunar; SUT kriterlerine göre değerlendirme sonuçlarını gösterir.",
+  description: "RaporinAI, Türkiye’deki eczaneler için yapay zeka destekli bir reçete ve rapor kontrol programıdır. Medula’dan reçete aktarımı, PDF ile tekil rapor kontrolü, toplu analiz, canlı takip ve reçete–rapor doz karşılaştırması sunar; SUT kriterlerine göre değerlendirme sonuçlarını gerekçesiyle gösterir.",
   limitation: "RaporinAI eczacının kontrol sürecini destekler. Analiz sonuçları eczacı tarafından değerlendirilmelidir; SGK ödeme onayı veya kesintisizlik garantisi vermez.",
   facts: [
     { label: "Kimler için?", value: "Türkiye’deki eczacılar ve eczane ekipleri" },
-    { label: "Platform", value: "Windows masaüstü uygulaması" },
+    { label: "Kullanım", value: `${PHARMACY_COUNT} eczane RaporinAI kullanıyor` },
+    { label: "Platform", value: "Windows 10/11 masaüstü uygulaması; eczane otomasyon programınızdan bağımsız çalışır" },
     { label: "Veri aktarımı", value: "Medula’dan reçete aktarımı veya PDF rapor yükleme" },
     { label: "Kontrol kapsamı", value: "SUT kriterleri, rapor koşulları ve reçete–rapor doz uyumu" },
-    { label: "Çalışma biçimi", value: "Tekil ilaç analizi ve fatura dönemindeki raporlu ilaçların toplu analizi" },
-    { label: "Ücret", value: "Aylık veya yıllık abonelik paketleri; hesap oluşturmak ücretsizdir ve kredi kartı gerekmez." },
+    { label: "Çalışma biçimi", value: "Tekil ilaç analizi, fatura dönemindeki raporlu ilaçların toplu analizi ve kaydedilen reçetelerin canlı takibi" },
+    { label: "Ücret", value: "Yıllık ve aylık abonelik paketleri; öne çıkan paket reçete sınırı olmayan Sınırsız yıllık pakettir. Güncel fiyatlar: https://raporin.com/fiyatlandirma" },
+    { label: "Veri güvenliği", value: "Analizler hasta kimliğinden bağımsız (anonim) yapılır; hasta TC kimlik numarası, adı soyadı ve rapor numarası sunuculara gönderilmez ve saklanmaz. Veriler Türkiye’de saklanır." },
   ],
   features: [
     "Medula’dan reçete aktarımı",
     "PDF ile tekil rapor kontrolü",
     "Fatura dönemindeki raporlu ilaçların toplu analizi",
+    "Kaydedilen reçetelerin canlı takibi",
     "Reçete–rapor doz karşılaştırması",
     "SUT kriterlerine göre açıklamalı analiz sonuçları",
+    "Hasta kimliğinden bağımsız (anonim) analiz",
+    "Verilerin Türkiye’de saklanması",
   ],
 };
 
-export const softwareSchema = {
-  "@type": "SoftwareApplication",
-  "@id": `${SITE_URL}/#software`,
-  name: product.name,
-  url: SITE_URL,
-  description: product.description,
-  applicationCategory: "BusinessApplication",
-  applicationSubCategory: "Eczane reçete ve rapor kontrol programı",
-  operatingSystem: "Windows",
-  inLanguage: "tr-TR",
-  audience: { "@type": "Audience", audienceType: "Eczacılar ve eczane ekipleri" },
-  publisher: { "@id": `${SITE_URL}/#organization` },
-  screenshot: `${SITE_URL}/screens/toplu-analiz.png`,
-  featureList: product.features,
-  offers: monthlyOffers(),
-};
-
 /**
- * Aylık paket fiyat aralığı (KDV hariç, sitede gösterildiği gibi). Fiyatlar admin panelden
- * değiştirildiğinde pricingPlans.js de güncellenmeli; şemadaki fiyat sayfadakiyle çelişmemeli.
+ * KVKK ve güvenlik vurguları (llms.txt; ana sayfada Öne Çıkan Özellikler'deki KVKK kartı aynı iddiaları kısaca yazar). Her cümlenin teknik
+ * karşılığı vardır; kanıtı olmayan bir iddia (ör. "veri hiçbir zaman yurt dışına çıkmaz") eklenmez:
+ * yapay zeka modeli Frankfurt'ta çalışır, oraya yalnızca kimlik bilgisi içermeyen veri gider.
  */
-function monthlyOffers() {
-  const prices = PRICING_PLANS.map((plan) => plan.monthly.price);
+export const securityFacts = [
+  {
+    title: "Analizler anonim yapılır",
+    body: "Analiz hastadan bağımsızdır: hasta TC kimlik numarası, adı soyadı ve rapor numarası sunucularımıza gönderilmez ve saklanmaz.",
+  },
+  {
+    title: "Veriler Türkiye'de saklanır",
+    body: "Eczane hesabınız, reçete ve analiz kayıtlarınız Türkiye'deki sunucularda saklanır.",
+  },
+  {
+    title: "Medula şifreniz sizde kalır",
+    body: "Medula'ya giriş, uygulamanın içindeki tarayıcıdan sizin tarafınızdan yapılır; Medula şifreniz sunucularımıza gönderilmez.",
+  },
+  {
+    title: "KVKK'ya uygun işleme",
+    body: "Kişisel veriler 6698 sayılı KVKK kapsamında, yalnızca hizmetin gerektirdiği ölçüde işlenir.",
+    link: { href: "/kvkk/eczaneler-icin-aydinlatma-metni", label: "Eczaneler için aydınlatma metni" },
+  },
+];
+
+/** SoftwareApplication şeması; `offers` güncel katalogdan (pricingFacts) gelir, yoksa basılmaz. */
+export function buildSoftwareSchema({ description, offers }) {
   return {
-    "@type": "AggregateOffer",
-    priceCurrency: "TRY",
-    lowPrice: Math.min(...prices),
-    highPrice: Math.max(...prices),
-    offerCount: prices.length,
-    priceSpecification: {
-      "@type": "UnitPriceSpecification",
-      priceCurrency: "TRY",
-      price: Math.min(...prices),
-      unitCode: "MON",
-      valueAddedTaxIncluded: false,
-    },
-    description: "Aylık ve yıllık abonelik paketleri (KDV hariç). Hesap oluşturmak ücretsizdir.",
-    url: `${SITE_URL}/#fiyatlandirma`,
+    "@type": "SoftwareApplication",
+    "@id": `${SITE_URL}/#software`,
+    name: product.name,
+    url: SITE_URL,
+    description: description ?? product.description,
+    applicationCategory: "BusinessApplication",
+    applicationSubCategory: "Eczane reçete ve rapor kontrol programı",
+    operatingSystem: "Windows",
+    inLanguage: "tr-TR",
+    audience: { "@type": "Audience", audienceType: "Eczacılar ve eczane ekipleri" },
+    publisher: { "@id": `${SITE_URL}/#organization` },
+    screenshot: `${SITE_URL}/screens/toplu-analiz.png`,
+    featureList: product.features,
+    ...(offers ? { offers } : {}),
   };
 }

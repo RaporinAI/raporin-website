@@ -3,6 +3,8 @@ import Link from "next/link";
 import { solutionPages } from "../lib/solutionPages";
 import Footer from "./Footer";
 import ProductSchema from "./ProductSchema";
+import { getPublicCatalog } from "../lib/billing/publicCatalog";
+import { pricingFacts } from "../lib/billing/pricingFacts";
 
 const BASE_URL = "https://raporin.com";
 
@@ -30,7 +32,7 @@ export function buildSolutionMetadata(page) {
   };
 }
 
-function StructuredData({ page }) {
+function StructuredData({ page, faq: faqItems }) {
   const url = `${BASE_URL}/${page.slug}`;
 
   const breadcrumb = {
@@ -45,7 +47,7 @@ function StructuredData({ page }) {
   const faq = {
     "@context": "https://schema.org",
     "@type": "FAQPage",
-    mainEntity: page.faq.map((item) => ({
+    mainEntity: faqItems.map((item) => ({
       "@type": "Question",
       name: item.q,
       acceptedAnswer: { "@type": "Answer", text: item.a },
@@ -60,13 +62,17 @@ function StructuredData({ page }) {
   );
 }
 
-export default function SolutionPage({ page }) {
+// Sayfa dosyaları `revalidate = 300` verir: fiyat cevabı ve şema admin paneldeki güncel katalogla üretilir.
+export default async function SolutionPage({ page }) {
   const related = page.related.map((slug) => solutionPages[slug]).filter(Boolean);
+  const catalog = await getPublicCatalog();
+  const facts = pricingFacts(catalog);
+  const faq = page.faq.map((item) => (item.pricing ? { ...item, a: facts.summary } : item));
 
   return (
     <>
-      <StructuredData page={page} />
-      {page.productSchema && <ProductSchema description={page.lead} />}
+      <StructuredData page={page} faq={faq} />
+      {page.productSchema && <ProductSchema catalog={catalog} description={page.lead} />}
 
       <main className="bg-white pt-28 pb-20">
         <article className="mx-auto max-w-3xl px-6">
@@ -129,19 +135,26 @@ export default function SolutionPage({ page }) {
               Windows masaüstü uygulamasını indirin, Medula&apos;ya bağlanın ve dönemin
               tamamını tek tıkla analiz edin.
             </p>
+            <p className="mx-auto mt-3 max-w-md text-sm leading-relaxed text-gray-600">{facts.welcome}</p>
             <Link
               href="/kayit"
               className="mt-6 inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-[#17C6A3] to-[#0F918B] px-8 py-3.5 font-semibold text-white shadow-lg transition-all duration-300 hover:-translate-y-0.5 hover:shadow-xl"
             >
               Ücretsiz başlayın
             </Link>
+            <p className="mx-auto mt-6 max-w-lg border-t border-teal-100 pt-5 text-sm leading-relaxed text-gray-700">
+              {facts.headline}{" "}
+              <Link href="/fiyatlandirma" className="font-semibold text-[#0F918B] hover:underline">
+                Tüm fiyatlar
+              </Link>
+            </p>
           </div>
 
           {/* SSS */}
           <section className="mt-14">
             <h2 className="text-2xl font-bold tracking-tight text-gray-900">Sıkça Sorulan Sorular</h2>
             <dl className="mt-6 divide-y divide-gray-100 border-y border-gray-100">
-              {page.faq.map((item) => (
+              {faq.map((item) => (
                 <div key={item.q} className="py-5">
                   <dt className="font-semibold text-gray-900">{item.q}</dt>
                   <dd className="mt-2 leading-relaxed text-gray-600">{item.a}</dd>

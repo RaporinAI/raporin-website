@@ -48,7 +48,7 @@ export default function Footer() {
                 </Link>
               </li>
               <li>
-                <Link href="/#fiyatlandirma" className="text-gray-600 hover:text-teal-600 transition-colors text-sm">
+                <Link href="/fiyatlandirma" className="text-gray-600 hover:text-teal-600 transition-colors text-sm">
                   Fiyatlandırma
                 </Link>
               </li>

@@ -35,6 +35,8 @@ Yapılandırılmış verinin sayfadaki içerikle uyuşması gerekir; işaretleme
 
 Bu gözlem bütün AI arama botlarının engellendiğini kanıtlamaz. Örneğin canlı çıktıda OAI-SearchBot, Claude-SearchBot ve PerplexityBot için uygulamanın açık izinleri var. Google eşit özgüllükte izin/engel çatışmasında daha az kısıtlayıcı kuralı kullanır; tüm botların davranışını buna dayanarak varsaymamalıyız. [Google robots.txt yorumu](https://developers.google.com/crawling/docs/robots-txt/robots-txt-spec).
 
+**13 Aralık 2026 güncellemesi:** Cloudflare > Security > Settings > AI Crawler and Agent access policies'te Training "Disallow" → "Allow", Agents "Block on pages with ads" → "Allow" yapıldı (Search zaten Allow; Bot Preference Sync açık). Canlı robots.txt'deki Cloudflare yönetilen bloğu ve `Disallow: /` satırları kalktı; artık yalnızca uygulamanın `robots.js` kuralları var. Aşağıdaki adımlar bu nedenle tamamlandı.
+
 Yayın sorumlusunun yapacağı işlem:
 
 1. Cloudflare’da `raporin.com` alanının bot ayarlarını inceleyin. Managed robots içeriği ile uygulamanın kurallarını tek, tutarlı politika haline getirin. Yönetilen blok kapatılacaksa mevcut eğitim tercihini uygulama tarafında ayrıca koruyun; görünürlük için eğitim izni şart varsayılmamalıdır.
@@ -53,7 +55,14 @@ Cloudflare, mevcut robots.txt önüne yönetilen bloğu eklediğini ve robots te
 
 Ürün tanımı taslağı:
 
-> RaporinAI, Türkiye’deki eczaneler için yapay zeka destekli reçete ve rapor kontrol programıdır. Windows uygulaması üzerinden Medula’dan reçete aktarımı, PDF rapor kontrolü, toplu analiz ve reçete–rapor doz karşılaştırması sunar. SUT kriterlerine göre açıklamalı sonuçlarla eczacının kontrol sürecini destekler. Beta süresince ücretsizdir.
+> RaporinAI, Türkiye’deki eczaneler için yapay zeka destekli reçete ve rapor kontrol programıdır; 1.300+ eczane kullanıyor. Windows uygulaması üzerinden Medula’dan reçete aktarımı, PDF rapor kontrolü, toplu analiz, canlı takip ve reçete–rapor doz karşılaştırması sunar. SUT kriterlerine göre açıklamalı sonuçlarla eczacının kontrol sürecini destekler. Analizler hasta kimliğinden bağımsız (anonim) yapılır, veriler Türkiye’de saklanır. Reçete sınırı olmayan Sınırsız yıllık paket dahil yıllık ve aylık paketleri vardır; güncel fiyatlar https://raporin.com/fiyatlandirma adresindedir.
+
+(13 Aralık 2026: önceki taslaktaki “Beta süresince ücretsizdir” cümlesi artık geçerli değil; dış sitelere gönderildiyse güncellenmeli.)
+
+## Fiyat ve güvenlik metinleri (13 Aralık 2026)
+
+- Fiyatlar artık sunucuda güncel katalogdan çiziliyor (`src/lib/billing/publicCatalog.js`, sayfalarda `revalidate = 300`). Düz metin özet `src/lib/billing/pricingFacts.js` ile üretilir: önce Sınırsız yıllık paket, sonra diğer yıllık paketler, sonra aylık fiyatlar, deneme kredisi. Ana sayfadaki fiyat kartları görsel olarak sade tutulur (ek özet kutusu yok); düz metin fiyatlar SSS'deki fiyat sorularında, çözüm sayfalarındaki “Program ücretli mi?” cevabı, `/fiyatlandirma`, `llms.txt` ve SoftwareApplication `offers` aynı kaynağı kullanır. Metne elle fiyat yazılmaz.
+- KVKK ve güvenlik vurgusu ana sayfada Öne Çıkan Özellikler'deki geniş KVKK kartındadır; llms.txt `productFacts.securityFacts`'ten okur. Sunucu sağlayıcısının adı yazılmaz, “Türkiye'de saklanır” yeterlidir. “Veri yurt dışına çıkmaz” yazılmaz: yapay zeka modeli Frankfurt'ta çalışır, oraya kimlik bilgisi içermeyen veri gider.
 
 ## Ölçüm: ilk 4 hafta
 

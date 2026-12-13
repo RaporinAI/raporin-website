@@ -1,11 +1,11 @@
 import { homeFaqs } from "../lib/homeFaqs";
 
-export default function FaqSchema() {
+export default function FaqSchema({ faqs = homeFaqs, id = "https://raporin.com/#sss" }) {
   const schema = {
     "@context": "https://schema.org",
     "@type": "FAQPage",
-    "@id": "https://raporin.com/#sss",
-    mainEntity: homeFaqs.flatMap(({ questions }) => questions.map(({ q, a }) => ({
+    "@id": id,
+    mainEntity: faqs.flatMap(({ questions }) => questions.map(({ q, a }) => ({
       "@type": "Question",
       name: q,
       acceptedAnswer: { "@type": "Answer", text: a },

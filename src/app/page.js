@@ -9,19 +9,25 @@ import ContactSection from "../components/ContactSection.jsx";
 import FaqSchema from "../components/FaqSchema.jsx";
 import ProductSchema from "../components/ProductSchema";
 import LaunchBanner from "../components/LaunchBanner.jsx";
+import { getPublicCatalog } from "../lib/billing/publicCatalog";
 
-export default function HomePage() {
+// Fiyat kartları ve şema admin paneldeki katalogdan; sayfa en geç 5 dakikada bir yeniden üretilir.
+// Düz metin fiyat özeti ve fiyat soruları ana sayfada yok, /fiyatlandirma sayfasında.
+export const revalidate = 300;
+
+export default async function HomePage() {
+  const catalog = await getPublicCatalog();
   return (
     <main className="[&_:target]:scroll-mt-32">
       <FaqSchema />
-      <ProductSchema />
+      <ProductSchema catalog={catalog} />
       <div className="pt-28">
         <LaunchBanner />
         <HeroSection />
         <FeaturesSection />
         <HowItWorks />
         <TestimonialsSection />
-        <PricingSection />
+        <PricingSection initialCatalog={catalog} />
         <FAQSection />
         <ContactSection />
         <Footer />

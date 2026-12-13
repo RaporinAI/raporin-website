@@ -32,6 +32,8 @@ function fromCatalog(plans) {
           highlight: price.audience === "BETA",
           purchasable: price.iyzicoLinked,
           credits: price.unlimited ? null : price.monthlyCredits,
+          // Sınırsız pakette adil kullanım sınırı (ayda reçete); null = sınır yok
+          fairUseCap: price.unlimited ? (price.fairUseMonthlyCap ?? null) : null,
         };
       }
       const anyPrice = prices.MONTHLY ?? prices.YEARLY;
@@ -98,26 +100,30 @@ export async function loadCatalog() {
   try {
     const response = await fetch("/api/pricing", { cache: "no-store" });
     if (!response.ok) return STATIC_CATALOG;
-    const body = await response.json();
-    const welcome = {
-      welcomeCredits: Number.isInteger(body.welcomeCredits) ? body.welcomeCredits : null,
-      welcomeCreditDays: Number.isInteger(body.welcomeCreditDays) ? body.welcomeCreditDays : null,
-    };
-    const plans = fromCatalog(body.plans ?? []);
-    if (plans.length === 0) return { ...STATIC_CATALOG, ...welcome };
-    return {
-      purchaseEnabled: Boolean(body.purchaseEnabled),
-      ...welcome,
-      plans,
-      // Ek kredi satışta ise { minQuantity, maxQuantity, step, vatRate, validityMonths, fromUnitNetPrice, tiers }
-      creditPack: body.purchaseEnabled ? (body.creditPack ?? null) : null,
-      // Giriş yapmış beta üyesine indirim süresince beta fiyatları gelir; indirimin son anı (geri sayım için)
-      betaOfferEndsAt: body.betaOfferEndsAt ?? null,
-      fromBackend: true,
-    };
+    return catalogFromBody(await response.json());
   } catch {
     return STATIC_CATALOG;
   }
+}
+
+/** Backend katalog yanıtını kartların şekline çevirir; paket yoksa statik paketlere düşer. Sunucu da kullanır. */
+export function catalogFromBody(body) {
+  const welcome = {
+    welcomeCredits: Number.isInteger(body.welcomeCredits) ? body.welcomeCredits : null,
+    welcomeCreditDays: Number.isInteger(body.welcomeCreditDays) ? body.welcomeCreditDays : null,
+  };
+  const plans = fromCatalog(body.plans ?? []);
+  if (plans.length === 0) return { ...STATIC_CATALOG, ...welcome };
+  return {
+    purchaseEnabled: Boolean(body.purchaseEnabled),
+    ...welcome,
+    plans,
+    // Ek kredi satışta ise { minQuantity, maxQuantity, step, vatRate, validityMonths, fromUnitNetPrice, tiers }
+    creditPack: body.purchaseEnabled ? (body.creditPack ?? null) : null,
+    // Giriş yapmış beta üyesine indirim süresince beta fiyatları gelir; indirimin son anı (geri sayım için)
+    betaOfferEndsAt: body.betaOfferEndsAt ?? null,
+    fromBackend: true,
+  };
 }
 
 // Aynı sayfadaki bileşenler (üst bölüm, fiyatlandırma, rozetler) kataloğu bir kez ister; bir dakikadan eski

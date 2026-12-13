@@ -25,6 +25,6 @@ export const PRICING_PLANS = [
     description: "Kredi saymak istemeyen yoğun eczaneler için",
     monthlyCredits: null,
     monthly: { price: 1299, listPrice: 1599, popular: false },
-    yearly: { price: 9353, listPrice: 15588, campaignLabel: "Lansmana özel %40 indirim", popular: false },
+    yearly: { price: 7790, listPrice: 12990, campaignLabel: "Lansmana özel %40 indirim", popular: false },
   },
 ];

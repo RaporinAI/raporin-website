@@ -1,6 +1,6 @@
 // Görünür SSS ve JSON-LD aynı içerikten üretilir. İlk cevap ProductSchema'nın açıklamasıdır.
-// Sorular kısa tutulur; yalnızca eczacının karar verirken sorduğu konular. Fiyat ve kredi miktarı yazılmaz
-// (admin panelden değişir).
+// Sorular kısa tutulur; yalnızca eczacının karar verirken sorduğu konular. Fiyat ve kredi miktarı burada elle
+// yazılmaz (admin panelden değişir): fiyat soruları sayfada withPricingFaqs ile güncel katalogdan eklenir.
 export const homeFaqs = [
   {
     category: "Genel",
@@ -38,6 +38,10 @@ export const homeFaqs = [
       {
         q: "Hasta bilgileri güvende mi?",
         a: "Evet. RaporinAI KVKK'ya uygun çalışır. Hasta ve doktorun kimlik bilgileri (TC kimlik numarası, ad soyad vb.) sunucularımıza gönderilmez; analiz yalnızca tanı kodu, etkin madde ve doz gibi anonim klinik bilgilerle yapılır."
+      },
+      {
+        q: "Verilerim nerede saklanıyor?",
+        a: "Türkiye'de. Eczane hesabınız, reçete ve analiz kayıtlarınız Türkiye'deki sunucularda saklanır. Hasta kimlik bilgileri ise hiç saklanmaz."
       }
     ]
   },
@@ -63,3 +67,23 @@ export const homeFaqs = [
     ]
   }
 ];
+
+/**
+ * Fiyat sorularını güncel katalogdan üretip "Paket ve Kredi" grubunun başına ekler (görünür SSS ve FAQPage aynı).
+ * @param facts pricingFacts(catalog) sonucu
+ */
+export function withPricingFaqs(faqs, facts) {
+  const pricing = [{ q: "RaporinAI'nin fiyatı ne kadar?", a: facts.summary }];
+  const unlimited = facts.featured?.unlimited && facts.featured.yearly ? facts.featured : null;
+  if (unlimited) {
+    pricing.push({
+      q: `${unlimited.name} paket gerçekten sınırsız mı?`,
+      a: unlimited.fairUseCap
+        ? `${unlimited.name} pakette kredi saymanız gerekmez; adil kullanım sınırı ayda ${unlimited.fairUseCap.toLocaleString("tr-TR")} reçetedir. Yoğun eczaneler için en uygun pakettir.`
+        : `Evet. ${unlimited.name} pakette reçete sınırı yoktur, kredi saymanız gerekmez; dönemin bütün raporlu reçetelerini istediğiniz kadar analiz edebilirsiniz. Yoğun eczaneler için en uygun pakettir.`,
+    });
+  }
+  return faqs.map((group) =>
+    group.category === "Paket ve Kredi" ? { ...group, questions: [...pricing, ...group.questions] } : group
+  );
+}
