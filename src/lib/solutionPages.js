@@ -78,7 +78,9 @@ export const solutionPages = {
       },
       {
         q: "Program ücretli mi?",
-        a: "RaporinAI aylık veya yıllık abonelik paketleriyle kullanılır; paketler eczanenin reçete yoğunluğuna göre farklı aylık kredi içerir. Hesap oluşturmak ücretsizdir ve kredi kartı gerektirmez.",
+        // Cevap sayfada güncel katalogdan üretilir (SolutionPage, pricingFacts); bu metin yalnızca yedektir.
+        pricing: true,
+        a: "RaporinAI yıllık ve aylık abonelik paketleriyle kullanılır; reçete sınırı olmayan Sınırsız yıllık paket de vardır. Hesap oluşturmak ücretsizdir ve kredi kartı gerektirmez.",
       },
     ],
     related: ["recete-kontrol-programi", "sut-kontrol-programi", "toplu-recete-kontrolu"],
@@ -169,7 +171,7 @@ export const solutionPages = {
       {
         h2: "Medula'ya bağlanmadan da kullanılabilir",
         body: [
-          "Entegrasyonu kullanmak zorunda değilsiniz. Elinizdeki bir rapor PDF'ini yükleyerek tekil kontrol yapabilirsiniz;",
+          "Entegrasyonu kullanmak zorunda değilsiniz. Elinizdeki bir rapor PDF'ini yükleyerek tekil kontrol yapabilirsiniz.",
         ],
       },
     ],
@@ -180,7 +182,7 @@ export const solutionPages = {
       },
       {
         q: "Eczane otomasyon programımı değiştirmem gerekir mi?",
-        a: "Hayır. RaporinAI mevcut eczane programınızdan bağımsız çalışır;",
+        a: "Hayır. RaporinAI mevcut eczane programınızdan bağımsız çalışır; veriyi Medula üzerinden aktarır. Kullandığınız otomasyon programını değiştirmeniz ya da ona entegrasyon kurmanız gerekmez.",
       },
       {
         q: "Hangi dönemleri aktarabilirim?",

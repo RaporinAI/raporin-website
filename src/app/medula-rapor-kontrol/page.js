@@ -5,6 +5,9 @@ const page = solutionPages["medula-rapor-kontrol"];
 
 export const metadata = buildSolutionMetadata(page);
 
+// Fiyat cevabı ve şema güncel katalogdan (SolutionPage); en geç 5 dakikada bir yenilenir.
+export const revalidate = 300;
+
 export default function Page() {
   return <SolutionPage page={page} />;
 }

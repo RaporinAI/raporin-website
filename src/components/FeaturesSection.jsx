@@ -46,12 +46,6 @@ export default function FeaturesSection() {
       layout: "normal",
     },
     {
-      Icon: FaShieldAlt,
-      title: "KVKK Uyumu ve Güvenli Analiz",
-      desc: "Hasta TC, ad-soyad ve rapor numarası hiçbir zaman gönderilmez ve saklanmaz; PDF akışında kişisel alanlar bilgisayarınızda maskelenir.",
-      layout: "normal",
-    },
-    {
       Icon: FaHistory,
       title: "Dönem Bazlı Takip ve Geçmiş",
       desc: "Her fatura dönemi ayrı ayrı durur. Geçmiş dönemlere dönüp sonuçları istediğiniz zaman yeniden görüntüleyebilirsiniz.",
@@ -61,6 +55,14 @@ export default function FeaturesSection() {
       Icon: FaUsersCog,
       title: "Ekip Notları ve Rol Yönetimi",
       desc: "Ekip üyelerine rol ve yetki atayın; rapor kontrolleri üzerine not bırakarak eczane içi iş akışını tek yerden yönetin.",
+      layout: "normal",
+    },
+    // Geniş kart: güvenlik vurgusu. İddialar productFacts.securityFacts ile aynı (llms.txt oradan okur).
+    {
+      Icon: FaShieldAlt,
+      title: "KVKK Uyumu ve Veri Güvenliği",
+      desc: "Analizler hasta kimliğinden bağımsız, anonim yapılır: hasta TC'si, adı soyadı ve rapor numarası sunucularımıza gönderilmez ve saklanmaz. Verileriniz Türkiye'de saklanır; Medula şifreniz sunucularımıza gönderilmez.",
+      chips: ["Anonim analiz", "Veriler Türkiye'de", "Medula şifresi sizde"],
       layout: "wide",
     },
   ];
@@ -174,6 +176,15 @@ export default function FeaturesSection() {
                       )}
                     </h3>
                     <p className="mt-2 text-sm text-gray-600 leading-relaxed">{f.desc}</p>
+                    {f.chips && (
+                      <ul className="mt-4 flex flex-wrap gap-2">
+                        {f.chips.map((chip) => (
+                          <li key={chip} className="rounded-full bg-teal-50 px-3 py-1 text-xs font-semibold text-teal-700 ring-1 ring-teal-100">
+                            {chip}
+                          </li>
+                        ))}
+                      </ul>
+                    )}
                   </div>
                 </div>
               </motion.div>

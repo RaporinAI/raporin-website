@@ -1,6 +1,7 @@
 "use client";
 import { motion } from "framer-motion";
 import { FaQuoteLeft, FaStar } from "react-icons/fa";
+import { PHARMACY_COUNT } from "../lib/productFacts";
 
 export default function TestimonialsSection() {
   /**
@@ -38,7 +39,7 @@ export default function TestimonialsSection() {
   ];
 
   const stats = [
-    { number: "1000+", label: "Aktif Eczane" },
+    { number: PHARMACY_COUNT, label: "Aktif Eczane" },
     { number: "%98", label: "Doğruluk Oranı" },
     { number: "250K+", label: "Kontrol Edilen Reçete" },
     { number: "4.9/5", label: "Kullanıcı Memnuniyeti" }

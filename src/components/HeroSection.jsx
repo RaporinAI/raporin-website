@@ -8,6 +8,7 @@ import styles from "./HeroSection.module.css";
 import HeroDemo, { DEMO_SCENES } from "./HeroDemo";
 import { formatTL } from "../lib/billing/catalog";
 import { useWelcomeOffer } from "../lib/billing/useWelcomeOffer";
+import { PHARMACY_COUNT } from "../lib/productFacts";
 
 export default function HeroSection() {
   const reduceMotion = useReducedMotion();
@@ -106,7 +107,7 @@ export default function HeroSection() {
                   <span><Store size={19} /></span>
                 </span>
                 <p>
-                  <strong>1.000+</strong> eczane
+                  <strong>{PHARMACY_COUNT}</strong> eczane
                   <span>RaporinAI kullanıyor</span>
                 </p>
               </div>
