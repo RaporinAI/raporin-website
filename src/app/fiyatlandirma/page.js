@@ -147,7 +147,7 @@ export default async function PricingPage() {
       <ProductSchema catalog={catalog} />
       <FaqSchema faqs={faqs} id={`${PAGE_URL}#sss`} />
 
-      <main className="[&_:target]:scroll-mt-32">
+      <main className="[&_:target]:scroll-mt-[calc(8rem_+_var(--site-banner-h))]">
         {/* Hero: solda başlık ve güven satırı, sağda öne çıkan paket */}
         <section className="relative overflow-hidden bg-gradient-to-b from-[#E6FFF9] via-[#F5FFFC] to-white pt-32 pb-16">
           <div className="pointer-events-none absolute inset-0" aria-hidden="true">

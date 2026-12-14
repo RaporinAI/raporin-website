@@ -13,6 +13,12 @@ GitHub reposu `RaporinAI/raporin-website`; yerel klasör adı `raporin-ai`.
 - Fiyatlar sayfalarda sunucuda güncel katalogdan çizilir (`src/lib/billing/publicCatalog.js`, `revalidate = 300`); düz metin fiyat özeti (SSS, `/fiyatlandirma`, `llms.txt`, şema) `src/lib/billing/pricingFacts.js` ile üretilir, metne elle fiyat yazılmaz. Eczane sayısı `productFacts.PHARMACY_COUNT`, KVKK vurguları `productFacts.securityFacts`.
 - SEO ve pazarlama: `SEO-GUIDE.md`, `GEO-GUIDE.md`, `GTM_KURULUM_REHBERI.md`, `src/app/sitemap.js`, `robots.js`, `llms.txt`.
 
+## Duyuru bandı (menünün altındaki şerit)
+- Admin panelde yönetilir (backend `/api/public/banners` ve `/api/banners`, `channel=WEBSITE`); site `src/app/api/banners/route.js` ile okur: oturum varsa eczaneye göre süzülmüş bantlar, yoksa herkese açık olanlar; backend'e ulaşılamazsa boş liste. Statik bant metni yok, bant yoksa hiçbir şey çizilmez.
+- `src/components/SiteBanner.jsx`, `LayoutWrapper`'dan çizilir: ilk bant, `HOME` yalnızca `/`, `ALL_PAGES` bütün sayfalar. Ödeme sayfaları ve `/en` (menü yok) ile `/giris` (ve `/giris/masaustu`), `/sifremi-unuttum`, `/reset-password`, `/verify-email`'de gösterilmez. Giriş yapmış beta üyesine (katalogda `betaOfferEndsAt`) ana sayfada onun yerine `BetaOfferBanner` çıkar.
+- Bant sayfa akışında `sticky top-20` durur, yüksekliğini `--site-banner-h` olarak yazar; yapışık kenar menüleri, bağlantıyla kaydırma (`:target`, `scroll-mt-*`) ve maskot bunu ekler. Yeni yapışık öğe ya da kaydırma payı eklerken aynı değişkeni kullan.
+- Geri sayım `src/lib/useCountdown.js` + `src/lib/countdown.js` (beta indirimiyle ortak; 72 saat uyarı, 24 saat acil). Kapatılan bant `localStorage` `rp_banner_dismissed` = `<id>:<aşama>`; aşama ilerleyince yeniden görünür. Tema renkleri admin panel ve masaüstüyle aynıdır.
+
 ## Web asistanı (sağ alttaki "RaporinAI Asistan")
 - Arayüz `src/components/AssistantChat.jsx` (sağda, ön planda); sol alttaki küçük `WhatsAppButton.jsx` telefonda gizli. WhatsApp kartı yalnızca asistan çözemeyince çıkar: `[[DESTEK]]` kodu, iki kez 👎, limit/hata, 4. sorudan sonra alttaki bağlantı.
 - Sunucu: `src/app/api/chat/route.js` → Bedrock Mantle (Frankfurt, `google.gemma-4-26b-a4b`, yedek `gemma-4-31b`, yalnızca `/openai/v1` yolu). Prompt, notlar, model ve anahtar tarayıcıya gitmez; cevap düz metin akışıdır.

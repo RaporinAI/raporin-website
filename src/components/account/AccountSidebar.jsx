@@ -10,7 +10,7 @@ export default function AccountSidebar({ profile, pharmacy, sections, active, ac
   const activeChildren = sections.find((section) => section.id === active)?.children;
 
   return (
-    <aside className="lg:sticky lg:top-28 lg:self-start">
+    <aside className="lg:sticky lg:top-[calc(7rem_+_var(--site-banner-h))] lg:self-start">
       <div className="rounded-[20px] border border-[#e6edf1] bg-white p-4 shadow-[0_4px_20px_rgba(15,23,42,0.05)] lg:p-5">
         <div className="flex items-center gap-3 lg:border-b lg:border-slate-100 lg:px-1 lg:pb-4">
           <div className="min-w-0">

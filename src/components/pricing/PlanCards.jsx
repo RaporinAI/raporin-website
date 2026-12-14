@@ -168,7 +168,7 @@ function PlanCard({ plan, yearly, index, compact, action, recommended, betaEndsA
       viewport={{ once: true }}
       transition={{ duration: 0.5, delay: index * 0.08 }}
       // Yeşil vurgu önerilen pakette; beta fiyatlı paket sarı, büyük lansman fırsatı turuncu tonla ayrışır.
-      className={`relative flex scroll-mt-28 flex-col rounded-3xl border-2 transition-shadow ${compact ? "p-6" : "p-8"} ${
+      className={`relative flex scroll-mt-[calc(7rem_+_var(--site-banner-h))] flex-col rounded-3xl border-2 transition-shadow ${compact ? "p-6" : "p-8"} ${
         featured
           ? "border-[#F5C518] bg-gradient-to-br from-[#FFFBEA] via-white to-[#FFF1BF] shadow-[0_0_36px_-14px_rgba(245,197,24,0.55)]"
           : bigDeal

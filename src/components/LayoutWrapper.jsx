@@ -2,6 +2,7 @@
 import { useEffect } from "react";
 import { usePathname } from "next/navigation";
 import Navbar from "./Navbar";
+import SiteBanner from "./SiteBanner";
 import Image from "next/image";
 import Link from "next/link";
 import { captureDiscountCodeFromUrl } from "../lib/billing/discountCode";
@@ -28,9 +29,12 @@ export default function LayoutWrapper() {
       {/* ✅ Navbar tüm sayfalarda görünür */}
       <Navbar />
 
-      {/* Ana sayfanın ürün vitrini ve form sayfaları üzerinde sabit maskot gösterilmez. */}
+      {/* Admin paneldeki duyuru bandı: menünün altında yapışık, sayfa akışında (içeriği kendi yüksekliği kadar iter). */}
+      <SiteBanner />
+
+      {/* Ana sayfanın ürün vitrini ve form sayfaları üzerinde sabit maskot gösterilmez. Bant varsa onun altında durur. */}
       {!HIDE_MASCOT_PATHS.includes(pathname) && (
-      <div className="fixed right-4 lg:right-8 top-24 z-40 hidden lg:block">
+      <div className="fixed right-4 lg:right-8 top-[calc(6rem_+_var(--site-banner-h))] z-40 hidden lg:block">
         <Link href="/kayit" className="block cursor-pointer hover:scale-105 transition-transform duration-300">
           <div className="animate-float">
             <Image

@@ -8,7 +8,6 @@ import PricingSection from "../components/PricingSection.jsx";
 import ContactSection from "../components/ContactSection.jsx";
 import FaqSchema from "../components/FaqSchema.jsx";
 import ProductSchema from "../components/ProductSchema";
-import LaunchBanner from "../components/LaunchBanner.jsx";
 import { getPublicCatalog } from "../lib/billing/publicCatalog";
 
 // Fiyat kartları ve şema admin paneldeki katalogdan; sayfa en geç 5 dakikada bir yeniden üretilir.
@@ -18,11 +17,11 @@ export const revalidate = 300;
 export default async function HomePage() {
   const catalog = await getPublicCatalog();
   return (
-    <main className="[&_:target]:scroll-mt-32">
+    <main>
       <FaqSchema />
       <ProductSchema catalog={catalog} />
-      <div className="pt-28">
-        <LaunchBanner />
+      {/* Duyuru bandı (LayoutWrapper > SiteBanner) varken üst bölüm bandın hemen altından başlar, yokken menünün altında 2rem boşluk kalır. */}
+      <div className="pt-[calc(7rem_-_min(var(--site-banner-h),2rem))]">
         <HeroSection />
         <FeaturesSection />
         <HowItWorks />
