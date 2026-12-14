@@ -85,7 +85,7 @@ export default function LegalSidebar() {
 
       {/* Masaüstü: sabit sol panel */}
       <aside className="hidden lg:block">
-        <div className="sticky top-28 max-h-[calc(100vh-8rem)] overflow-y-auto rounded-2xl border border-teal-100 bg-white p-4 shadow-sm">
+        <div className="sticky top-[calc(7rem_+_var(--site-banner-h))] max-h-[calc(100vh_-_8rem_-_var(--site-banner-h))] overflow-y-auto rounded-2xl border border-teal-100 bg-white p-4 shadow-sm">
           <NavList pathname={pathname} />
         </div>
       </aside>

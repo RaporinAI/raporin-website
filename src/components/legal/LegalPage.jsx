@@ -13,7 +13,7 @@ export const LEGAL_EMAIL = "info@raporin.com";
 
 export function Heading({ children, id }) {
   return (
-    <h2 id={id} className="text-xl md:text-2xl font-bold text-gray-900 pt-8 pb-1 scroll-mt-24">
+    <h2 id={id} className="text-xl md:text-2xl font-bold text-gray-900 pt-8 pb-1 scroll-mt-[calc(6rem_+_var(--site-banner-h))]">
       {children}
     </h2>
   );

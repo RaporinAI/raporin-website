@@ -15,8 +15,24 @@ html {
   scroll-behavior: smooth;
 }
 
+:root {
+  /* Duyuru bandının yüksekliği (SiteBanner yazar; bant yokken 0). Yapışık kenar menüleri ve bağlantıyla kaydırma bunu ekler. */
+  --site-banner-h: 0px;
+}
+
 :target {
-  scroll-margin-top: 100px; 
+  scroll-margin-top: calc(100px + var(--site-banner-h));
+}
+
+/* Duyuru bandında son 24 saat: geri sayımın etrafında hafif bir halka atar. */
+@media (prefers-reduced-motion: no-preference) {
+  .site-banner-urgent {
+    animation: site-banner-urgent 1.8s ease-in-out infinite;
+  }
+}
+@keyframes site-banner-urgent {
+  0%, 100% { box-shadow: 0 0 0 0 color-mix(in srgb, currentColor 45%, transparent); }
+  50% { box-shadow: 0 0 0 5px color-mix(in srgb, currentColor 0%, transparent); }
 }
 
 /* Maskot animasyonu */

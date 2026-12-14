@@ -309,7 +309,7 @@ export default function SubscriptionSection({ view, onNavigate, profile, pharmac
   );
 
   const packagesSection = (
-    <section id="paketler-listesi" className="scroll-mt-28">
+    <section id="paketler-listesi" className="scroll-mt-[calc(7rem_+_var(--site-banner-h))]">
       <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
         <div>
           <h2 className="text-lg font-bold text-slate-900">{hasLiveSubscription ? "Paketler ve fiyatlar" : "Paketler"}</h2>

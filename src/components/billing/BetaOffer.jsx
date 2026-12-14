@@ -1,29 +1,8 @@
 "use client";
-import { useEffect, useState } from "react";
 import { ArrowRight, Clock, Sparkles } from "lucide-react";
-import { formatOfferEnd, offerPhase, remainingLabel, splitDuration } from "../../lib/billing/betaOffer";
-
-/**
- * Beta indiriminin bitmesine kalan süre; her saniye güncellenir, süre dolunca durur.
- *
- * @param clockOffset sunucu saati − bilgisayar saati (ms); bilgisayarın saati yanlışsa sayaç yine doğru çalışır
- */
-export function useOfferCountdown(endsAt, clockOffset = 0) {
-  const end = endsAt ? new Date(endsAt).getTime() : null;
-  const [now, setNow] = useState(() => Date.now() + clockOffset);
-  useEffect(() => {
-    if (end == null) return undefined;
-    const tick = () => setNow(Date.now() + clockOffset);
-    tick();
-    const timer = window.setInterval(() => {
-      tick();
-      if (Date.now() + clockOffset >= end) window.clearInterval(timer);
-    }, 1000);
-    return () => window.clearInterval(timer);
-  }, [end, clockOffset]);
-  const msLeft = end == null ? 0 : Math.max(0, end - now);
-  return { msLeft, phase: offerPhase(msLeft) };
-}
+import { formatOfferEnd } from "../../lib/billing/betaOffer";
+import { remainingLabel, splitDuration } from "../../lib/countdown";
+import { useCountdown } from "../../lib/useCountdown";
 
 // Beta vurgusu sitedeki beta fiyat kartıyla aynı sarı; son 72 saatte turuncuya, son 24 saatte kırmızıya döner.
 const PHASE_STYLE = {
@@ -86,7 +65,7 @@ function headline(phase, endsAt) {
  * eczane yöneticisi yapabildiği için diğer ekip üyelerine düğme yerine hatırlatma gösterilir.
  */
 export function BetaOfferCard({ offer, isAdmin, onSelectPlan }) {
-  const { msLeft, phase } = useOfferCountdown(offer.endsAt, offer.clockOffset);
+  const { msLeft, phase } = useCountdown(offer.endsAt, offer.clockOffset);
   if (phase === "ended") return null;
   const style = PHASE_STYLE[phase];
   return (
@@ -129,7 +108,7 @@ export function BetaOfferCard({ offer, isAdmin, onSelectPlan }) {
 
 /** Paket kartlarının üstündeki ince şerit: indirimin son anı ve kalan süre. */
 export function BetaOfferStrip({ endsAt, clockOffset = 0, className = "" }) {
-  const { msLeft, phase } = useOfferCountdown(endsAt, clockOffset);
+  const { msLeft, phase } = useCountdown(endsAt, clockOffset);
   if (!endsAt || phase === "ended") return null;
   const style = PHASE_STYLE[phase];
   const { hours, minutes, seconds } = splitDuration(msLeft);
@@ -147,9 +126,9 @@ export function BetaOfferStrip({ endsAt, clockOffset = 0, className = "" }) {
   );
 }
 
-/** Ana sayfada menünün altındaki uçtan uca bant: beta üyesine lansman bandı yerine kendi indirimi gösterilir. */
+/** Ana sayfada menünün altındaki uçtan uca bant: beta üyesine admin paneldeki duyuru bandı yerine kendi indirimi gösterilir (SiteBanner). */
 export function BetaOfferBanner({ endsAt, className = "", children }) {
-  const { msLeft, phase } = useOfferCountdown(endsAt);
+  const { msLeft, phase } = useCountdown(endsAt);
   if (!endsAt || phase === "ended") return null;
   const style = PHASE_STYLE[phase];
   const { hours, minutes, seconds } = splitDuration(msLeft);
@@ -172,7 +151,7 @@ export function BetaOfferBanner({ endsAt, className = "", children }) {
 
 /** Beta fiyatlı paket kartındaki kısa kalan süre satırı. */
 export function BetaOfferDeadline({ endsAt }) {
-  const { msLeft, phase } = useOfferCountdown(endsAt);
+  const { msLeft, phase } = useCountdown(endsAt);
   if (!endsAt || phase === "ended") return null;
   return (
     <p className={`mt-2 flex items-center gap-1.5 text-xs font-bold ${PHASE_STYLE[phase].accent}`}>

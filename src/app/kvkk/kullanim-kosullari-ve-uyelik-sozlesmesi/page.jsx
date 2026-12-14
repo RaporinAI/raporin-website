@@ -18,7 +18,7 @@ function PartTitle({ id, children }) {
   return (
     <h2
       id={id}
-      className="scroll-mt-24 mt-14 first:mt-0 border-t border-teal-100 pt-10 first:border-0 first:pt-0 text-2xl md:text-3xl font-extrabold text-gray-900"
+      className="scroll-mt-[calc(6rem_+_var(--site-banner-h))] mt-14 first:mt-0 border-t border-teal-100 pt-10 first:border-0 first:pt-0 text-2xl md:text-3xl font-extrabold text-gray-900"
     >
       {children}
     </h2>
