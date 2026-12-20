@@ -36,7 +36,8 @@ export default function FeaturesSection() {
     {
       Icon: FaLayerGroup,
       title: "Tek Tıkla Toplu Analiz",
-      desc: "Seçtiğiniz dönemin tüm raporlu ilaçları tek tıkla analize gider. Analiz arka planda sürerken siz çalışmaya devam edersiniz.",
+      desc: "Dönemin tüm reçeteleri, raporlu ve raporsuz ilaçlarıyla tek tıkla analize gider. Analiz arka planda sürer, siz çalışmaya devam edersiniz.",
+      chips: ["A grubu", "B grubu", "C grubu"],
       layout: "normal",
     },
     {
@@ -177,9 +178,9 @@ export default function FeaturesSection() {
                     </h3>
                     <p className="mt-2 text-sm text-gray-600 leading-relaxed">{f.desc}</p>
                     {f.chips && (
-                      <ul className="mt-4 flex flex-wrap gap-2">
+                      <ul className="mt-4 flex flex-wrap gap-1.5">
                         {f.chips.map((chip) => (
-                          <li key={chip} className="rounded-full bg-teal-50 px-3 py-1 text-xs font-semibold text-teal-700 ring-1 ring-teal-100">
+                          <li key={chip} className="whitespace-nowrap rounded-full bg-teal-50 px-2.5 py-1 text-xs font-semibold text-teal-700 ring-1 ring-teal-100">
                             {chip}
                           </li>
                         ))}

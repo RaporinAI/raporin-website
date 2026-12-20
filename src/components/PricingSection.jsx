@@ -1,8 +1,9 @@
 "use client";
 import { useEffect, useState } from "react";
 import { motion } from "framer-motion";
-import { ArrowRight, Coins, Gift } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import PlanCards, { BillingToggle, yearlyToggleProps } from "./pricing/PlanCards";
+import PricingInfoLine from "./pricing/PricingInfoLine";
 import { formatTL, loadCatalogShared, STATIC_CATALOG } from "../lib/billing/catalog";
 import { savePendingPurchase } from "../lib/billing/pendingPurchase";
 import { hasSessionFlag } from "../lib/auth/sessionFlag";
@@ -46,22 +47,7 @@ export default function PricingSection({ initialCatalog = STATIC_CATALOG, showHe
               Fiyatlandırma
             </h2>
             <p className="mt-3 text-gray-600">Eczanenizin reçete yoğunluğuna uygun paketi seçin.</p>
-            {/* Kredi ve hoş geldin hediyesi tek, sakin bir bilgi satırında; vurgu paketlerde kalır. */}
-            <ul className="mt-4 flex flex-wrap items-center justify-center gap-x-3 gap-y-1 text-sm text-gray-600">
-              <li className="flex items-center gap-1.5">
-                <Coins size={15} className="text-teal-600" aria-hidden="true" />
-                <strong className="font-semibold text-slate-800">1 kredi = 1 reçete analizi</strong>
-              </li>
-              {catalog.welcomeCredits > 0 && (
-                <>
-                  <li aria-hidden="true" className="text-gray-300">•</li>
-                  <li className="flex items-center gap-1.5">
-                    <Gift size={15} className="text-teal-600" aria-hidden="true" />
-                    Kayıtta <strong className="font-semibold text-slate-800">{formatTL(catalog.welcomeCredits)} kredi hediye</strong>
-                  </li>
-                </>
-              )}
-            </ul>
+            <PricingInfoLine welcomeCredits={catalog.welcomeCredits} className="mt-4" />
           </div>
         )}
 

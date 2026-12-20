@@ -16,6 +16,7 @@ import {
 } from "lucide-react";
 import Footer from "../../components/Footer";
 import PricingSection from "../../components/PricingSection";
+import PricingInfoLine from "../../components/pricing/PricingInfoLine";
 import ProductSchema from "../../components/ProductSchema";
 import FaqSchema from "../../components/FaqSchema";
 import { getPublicCatalog } from "../../lib/billing/publicCatalog";
@@ -189,7 +190,7 @@ export default async function PricingPage() {
         <div className="bg-gradient-to-b from-white to-[#F4FDFB] pt-6 pb-20">
           <div className="mx-auto max-w-6xl px-6 text-center">
             <h2 className="text-3xl font-extrabold tracking-tight text-gray-900">Tüm paketler</h2>
-            <p className="mt-2 text-gray-600">1 kredi = 1 reçete analizi. Yıllık ödemede tutar tek seferde çekilir.</p>
+            <PricingInfoLine className="mt-3" />
           </div>
           <PricingSection initialCatalog={catalog} showHeading={false} showCta={false} className="pt-8" />
         </div>
