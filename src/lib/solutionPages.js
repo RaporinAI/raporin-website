@@ -135,7 +135,7 @@ export const solutionPages = {
       },
       {
         q: "Raporsuz reçeteler için de kullanılabilir mi?",
-        a: "Analiz, ilacın SUT'ta tanımlı koşulları üzerinden yapılır. Raporlu ilaçlarda rapor–reçete uyumu da ayrıca değerlendirilir.",
+        a: "Evet, üstelik ücretsiz. Raporsuz ilaçlar SUT'un raporsuz yazım kurallarına göre kontrol edilir ve kredi harcamaz. Raporlu ilaçlarda rapor–reçete uyumu da ayrıca değerlendirilir.",
       },
     ],
     related: ["eczane-rapor-kontrol-programi", "toplu-recete-kontrolu", "medula-rapor-kontrol"],

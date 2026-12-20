@@ -58,13 +58,13 @@ export const FALLBACK_NOTES = [
     title: "Canlı takip: reçete kaydedilince otomatik kontrol",
     category: "Özellikler",
     content:
-      "Canlı takip açıkken eczacı reçeteyi eczane otomasyon programından ya da RaporinAI içindeki Medula'dan kaydettiğinde, RaporinAI reçeteyi Medula'dan kendiliğinden yakalar ve raporlu ilaçlarını kontrol eder. Sonuç ekranın kenarındaki küçük pencerede görünür; ana pencereyi açmak ya da bir kısayola basmak gerekmez. Canlı takip uygulamadaki yuvarlak Raporin düğmesinden açılır; açıldıktan sonra kaydedilen reçeteler kontrol edilir ve her reçete normal analiz gibi 1 kredi harcar. Şu an A ve C grubu reçeteler izleniyor, B grubu yakında eklenecek.",
+      "Canlı takip açıkken eczacı reçeteyi eczane otomasyon programından ya da RaporinAI içindeki Medula'dan kaydettiğinde, RaporinAI reçeteyi Medula'dan kendiliğinden yakalar ve raporlu ve raporsuz ilaçlarını kontrol eder. Sonuç ekranın kenarındaki küçük pencerede görünür; ana pencereyi açmak ya da bir kısayola basmak gerekmez. Canlı takip uygulamadaki yuvarlak Raporin düğmesinden açılır; açıldıktan sonra kaydedilen reçeteler kontrol edilir; raporlu ilaç içeren her reçete normal analiz gibi 1 kredi harcar, raporsuz ilaçların kontrolü ücretsizdir. A, B ve C grubu reçetelerin hepsi izlenir.",
   },
   {
     title: "Raporlu ve raporsuz reçeteler",
     category: "Özellikler",
     content:
-      "Şu an raporlu reçeteler, yani reçetedeki raporlu ilaçlar kontrol edilir. Raporsuz reçetelerin kontrolü yakında gelecek.",
+      "A, B ve C grubu reçetelerin hepsi analiz edilir; hem raporlu hem raporsuz ilaçlar kontrol edilir. Raporlu ilaçlarda rapor ile reçete uyumuna da bakılır; her reçete 1 kredi harcar. Raporsuz ilaçlar SUT'un raporsuz yazım kurallarına göre (tanı, hekim branşı, kutu sayısı, birlikte kullanım gibi) kontrol edilir; raporsuz reçetelerin kontrolü tamamen ücretsizdir, kredi harcamaz.",
   },
   {
     title: "Analizde neler kontrol edilir",
