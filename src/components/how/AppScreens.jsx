@@ -121,10 +121,11 @@ const Row = memo(function Row({ index, state, selected, enter, fresh, hover, tar
 });
 
 /**
+ * @param group    fatura türü seçildi mi; seçilmediyse alanda "Fatura türü" yazar
  * @param period   null: dönem seçilmedi, "empty": seçildi ama aktarılmadı, "loaded": reçeteler listede
  * @param progress analizin ilerlemesi (0-1)
  */
-export function PrescriptionList({ ui, size, period, periodOpen, progress = 0, running, selected, entering }) {
+export function PrescriptionList({ ui, size, group = true, groupOpen, period, periodOpen, progress = 0, running, selected, entering }) {
   const t = useT();
   const done = progress >= 1;
   const loaded = period === "loaded";
@@ -139,13 +140,25 @@ export function PrescriptionList({ ui, size, period, periodOpen, progress = 0, r
     <div className={a.page}>
       {size !== "sm" && <h4 className={a.pageTitle}>{t("Reçete Kontrol")}</h4>}
       <div className={`${a.card} ${a.toolbar}`}>
-        <div className={a.period}>
-          {size !== "sm" && <span className={a.select}>{t("A Grubu")} <ChevronDown size={14} /></span>}
-          <span className={a.select} {...ui.target("period")} data-open={periodOpen || undefined}>
-            <CalendarDays size={15} className={a.green} /> <b>{t(period ? "Aralık 2026" : "Dönem seçin")}</b> <ChevronDown size={14} />
-          </span>
-          <div className={a.menu} data-open={periodOpen || undefined}>
-            <span {...ui.target("december")}>{t("Aralık 2026")}</span><span>{t("Kasım 2026")}</span><span>{t("Ekim 2026")}</span>
+        <div className={a.filters}>
+          {/* Dar ekranda analiz düğmesi gelince fatura türüne yer kalmaz. */}
+          {(size !== "sm" || !loaded) && (
+            <div className={a.filter}>
+              <span className={a.select} {...ui.target("group")} data-open={groupOpen || undefined}>
+                <b>{t(group ? "A Grubu" : "Fatura türü")}</b> <ChevronDown size={14} />
+              </span>
+              <div className={`${a.menu} ${a.groups}`} data-open={groupOpen || undefined}>
+                {["A", "B", "C"].map((name) => <span key={name} {...ui.target(`group${name}`)}><i>{name}</i>{t(`${name} Grubu`)}</span>)}
+              </div>
+            </div>
+          )}
+          <div className={a.filter}>
+            <span className={a.select} {...ui.target("period")} data-open={periodOpen || undefined}>
+              <CalendarDays size={15} className={a.green} /> <b>{t(period ? "Aralık 2026" : "Dönem seçin")}</b> <ChevronDown size={14} />
+            </span>
+            <div className={a.menu} data-open={periodOpen || undefined}>
+              <span {...ui.target("december")}>{t("Aralık 2026")}</span><span>{t("Kasım 2026")}</span><span>{t("Ekim 2026")}</span>
+            </div>
           </div>
         </div>
         <div className={a.progress}>
@@ -178,7 +191,7 @@ export function PrescriptionList({ ui, size, period, periodOpen, progress = 0, r
             state={progress >= at ? "done" : running && progress >= at - 0.14 ? "busy" : "idle"} />;
         }) : (
           <div className={a.empty}>
-            <b>{t(period ? "A Grubu Aralık 2026 dönemi için reçete bulunamadı" : "Kontrol edeceğiniz dönemi seçin")}</b>
+            <b>{t(period ? "A Grubu Aralık 2026 dönemi için reçete bulunamadı" : "Fatura türünü ve dönemi seçin")}</b>
             {period && <span className={a.import} {...ui.target("import")}><RefreshCw size={15} /> {t("Reçeteleri Medula'dan İçe Aktar")}</span>}
           </div>
         )}

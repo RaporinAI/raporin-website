@@ -25,12 +25,19 @@ const CARD_OUT = 0.65;
 const clamp = (value) => Math.max(0, Math.min(1, value));
 const smooth = (p) => p * p * p * (10 - 15 * p + 6 * p * p);
 
+/** i. hedefe gidiş süresi. Önceki durak yakınsa kısalır; yalnızca üstünde durulan yerden, biraz bekledikten sonra ayrılır. */
+const travel = (steps, i) => {
+  const previous = steps[i - 1];
+  if (!previous) return TRAVEL;
+  return Math.min(TRAVEL, previous[2] === undefined ? (steps[i][0] - previous[0]) * 0.65 : steps[i][0] - previous[2]);
+};
+
 /** Sahnenin o anki durumu: `after(sn)`, `ramp(baş, son)` (0-1; yavaş başlar, hızlanır, yumuşak biter) ve imlecin üstünde olduğu öğe için `target(ad)`. */
 function snapshot(scene, time, still) {
   const steps = scene.cursor ?? [];
   const index = still ? -1 : steps.findLastIndex(([arrive]) => time >= arrive - 0.12);
   const step = steps[index];
-  const leaving = steps[index + 1] && time > steps[index + 1][0] - TRAVEL + 0.12;
+  const leaving = steps[index + 1] && time > steps[index + 1][0] - travel(steps, index + 1) + 0.12;
   return {
     time,
     after: (s) => time >= s,
@@ -96,10 +103,10 @@ function Stage({ scene, layout, playing, still, onEnd, intro, outro }) {
       if (now < steps[i][0] || !places.current[i]) places.current[i] = locate(steps[i][1]) ?? places.current[i];
       return places.current[i] ?? at(i - 1);
     };
-    const i = steps.findLastIndex(([arrive]) => now >= arrive - TRAVEL);
+    const i = steps.findLastIndex(([arrive], n) => now >= arrive - travel(steps, n));
     const from = at(i - 1);
     const to = i < 0 ? from : at(i);
-    const p = i < 0 ? 1 : smooth(clamp((now - steps[i][0] + TRAVEL) / TRAVEL));
+    const p = i < 0 ? 1 : smooth(clamp((now - steps[i][0]) / travel(steps, i) + 1));
     // Elle hareket ettirilmiş gibi hafif kavisli yol.
     const bend = Math.sin(p * Math.PI) * 0.09;
     const x = from.x + (to.x - from.x) * p + (to.y - from.y) * bend;
