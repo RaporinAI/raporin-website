@@ -101,7 +101,7 @@
   .eyebrow { padding: 8px 12px; font-size: 10px; }
   .title { margin-top: 19px; font-size: clamp(31px, 8.7vw, 48px); line-height: 1.14; }
   .description { margin-top: 17px; font-size: 15px; line-height: 1.7; }
-  .benefits { display: grid; grid-template-columns: 1.35fr 1fr 1fr; gap: 8px; margin-top: 20px; }
+  .benefits { display: grid; grid-template-columns: 1.25fr 1fr 1.25fr; gap: 8px; margin-top: 20px; }
   .benefits li { font-size: 10px; gap: 5px; }
   .benefitIcon { flex-shrink: 0; width: 28px; height: 28px; }
   .benefitIcon svg { width: 15px; height: 15px; }

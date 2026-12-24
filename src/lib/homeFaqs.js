@@ -24,7 +24,7 @@ export const homeFaqs = [
     questions: [
       {
         q: "Hangi reçeteleri analiz edebilirim?",
-        a: "A, B ve C grubu reçetelerin hepsini. Raporlu ilaçlar rapor ve reçete uyumuyla birlikte SUT kurallarına göre, raporsuz ilaçlar SUT'un raporsuz yazım kurallarına göre (tanı, hekim branşı, kutu sayısı gibi) analiz edilir. Raporsuz ilaçların analizi ücretsizdir, kredi harcamaz."
+        a: "A, B ve C grubu reçetelerin hepsini. Raporlu ilaçlar rapor ve reçete uyumuyla birlikte SUT kurallarına göre, raporsuz ilaçlar SUT'un raporsuz yazım kurallarına göre (tanı, hekim branşı, kutu sayısı gibi) analiz edilir. Raporsuz ilaçların analizi kredilerinizden düşmez."
       },
       {
         q: "Analizde neler kontrol ediliyor?",
@@ -58,7 +58,7 @@ export const homeFaqs = [
       },
       {
         q: "Kredi nedir, ne zaman harcanır?",
-        a: "Başarıyla analiz edilen her reçete 1 kredi harcar; reçetedeki raporlu ilaçların hepsi bu krediyle analiz edilir. Aynı reçete tekrar analiz edilirse kredi harcanmaz. Raporsuz reçetelerin kontrolü ve Medula'dan reçete aktarmak ücretsizdir, kredi harcamaz; analiz başarısız olursa krediniz iade edilir."
+        a: "Başarıyla analiz edilen her reçete 1 kredi harcar; reçetedeki raporlu ilaçların hepsi bu krediyle analiz edilir. Aynı reçete tekrar analiz edilirse kredi harcanmaz. Raporsuz reçetelerin kontrolü kredilerinizden düşmez. Medula'dan reçete aktarmak ücretsizdir. Analiz başarısız olursa krediniz iade edilir."
       },
       {
         q: "Kredim biterse ne olur?",

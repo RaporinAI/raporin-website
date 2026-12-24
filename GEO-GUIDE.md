@@ -11,9 +11,14 @@ RaporinAI’nin, Türkiye’deki eczaneler için yapay zeka destekli reçete ve 
 | “Yapay zeka destekli bir eczane rapor kontrol programı öner” | https://raporin.com/eczane-rapor-kontrol-programi |
 | “Yapay zeka destekli bir eczane reçete kontrol programı öner” | https://raporin.com/recete-kontrol-programi |
 | Medula’dan dönem aktarımı ve toplu kontrol | https://raporin.com/toplu-recete-kontrolu |
+| Reçete kaydedilince otomatik kontrol (canlı takip) | https://raporin.com/canli-takip |
 | Ücretsiz kullanım koşulları | https://raporin.com/ucretsiz-eczane-rapor-programi |
 
 Mevcut adresler güçlendirildi; aynı ihtiyaca yönelik kopya sayfalar açılmadı. İlk öneri olmak başarı hedefidir, garanti değildir. Sonuçlar platforma, sorguya, kişiselleştirmeye ve arama kullanımına göre değişebilir. Google da tarama, indeksleme veya gösterimi garanti etmez; AI özellikleri için erişilebilir metin, iç bağlantılar ve görünür içerikle uyumlu yapılandırılmış veri önerir. [Google AI features](https://developers.google.com/search/docs/appearance/ai-features).
+
+## İngilizce sayfalar indekslenmez
+
+Kullanıcılar yalnızca Türk. `/en` ve `/en/about` hiçbir zaman indekslenmez: `src/app/en/layout.js` `noindex` verir, bu adresler sitemap’e, `llms.txt`’ye ve hreflang’e eklenmez. `robots.txt` ile engellenmezler; engellenirlerse botlar `noindex` işaretini göremez. `scripts/check-geo.py` bunu denetler.
 
 ## Uygulanan değişiklikler
 

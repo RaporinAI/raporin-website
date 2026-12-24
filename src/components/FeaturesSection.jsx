@@ -1,4 +1,5 @@
 "use client";
+import { useT } from "../lib/i18n";
 import { motion } from "framer-motion";
 import Image from "next/image";
 import {
@@ -13,6 +14,7 @@ import { RiSparkling2Fill } from "react-icons/ri";
 import { Radar } from "lucide-react";
 
 export default function FeaturesSection() {
+  const t = useT();
   const features = [
     {
       Icon: RiSparkling2Fill,
@@ -90,9 +92,9 @@ export default function FeaturesSection() {
           viewport={{ once: true }}
           transition={{ duration: 0.5 }}
         >
-          Öne Çıkan{" "}
+          {t("Öne Çıkan")}{" "}
           <span className="text-transparent bg-clip-text bg-gradient-to-r from-teal-500 to-emerald-600">
-            Özellikler
+            {t("Özellikler")}
           </span>
         </motion.h2>
         <motion.p
@@ -102,7 +104,7 @@ export default function FeaturesSection() {
           viewport={{ once: true }}
           transition={{ duration: 0.5, delay: 0.1 }}
         >
-          Dönemin tamamını Medula&apos;dan aktarın, tek tıkla analiz edin; yeni reçeteleri canlı takip kaydettiğiniz an kontrol etsin.
+          {t("Dönemin tamamını Medula'dan aktarın, tek tıkla analiz edin; yeni reçeteleri canlı takip kaydettiğiniz an kontrol etsin.")}
         </motion.p>
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5">
@@ -134,14 +136,14 @@ export default function FeaturesSection() {
                       <Icon size={34} />
                     </div>
                     <h3 className="mt-7 text-2xl lg:text-3xl font-bold text-gray-900 leading-snug">
-                      {f.title}
+                      {t(f.title)}
                     </h3>
                     <p className="mt-4 text-gray-700 leading-relaxed lg:text-lg max-w-xl">
-                      {f.desc}
+                      {t(f.desc)}
                     </p>
                     <div className="mt-auto pt-8">
                       <span className="inline-flex items-center gap-2 rounded-full bg-white/85 px-4 py-2 text-xs font-bold uppercase tracking-wider text-teal-700 ring-1 ring-teal-200 backdrop-blur-sm">
-                        Yapay Zeka Motoru
+                        {t("Yapay Zeka Motoru")}
                       </span>
                     </div>
                   </div>
@@ -168,7 +170,7 @@ export default function FeaturesSection() {
                   </div>
                   <div className={isWide ? "" : "mt-5"}>
                     <h3 className="flex items-center gap-2 text-lg font-semibold text-gray-900">
-                      {f.title}
+                      {t(f.title)}
                       {f.live && (
                         <span className="relative flex h-2 w-2" aria-hidden="true">
                           <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#17C6A3] opacity-60" />
@@ -176,12 +178,12 @@ export default function FeaturesSection() {
                         </span>
                       )}
                     </h3>
-                    <p className="mt-2 text-sm text-gray-600 leading-relaxed">{f.desc}</p>
+                    <p className="mt-2 text-sm text-gray-600 leading-relaxed">{t(f.desc)}</p>
                     {f.chips && (
                       <ul className="mt-4 flex flex-wrap gap-1.5">
                         {f.chips.map((chip) => (
                           <li key={chip} className="whitespace-nowrap rounded-full bg-teal-50 px-2.5 py-1 text-xs font-semibold text-teal-700 ring-1 ring-teal-100">
-                            {chip}
+                            {t(chip)}
                           </li>
                         ))}
                       </ul>

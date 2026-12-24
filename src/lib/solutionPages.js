@@ -9,13 +9,13 @@ export const solutionPages = {
     navLabel: "Eczane Rapor Kontrol Programı",
     title: "Yapay Zeka Destekli Eczane Rapor Kontrol Programı",
     productSchema: true,
-    updatedAt: "2026-09-11",
+    updatedAt: "2026-12-24",
     description:
-      "RaporinAI ile eczanede yapay zeka destekli rapor kontrolü: Medula aktarımı, PDF analizi ve SUT kriterlerine göre açıklamalı sonuçlar.",
+      "Yapay zeka destekli eczane rapor kontrolü: rapor süresi, teşhis, branş ve doz SUT’a göre denetlenir. Raporsuz reçeteler de aynı programda kontrol edilir.",
     h1: "Eczane Rapor Kontrol Programı",
     lead:
       "Raporlu bir ilacın SGK tarafından karşılanması için yalnızca raporun var olması yetmez. Rapor süresi, teşhis kodu, raporu düzenleyen hekimin branşı ve SUT'un o ilaç için aradığı kriterlerin tamamının tutması gerekir. RaporinAI bu denetimi sizin yerinize yapar.",
-    screenshot: { src: "/screens/analiz-sonuclari.png", alt: "RaporinAI rapor analiz sonuçları ekranı" },
+    screenshot: { src: "/screens/rapor-analiz-sonucu.png", alt: "RaporinAI rapor analiz sonuçları ekranı" },
     intro: [
       "Bir raporu elle kontrol etmek, tek başına birkaç dakika sürer. Rapor tarihine bakarsınız, teşhis kodunu SUT'taki ilgili maddeyle karşılaştırırsınız, raporu yazan hekimin o ilacı yazmaya yetkili branşta olup olmadığını kontrol edersiniz, gerekiyorsa tahlil değerlerine bakarsınız. Bir fatura döneminde yüzlerce raporlu ilaç varsa bu işi tek tek yapmak pratikte mümkün değildir.",
       "Sonuç, eczanenin fark etmeden hatalı reçete teslim etmesi ve kesintiyi aylar sonra öğrenmesidir. O noktada düzeltme şansı çoğunlukla kalmamıştır.",
@@ -57,6 +57,12 @@ export const solutionPages = {
         ],
       },
       {
+        h2: "Raporsuz reçeteler de aynı programda",
+        body: [
+          "RaporinAI yalnızca raporlu ilaçlara bakmaz. A, B ve C grubu reçetelerdeki raporsuz ilaçları da SUT'un raporsuz yazım kurallarına göre kontrol eder: tanı, reçeteyi yazan hekimin branşı ve kutu sayısı gibi. Bunun için ayrı bir program kullanmanız gerekmez.",
+        ],
+      },
+      {
         h2: "Elinizde sadece PDF varsa",
         body: [
           "Medula'ya bağlanmadan, elinizdeki bir rapor PDF'ini yükleyerek de tekil kontrol yapabilirsiniz. Hastanın ve hekimin kişisel bilgileri, dosya bilgisayarınızdan çıkmadan önce otomatik olarak maskelenir.",
@@ -67,6 +73,10 @@ export const solutionPages = {
       {
         q: "Rapor kontrol programı SGK kesintisini tamamen önler mi?",
         a: "Program, SUT kriterleri üzerinden tespit edilebilen uygunsuzlukları fatura teslim edilmeden önce gösterir. Böylece düzeltilebilir hataları düzeltme şansı bulursunuz. Kesinti kararı her durumda SGK'ya aittir.",
+      },
+      {
+        q: "Yalnızca raporlu ilaçları mı kontrol ediyor?",
+        a: "Hayır. A, B ve C grubu reçetelerin tamamı kontrol edilir. Raporlu ilaçlarda rapor koşulları ve rapor–reçete uyumu, raporsuz ilaçlarda SUT'un raporsuz yazım kuralları değerlendirilir.",
       },
       {
         q: "Süresi dolmuş raporları da gösteriyor mu?",
@@ -91,23 +101,43 @@ export const solutionPages = {
     navLabel: "Reçete Kontrol Programı",
     title: "Yapay Zeka Destekli Eczane Reçete Kontrol Programı",
     productSchema: true,
-    updatedAt: "2026-09-11",
+    updatedAt: "2026-12-24",
     description:
-      "RaporinAI, yapay zeka destekli eczane reçete kontrol programıdır. Medula reçetelerinde SUT kriterlerini ve reçete–rapor doz uyumunu analiz edin.",
+      "A, B ve C grubu, raporlu ve raporsuz tüm reçeteleri yapay zeka ile kontrol edin. Tanı, branş, doz ve SUT uygunluğu hasta eczanedeyken önünüzde.",
     h1: "Reçete Kontrol Programı",
     lead:
-      "Bir reçetedeki hatayı fark etmek için en iyi an, hasta hâlâ eczanedeyken. RaporinAI tek bir reçeteyi saniyeler içinde analiz eder; düzeltilebilir bir sorun varsa hasta gitmeden görürsünüz.",
-    screenshot: { src: "/screens/recete-detay.png", alt: "RaporinAI reçete detayı ve tekil analiz ekranı" },
+      "Bir reçetedeki hatayı fark etmek için en iyi an, hasta hâlâ eczanedeyken. Raporlu ya da raporsuz, A, B veya C grubu fark etmez: RaporinAI reçeteyi saniyeler içinde analiz eder; düzeltilebilir bir sorun varsa hasta gitmeden görürsünüz.",
+    screenshot: { src: "/screens/recete-detay-paneli.png", alt: "RaporinAI reçete detayı ve tekil analiz ekranı" },
     intro: [
       "Reçete kontrolü ile rapor kontrolü aynı şey değildir. Rapor kontrolü dönem sonunda, toplu ve geriye dönük yapılır. Reçete kontrolü ise anlık bir karardır: hasta tezgâhta beklerken, bu reçeteyi karşılamak güvenli mi?",
       "Bu anda yapılan kontrolün değeri yüksektir, çünkü hata bulunursa hâlâ çözüm üretilebilir. Hasta hekime geri yönlendirilebilir, eksik rapor talep edilebilir, miktar düzeltilebilir. Reçete karşılandıktan ve hasta ayrıldıktan sonra bu seçeneklerin hiçbiri yoktur.",
     ],
     sections: [
       {
+        h2: "A, B ve C grubu: raporlu ve raporsuz tüm reçeteler",
+        body: [
+          "Kesinti riski yalnızca raporlu ilaçlarda değildir. Raporsuz yazılan bir ilaç da tanı, hekim branşı ya da kutu sınırı yüzünden SUT'a uymayabilir. RaporinAI reçetedeki her ilacı kendi kuralına göre değerlendirir.",
+        ],
+        list: [
+          {
+            title: "Raporlu ilaçlar",
+            body: "Rapor koşulları, SUT'un o ilaç için aradığı kriterler ve reçetedeki miktarın rapordaki doza uyumu.",
+          },
+          {
+            title: "Raporsuz ilaçlar",
+            body: "SUT'un raporsuz yazım kuralları: tanı, reçeteyi yazan hekimin branşı, kutu sayısı ve birlikte kullanım gibi. Bu kontroller kredilerinizden düşmez.",
+          },
+          {
+            title: "Kaydettiğiniz anda kontrol",
+            body: "Canlı takip, Medula'ya kaydettiğiniz reçeteyi arka planda kontrol eder; sorun varsa ekranın kenarında uyarı açılır.",
+          },
+        ],
+      },
+      {
         h2: "Tek reçete, saniyeler içinde sonuç",
         body: [
           "Medula'dan aktardığınız reçetelerden birinin detayına girip içindeki tek bir ilacı analize alabilirsiniz. Tüm dönemi taramanıza gerek yoktur; o an elinizdeki reçeteye odaklanırsınız.",
-          "Analiz, ilacın raporla ilişkisini ve SUT'un o ilaç için aradığı koşulları birlikte değerlendirir. Sonuç kriter bazında sunulur, yani sorunun tam olarak nerede olduğunu görürsünüz.",
+          "Analiz, SUT'un o ilaç için aradığı koşulları ve ilaç raporluysa raporla ilişkisini birlikte değerlendirir. Sonuç kriter bazında sunulur, yani sorunun tam olarak nerede olduğunu görürsünüz.",
         ],
       },
       {
@@ -126,6 +156,10 @@ export const solutionPages = {
     ],
     faq: [
       {
+        q: "Hangi reçete gruplarını kontrol ediyor?",
+        a: "A, B ve C grubu reçetelerin tamamını, raporlu ve raporsuz ilaçlarıyla birlikte kontrol eder.",
+      },
+      {
         q: "Reçete kontrolü ne kadar sürüyor?",
         a: "Tek bir ilacın analizi saniyeler içinde tamamlanır. Hasta tezgâhta beklerken kontrol etmek için tasarlanmıştır.",
       },
@@ -135,7 +169,7 @@ export const solutionPages = {
       },
       {
         q: "Raporsuz reçeteler için de kullanılabilir mi?",
-        a: "Evet, üstelik ücretsiz. Raporsuz ilaçlar SUT'un raporsuz yazım kurallarına göre kontrol edilir ve kredi harcamaz. Raporlu ilaçlarda rapor–reçete uyumu da ayrıca değerlendirilir.",
+        a: "Evet. Raporsuz ilaçlar SUT'un raporsuz yazım kurallarına göre kontrol edilir ve kredilerinizden düşmez. Raporlu ilaçlarda rapor–reçete uyumu da ayrıca değerlendirilir.",
       },
     ],
     related: ["eczane-rapor-kontrol-programi", "toplu-recete-kontrolu", "medula-rapor-kontrol"],
@@ -145,12 +179,13 @@ export const solutionPages = {
     slug: "medula-rapor-kontrol",
     navLabel: "Medula Rapor Kontrol",
     title: "Medula Rapor Kontrol — Entegre Reçete Aktarımı",
+    updatedAt: "2026-12-24",
     description:
-      "Medula'daki reçeteleri tek tıkla aktarıp analiz edin. Medula şifreniz sunucularımıza gönderilmez; giriş uygulama içindeki tarayıcıdan sizin tarafınızdan yapılır.",
+      "Medula'daki A, B ve C grubu reçeteleri aktarın, raporlu ve raporsuz ilaçlarıyla analiz edin. Medula şifreniz sunucularımıza gönderilmez.",
     h1: "Medula Rapor Kontrol",
     lead:
-      "RaporinAI, Medula'daki reçetelerinizi uygulamaya aktarır ve analizi bu veri üzerinden yapar. Elle veri girmeniz, ekran görüntüsü almanız ya da rapor indirmeniz gerekmez.",
-    screenshot: { src: "/screens/recete-aktarimi.png", alt: "Medula'dan RaporinAI'ye reçete aktarımı ekranı" },
+      "RaporinAI, Medula'daki A, B ve C grubu reçetelerinizi uygulamaya aktarır ve analizi bu veri üzerinden yapar. Elle veri girmeniz, ekran görüntüsü almanız ya da rapor indirmeniz gerekmez.",
+    screenshot: { src: "/screens/medula-recete-aktarimi.png", alt: "Medula'dan RaporinAI'ye reçete aktarımı ekranı" },
     intro: [
       "Rapor kontrol araçlarının çoğunda en büyük sürtünme veri girişidir. Kontrol edilecek her rapor için bilgilerin elle girilmesi ya da dosya yüklenmesi gerekir; bu da aracı günlük akışta kullanılamaz hâle getirir.",
       "RaporinAI bu adımı ortadan kaldırır. Uygulama içindeki Medula ekranından giriş yapar, fatura türünü ve dönemi seçersiniz; o döneme ait reçeteler analiz edilmek üzere aktarılır.",
@@ -165,7 +200,7 @@ export const solutionPages = {
       {
         h2: "Dönem seçin, aktarın, analize başlayın",
         body: [
-          "Aktarım fatura dönemi bazındadır. Fatura türünü ve dönemi seçersiniz, o kapsamdaki reçeteler listelenir. Buradan sonra iki yol vardır: tek bir reçetenin detayına girip o ilacı analiz etmek, ya da dönemdeki tüm raporlu ilaçları tek tıkla toplu analize almak.",
+          "Aktarım fatura dönemi bazındadır. Fatura türünü ve dönemi seçersiniz, o kapsamdaki reçeteler listelenir. Buradan sonra iki yol vardır: tek bir reçetenin detayına girip o ilacı analiz etmek, ya da dönemin bütün reçetelerini raporlu ve raporsuz ilaçlarıyla tek tıkla toplu analize almak.",
         ],
       },
       {
@@ -186,7 +221,7 @@ export const solutionPages = {
       },
       {
         q: "Hangi dönemleri aktarabilirim?",
-        a: "Fatura türünü ve dönemi seçerek o kapsamdaki reçeteleri aktarabilirsiniz.",
+        a: "Fatura türünü (A, B ya da C grubu) ve dönemi seçerek o kapsamdaki reçeteleri aktarabilirsiniz.",
       },
     ],
     related: ["toplu-recete-kontrolu", "eczane-rapor-kontrol-programi", "recete-kontrol-programi"],
@@ -196,12 +231,13 @@ export const solutionPages = {
     slug: "sut-kontrol-programi",
     navLabel: "SUT Kontrol Programı",
     title: "SUT Kontrol Programı — Güncel SUT Kurallarına Göre Analiz",
+    updatedAt: "2026-12-24",
     description:
-      "Reçete ve raporlarınızı güncel Sağlık Uygulama Tebliği kurallarına göre denetleyin. SUT değişikliklerini takip etme yükünü programa bırakın.",
+      "Raporlu ve raporsuz tüm reçetelerinizi güncel Sağlık Uygulama Tebliği kurallarına göre denetleyin. SUT değişikliklerini takip etme yükünü programa bırakın.",
     h1: "SUT Kontrol Programı",
     lead:
-      "Sağlık Uygulama Tebliği, SGK'nın hangi ilacı hangi koşullarda ödediğini belirleyen metindir ve düzenli olarak değişir. RaporinAI analizlerini güncel SUT kuralları üzerinden yapar; değişiklikleri takip etme yükü sizde kalmaz.",
-    screenshot: { src: "/screens/sonuc.png", alt: "SUT kriterleri bazında analiz sonucu ekranı" },
+      "Sağlık Uygulama Tebliği, SGK'nın hangi ilacı hangi koşullarda ödediğini belirleyen metindir ve düzenli olarak değişir. RaporinAI, raporlu ve raporsuz reçeteleri güncel SUT kuralları üzerinden analiz eder; değişiklikleri takip etme yükü sizde kalmaz.",
+    screenshot: { src: "/screens/sut-kriter-sonucu.png", alt: "SUT kriterleri bazında analiz sonucu ekranı" },
     intro: [
       "SUT'un pratikteki zorluğu hacminde değil, değişkenliğinde. Bir ilacın ödeme koşulu değiştiğinde bunu fark etmeyen eczane, aylarca aynı hatayı tekrarlayabilir. Kesinti geldiğinde ise geriye dönük düzeltme şansı yoktur.",
       "İkinci zorluk, kuralların tek bir yerde toplanmamış olması. Bir ilacın ödenebilmesi için gereken koşullar; ilaca özel maddede, genel hükümlerde ve ekli listelerde dağınık hâlde bulunabilir.",
@@ -225,6 +261,7 @@ export const solutionPages = {
         h2: "Nerede kullanılır?",
         body: [
           "SUT kontrolü ayrı bir modül değil, her analizin temelidir. Tek bir reçeteyi kontrol ederken de, dönemin tamamını toplu analize alırken de değerlendirme aynı kural setine göre yapılır.",
+          "A, B ve C grubu reçetelerin hepsi bu kapsamdadır. Raporlu ilaçlarda rapor koşulları, raporsuz ilaçlarda SUT'un raporsuz yazım kuralları uygulanır.",
         ],
       },
     ],
@@ -239,7 +276,7 @@ export const solutionPages = {
       },
       {
         q: "SUT kontrolü ile rapor kontrolü aynı şey mi?",
-        a: "Rapor kontrolü, SUT kurallarının raporlu ilaçlara uygulanmasıdır. SUT ise bu kuralların kaynağıdır ve reçete kontrolünde de aynı kural seti kullanılır.",
+        a: "Rapor kontrolü, SUT kurallarının raporlu ilaçlara uygulanmasıdır. SUT kontrolü daha geniştir: raporsuz reçetelerdeki tanı, branş ve kutu sınırı gibi kuralları da kapsar.",
       },
     ],
     related: ["eczane-rapor-kontrol-programi", "recete-kontrol-programi", "toplu-recete-kontrolu"],
@@ -249,15 +286,16 @@ export const solutionPages = {
     slug: "toplu-recete-kontrolu",
     navLabel: "Toplu Reçete Kontrolü",
     title: "Toplu Reçete Kontrolü — Dönemin Tamamını Tek Tıkla Analiz",
+    updatedAt: "2026-12-24",
     description:
-      "Fatura dönemindeki tüm raporlu ilaçları tek tıkla sıraya alın, arka planda analiz edilsin. Bittiğinde uygun olmayanları tek filtreyle listeleyin.",
+      "Fatura dönemindeki A, B ve C grubu tüm reçeteleri, raporlu ve raporsuz ilaçlarıyla tek tıkla analiz edin. Uygun olmayanları tek filtreyle listeleyin.",
     h1: "Toplu Reçete Kontrolü",
     lead:
-      "Fatura teslimine günler kala yüzlerce reçeteyi tek tek açmak gerçekçi değil. RaporinAI dönemdeki tüm raporlu ilaçları tek tıkla sıraya alır, arka planda sırayla analiz eder ve size yalnızca sorunlu olanları gösterir.",
-    screenshot: { src: "/screens/toplu-analiz.png", alt: "Fatura dönemindeki reçetelerin toplu analiz ekranı" },
+      "Fatura teslimine günler kala yüzlerce reçeteyi tek tek açmak gerçekçi değil. RaporinAI dönemin bütün reçetelerini, raporlu ve raporsuz ilaçlarıyla tek tıkla sıraya alır, arka planda sırayla analiz eder ve size yalnızca sorunlu olanları gösterir.",
+    screenshot: { src: "/screens/toplu-analiz-paneli.png", alt: "Fatura dönemindeki reçetelerin toplu analiz ekranı" },
     intro: [
-      "Toplu kontrol, RaporinAI'nin diğer araçlardan en belirgin ayrıldığı nokta. Tek tek kontrol eden bir araç, dönem sonundaki asıl yükü çözmez — çünkü sorun bir raporu kontrol etmenin zorluğu değil, kontrol edilmesi gereken rapor sayısıdır.",
-      "Dönemi aktardıktan sonra tek tıkla tüm raporlu ilaçları analize alırsınız. Analiz arka planda ilerlerken uygulamayı kullanmaya devam edebilirsiniz.",
+      "Toplu kontrol, RaporinAI'nin diğer araçlardan en belirgin ayrıldığı nokta. Tek tek kontrol eden bir araç, dönem sonundaki asıl yükü çözmez — çünkü sorun bir reçeteyi kontrol etmenin zorluğu değil, kontrol edilmesi gereken reçete sayısıdır.",
+      "Dönemi aktardıktan sonra A, B ve C grubu reçeteleri tek tıkla analize alırsınız. Analiz arka planda ilerlerken uygulamayı kullanmaya devam edebilirsiniz.",
     ],
     sections: [
       {
@@ -283,8 +321,12 @@ export const solutionPages = {
     ],
     faq: [
       {
+        q: "Raporsuz reçeteler de toplu analize giriyor mu?",
+        a: "Evet. Dönemdeki raporsuz ilaçlar da SUT'un raporsuz yazım kurallarına göre kontrol edilir ve kredilerinizden düşmez.",
+      },
+      {
         q: "Toplu analiz ne kadar sürüyor?",
-        a: "Süre dönemdeki raporlu ilaç sayısına bağlıdır. Analiz arka planda sırayla ilerler; beklemeniz gerekmez, uygulamayı kullanmaya devam edebilirsiniz.",
+        a: "Süre dönemdeki ilaç sayısına bağlıdır. Analiz arka planda sırayla ilerler; beklemeniz gerekmez, uygulamayı kullanmaya devam edebilirsiniz.",
       },
       {
         q: "Aynı dönemi birden çok kez analiz edebilir miyim?",
@@ -300,6 +342,86 @@ export const solutionPages = {
       },
     ],
     related: ["medula-rapor-kontrol", "eczane-rapor-kontrol-programi", "recete-kontrol-programi"],
+  },
+  "canli-takip": {
+    slug: "canli-takip",
+    navLabel: "Canlı Takip",
+    title: "Canlı Takip — Reçete Kaydedilince Otomatik SUT Kontrolü",
+    updatedAt: "2026-12-24",
+    description:
+      "Medula'ya kaydettiğiniz A, B ve C grubu reçeteler kendiliğinden kontrol edilir. Sorun varsa gerekçesiyle ekranda uyarı açılır, hasta eczanedeyken görürsünüz.",
+    h1: "Canlı Reçete Takibi",
+    lead:
+      "Canlı takip açıkken reçeteyi kaydetmeniz yeterlidir. RaporinAI reçeteyi Medula'dan yakalar, raporlu ve raporsuz ilaçlarını SUT'a göre kontrol eder ve sorun bulursa ekranın kenarında gerekçesiyle uyarır.",
+    screenshot: { src: "/screens/canli-takip.png", alt: "RaporinAI canlı takip: uygun değil uyarısı ve bugünkü reçetelerin sonuç listesi" },
+    intro: [
+      "Hatalı bir reçeteyi düzeltmenin en kolay zamanı, hasta henüz eczanedeyken ya da hekime ulaşmak mümkünken olan zamandır. Aynı hata dönem sonunda fark edildiğinde ilaç çoktan teslim edilmiştir.",
+      "Yoğun saatlerde her reçete için ayrı bir programa geçip kontrol başlatmak ise gerçekçi değildir. Canlı takip bu adımı kaldırır: siz her zamanki gibi çalışırsınız, kontrol arka planda yapılır.",
+    ],
+    sections: [
+      {
+        h2: "Canlı takip nasıl çalışır?",
+        body: [
+          "Reçeteyi ister kullandığınız eczane otomasyon programından, ister RaporinAI içindeki Medula ekranından kaydedin. RaporinAI günün reçetelerini Medula'dan düzenli aralıklarla okur ve yeni kaydedileni kontrole alır. Ana pencereyi açmanız ya da bir düğmeye basmanız gerekmez.",
+        ],
+        list: [
+          {
+            title: "Uygun değilse ya da dikkat gerekiyorsa",
+            body: "Ekranın kenarında bir kart açılır. Reçete numarası, sorunlu ilaç ve nedeni kartta yazar; siz kapatana kadar ekranda kalır.",
+          },
+          {
+            title: "Uygunsa",
+            body: "Kart açılmaz, işiniz bölünmez. Kısa bir bilgi etiketi görünür ve reçete günün listesine eklenir.",
+          },
+          {
+            title: "Ayrıntıya bakmak isterseniz",
+            body: "Listeden reçeteye, oradan ilaca geçersiniz. Kontrol özeti, SUT kriterleri ve reçete ile rapor dozu aynı küçük pencerede açılır.",
+          },
+        ],
+      },
+      {
+        h2: "Hangi reçeteler takip edilir?",
+        body: [
+          "A, B ve C grubu reçeteler takip edilir. Hangi grupların izleneceğini ayarlardan seçersiniz; seçim eczanenizdeki bütün bilgisayarlarda geçerli olur.",
+          "Canlı takip ilk kurulumda kapalı gelir ve siz onaylayınca başlar. Yalnızca açtıktan sonra kaydedilen reçeteler kontrol edilir; önceki reçeteler kendiliğinden analize girmez.",
+        ],
+      },
+      {
+        h2: "Birden çok bilgisayarı olan eczanelerde",
+        body: [
+          "Medula'yı aynı anda tek bir bilgisayar izler, sonuçlar canlı takibin açık olduğu bütün bilgisayarlarda görünür. Aynı reçete her bilgisayarda ayrı ayrı analiz edilmez. İzleyen bilgisayar kapanırsa görevi bir başkası devralır.",
+        ],
+      },
+      {
+        h2: "Toplu kontrolün yerini tutar mı?",
+        body: [
+          "İkisi birbirini tamamlar. Canlı takip hatayı gün içinde yakalar; dönem sonundaki toplu kontrol ise takip kapalıyken kaydedilen reçeteleri de kapsar. Gün içinde sonuçlanan analizler toplu kontrolde yeniden yapılmaz.",
+        ],
+      },
+    ],
+    faq: [
+      {
+        q: "Canlı takip eczane otomasyon programımla çalışır mı?",
+        a: "Evet. Canlı takip reçeteyi otomasyon programınızdan değil, Medula'dan okur. Bu yüzden kullandığınız programı değiştirmeniz ya da ayrıca entegrasyon kurdurmanız gerekmez.",
+      },
+      {
+        q: "Canlı takip kredi kullanır mı?",
+        a: "Raporlu ilaç içeren reçeteler, elle başlattığınız analizde olduğu gibi kredi kullanır. Raporsuz ilaçların kontrolü kredilerinizden düşmez.",
+      },
+      {
+        q: "RaporinAI penceresini kapatırsam takip durur mu?",
+        a: "Hayır. Ana pencereyi kapattığınızda uygulama saatin yanındaki simgede çalışmaya devam eder. İsterseniz Windows açılınca kendiliğinden başlamasını da seçebilirsiniz.",
+      },
+      {
+        q: "Medula'ya giriş yapmam gerekir mi?",
+        a: "Evet. Reçetelerin okunabilmesi için RaporinAI içinden Medula'ya giriş yapılmış olmalıdır. Oturum kapanırsa canlı takip düğmesi turuncuya döner ve yeniden giriş yapmanızı ister.",
+      },
+      {
+        q: "Canlı takibi istediğim zaman kapatabilir miyim?",
+        a: "Evet. Takibi ayarlardan tamamen kapatabilir ya da yalnızca istediğiniz reçete gruplarını açık bırakabilirsiniz.",
+      },
+    ],
+    related: ["recete-kontrol-programi", "toplu-recete-kontrolu", "medula-rapor-kontrol"],
   },
 };
 

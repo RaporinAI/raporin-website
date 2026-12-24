@@ -26,7 +26,7 @@ export const metadata = {
     template: "%s | RaporinAI"
   },
   description:
-    "RaporinAI: yapay zeka destekli eczane reçete ve rapor kontrol programı. Medula aktarımı, toplu analiz ve SUT kriterlerine göre kontrol. Ücretsiz krediyle deneyin, kredi kartı gerekmez.",
+    "Yapay zeka destekli eczane reçete ve rapor kontrol programı. A, B ve C grubu, raporlu ve raporsuz tüm reçeteleri SUT’a göre kontrol edin. Ücretsiz krediyle deneyin.",
   // Google keywords meta etiketini yok sayar; kısa ve odaklı tutuyoruz.
   keywords: [
     "Eczane Reçete ve Rapor Kontrol Programı",
@@ -52,7 +52,7 @@ export const metadata = {
     url: "https://raporin.com",
     title: "RaporinAI — Yapay Zeka Destekli Eczane Reçete ve Rapor Kontrolü",
     description:
-      "Medula aktarımı, PDF ile rapor kontrolü ve toplu reçete analizi. SUT kriterlerine göre açıklamalı sonuçlar. Eczanenize uygun aylık veya yıllık paketler.",
+      "A, B ve C grubu, raporlu ve raporsuz tüm reçeteler tek programda. Medula aktarımı, toplu analiz ve SUT kriterlerine göre açıklamalı sonuçlar.",
     siteName: "RaporinAI",
     images: [
       {
@@ -67,7 +67,7 @@ export const metadata = {
     card: "summary_large_image",
     title: "RaporinAI — Yapay Zeka Destekli Eczane Reçete ve Rapor Kontrolü",
     description:
-      "Medula’dan reçete aktarın, raporlu ilaçları toplu analiz edin ve SUT kriterlerine göre sonuçları inceleyin.",
+      "Medula’dan reçete aktarın, raporlu ve raporsuz tüm reçeteleri toplu analiz edin, sonuçları SUT kriterlerine göre inceleyin.",
     images: ["/og-image.png"],
     creator: "@raporinai",
   },

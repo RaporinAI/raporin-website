@@ -95,11 +95,27 @@ for path in ["/kvkk", "/en"]:
     assert not any(schema.get("@type") == "SoftwareApplication" for schema in page.schemas), path
     print("PASS site identity without inherited Turkish product schema:", path)
 
+# Kullanıcılar yalnızca Türk: İngilizce sayfalar hiçbir zaman indekslenmez.
+for path in ["/en", "/en/about"]:
+    html, _ = fetch(path)
+    directives = [meta.get("content", "") for meta in Page(html).metas if meta.get("name") == "robots"]
+    assert directives and all("noindex" in content for content in directives), (path, "English pages must stay noindex")
+print("PASS English pages are noindex")
+
+# /en, Türkçe ana sayfayla aynı bileşenleri çizer; sözlükte (src/lib/i18n/en.js) karşılığı olmayan metin Türkçe kalır.
+html, _ = fetch("/en")
+visible = [normalize(part).replace("Türkiye", "") for part in Page(html).text]
+for part in visible:
+    if re.search("[çğıöşüÇĞİÖŞÜ]", part) and not re.search("KairoLabs|Metropol", part):
+        print("WARN untranslated text on /en:", part[:100])
+
 robots, _ = fetch("/robots.txt")
 assert "Cloudflare Managed" not in robots, "CDN adds competing robots rules; review live Cloudflare settings"
 for block in re.split(r"\n\s*\n", robots):
     if re.search(r"user-agent:", block, re.I):
         assert re.search(r"^allow:\s*/\s*$", block, re.I | re.M), block
+        # /en burada engellenirse botlar sayfadaki noindex'i göremez.
+        assert not re.search(r"^disallow:\s*/en\b", block, re.I | re.M), block
         for private in ["/api/", "/private/", "/reset-password", "/verify-email"]:
             assert re.search(r"^disallow:\s*" + re.escape(private) + r"\s*$", block, re.I | re.M), block
 print("PASS crawler rules and private route exclusions")
@@ -111,12 +127,14 @@ urls = [entry.findtext("s:loc", namespaces=ns) for entry in entries]
 assert len(urls) == len(set(urls)), "duplicate sitemap URLs"
 for path in paths:
     assert CANONICAL + (path if path != "/" else "") in urls, path
+assert not any(re.search(r"raporin\.com/en(/|$)", url) for url in urls), "English pages must not be in the sitemap"
 assert all("reset-password" not in url and "verify-email" not in url for url in urls)
 print("PASS sitemap discovery")
 
 llms, headers = fetch("/llms.txt")
 assert headers.get_content_type() == "text/plain"
 assert llms.startswith("# RaporinAI\n") and "SGK ödeme onayı" in llms
+assert not re.search(r"raporin\.com/en\b", llms), "English pages must not be in llms.txt"
 for url in re.findall(r"\]\((https://raporin\.com[^)]+)\)", llms):
     fetch(url.removeprefix(CANONICAL).split("#")[0] or "/")
 print("PASS llms.txt content type and all linked pages")

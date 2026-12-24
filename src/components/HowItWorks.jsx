@@ -1,5 +1,6 @@
 "use client";
 
+import { useT } from "../lib/i18n";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { motion } from "framer-motion";
 import { CalendarRange, ChevronDown, ChevronRight, FileText, Pause, Play, Radar, RotateCcw } from "lucide-react";
@@ -34,6 +35,7 @@ const MODES = [
 ];
 
 export default function HowItWorks() {
+  const t = useT();
   const [mode, setMode] = useState(0);
   const [step, setStep] = useState(0);
   const [run, setRun] = useState(0);
@@ -110,17 +112,17 @@ export default function HowItWorks() {
           transition={{ duration: 0.5 }}
         >
           <h2 className="text-4xl font-bold mb-4 text-gray-900">
-            Nasıl{" "}
-            <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#17C6A3] to-[#0F918B]">Çalışır?</span>
+            {t("Nasıl")}{" "}
+            <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#17C6A3] to-[#0F918B]">{t("Çalışır?")}</span>
           </h2>
           <p className="text-gray-600 text-lg max-w-2xl mx-auto">
-            RaporinAI&apos;yi üç şekilde kullanabilirsiniz. İhtiyacınıza göre birini ya da hepsini birlikte kullanın.
+            {t("RaporinAI'yi üç şekilde kullanabilirsiniz. İhtiyacınıza göre birini ya da hepsini birlikte kullanın.")}
           </p>
         </motion.div>
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-start">
           {/* Kullanım şekilleri ve adımları: solda, kenar menüsü gibi */}
-          <nav className="lg:col-span-4 xl:col-span-3 space-y-2" aria-label="Kullanım şekli">
+          <nav className="lg:col-span-4 xl:col-span-3 space-y-2" aria-label={t("Kullanım şekli")}>
             {MODES.map((m, index) => {
               const active = index === mode;
               return (
@@ -146,8 +148,8 @@ export default function HowItWorks() {
                       <m.Icon size={18} />
                     </span>
                     <span className="min-w-0 flex-1">
-                      <span className={`block font-semibold ${active ? "text-gray-900" : "text-gray-800"}`}>{m.label}</span>
-                      <span className="block truncate text-xs text-gray-500">{m.tagline}</span>
+                      <span className={`block font-semibold ${active ? "text-gray-900" : "text-gray-800"}`}>{t(m.label)}</span>
+                      <span className="block truncate text-xs text-gray-500">{t(m.tagline)}</span>
                     </span>
                     {active ? (
                       <ChevronDown size={18} className="flex-none text-teal-600" />
@@ -166,9 +168,9 @@ export default function HowItWorks() {
                           <li key={item.id} className="relative">
                             <span className={`absolute -left-[21.5px] top-3 h-2.5 w-2.5 rounded-full ring-4 ring-white ${on ? "bg-[#17C6A3]" : "bg-teal-100"}`} />
                             <button type="button" onClick={() => show(index, i)} aria-current={on ? "step" : undefined} className="w-full py-2 text-left">
-                              <span className={`block text-sm ${on ? "font-semibold text-gray-900" : "text-gray-500 hover:text-gray-700"}`}>{item.title}</span>
+                              <span className={`block text-sm ${on ? "font-semibold text-gray-900" : "text-gray-500 hover:text-gray-700"}`}>{t(item.title)}</span>
                               <span className={`grid transition-all duration-300 ${on ? "grid-rows-[1fr] opacity-100 mt-1" : "grid-rows-[0fr] opacity-0"}`}>
-                                <span className="overflow-hidden text-xs leading-relaxed text-gray-500">{item.desc}</span>
+                                <span className="overflow-hidden text-xs leading-relaxed text-gray-500">{t(item.desc)}</span>
                               </span>
                               {on && (
                                 <span className="mt-2 block h-0.5 overflow-hidden rounded-full bg-teal-50">
@@ -201,7 +203,7 @@ export default function HowItWorks() {
                   type="button"
                   onClick={() => setPlaying((p) => !p)}
                   className="inline-flex h-8 w-8 flex-none items-center justify-center rounded-full bg-white text-teal-700 ring-1 ring-teal-200 transition hover:bg-teal-50"
-                  aria-label={playing ? "Canlandırmayı duraklat" : "Canlandırmayı oynat"}
+                  aria-label={t(playing ? "Canlandırmayı duraklat" : "Canlandırmayı oynat")}
                 >
                   {playing ? <Pause size={14} /> : <Play size={14} />}
                 </button>
@@ -209,12 +211,12 @@ export default function HowItWorks() {
                   type="button"
                   onClick={() => show(mode, step)}
                   className="inline-flex h-8 w-8 flex-none items-center justify-center rounded-full bg-white text-teal-700 ring-1 ring-teal-200 transition hover:bg-teal-50"
-                  aria-label="Bu adımı baştan oynat"
+                  aria-label={t("Bu adımı baştan oynat")}
                 >
                   <RotateCcw size={14} />
                 </button>
                 <p className="text-sm text-gray-600 truncate">
-                  <span className="font-semibold text-gray-900">{current.label}</span> · {step + 1}/{current.scenes.length} · {scene.title}
+                  <span className="font-semibold text-gray-900">{t(current.label)}</span> · {step + 1}/{current.scenes.length} · {t(scene.title)}
                 </p>
               </div>
             </div>

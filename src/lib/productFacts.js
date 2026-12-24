@@ -24,7 +24,7 @@ export const product = {
     "Medula’dan reçete aktarımı",
     "PDF ile tekil rapor kontrolü",
     "A, B ve C grubu reçetelerin toplu analizi",
-    "Raporsuz ilaçların ücretsiz kontrolü",
+    "Raporsuz ilaçların kredi harcamadan kontrolü",
     "Kaydedilen reçetelerin canlı takibi",
     "Reçete–rapor doz karşılaştırması",
     "SUT kriterlerine göre açıklamalı analiz sonuçları",
@@ -72,7 +72,7 @@ export function buildSoftwareSchema({ description, offers }) {
     inLanguage: "tr-TR",
     audience: { "@type": "Audience", audienceType: "Eczacılar ve eczane ekipleri" },
     publisher: { "@id": `${SITE_URL}/#organization` },
-    screenshot: `${SITE_URL}/screens/toplu-analiz.png`,
+    screenshot: `${SITE_URL}/screens/toplu-analiz-paneli.png`,
     featureList: product.features,
     ...(offers ? { offers } : {}),
   };

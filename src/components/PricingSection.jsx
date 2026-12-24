@@ -1,4 +1,5 @@
 "use client";
+import { useT } from "../lib/i18n";
 import { useEffect, useState } from "react";
 import { motion } from "framer-motion";
 import { ArrowRight } from "lucide-react";
@@ -13,6 +14,7 @@ import { hasSessionFlag } from "../lib/auth/sessionFlag";
  *                       Tarayıcı yine de kataloğu yeniler (beta üyesi kendi fiyatlarını görür).
  */
 export default function PricingSection({ initialCatalog = STATIC_CATALOG, showHeading = true, showCta = true, className = "py-24 bg-gradient-to-b from-white via-[#F8FFFD] to-[#E9FFFB]" }) {
+  const t = useT();
   // Yıllık önce: asıl satılan yıllık abonelik.
   const [yearly, setYearly] = useState(true);
   const [catalog, setCatalog] = useState(initialCatalog);
@@ -26,7 +28,7 @@ export default function PricingSection({ initialCatalog = STATIC_CATALOG, showHe
   const action = (plan, price) =>
     catalog.purchaseEnabled && price.purchasable && price.id
       ? {
-          label: "Satın al",
+          label: t("Satın al"),
           onClick: () => {
             savePendingPurchase(price.id);
             window.location.assign(hasSessionFlag() ? `/hesabim/satin-al?paket=${price.id}` : "/kayit");
@@ -44,10 +46,10 @@ export default function PricingSection({ initialCatalog = STATIC_CATALOG, showHe
         {showHeading && (
           <div className="text-center">
             <h2 className="text-4xl font-extrabold bg-clip-text text-transparent bg-gradient-to-r from-[#17C6A3] to-[#0F918B]">
-              Fiyatlandırma
+              {t("Fiyatlandırma")}
             </h2>
-            <p className="mt-3 text-gray-600">Eczanenizin reçete yoğunluğuna uygun paketi seçin.</p>
-            <PricingInfoLine welcomeCredits={catalog.welcomeCredits} className="mt-4" />
+            <p className="mt-3 text-gray-600">{t("Eczanenizin reçete yoğunluğuna uygun paketi seçin.")}</p>
+            <PricingInfoLine t={t} welcomeCredits={catalog.welcomeCredits} className="mt-4" />
           </div>
         )}
 
@@ -65,8 +67,8 @@ export default function PricingSection({ initialCatalog = STATIC_CATALOG, showHe
 
         {catalog.creditPack && (
           <p className="mx-auto mt-2 max-w-2xl text-center text-sm text-gray-600">
-            Aylık krediniz yetmezse paketinizi istediğiniz an yükseltebilir ya da{" "}
-            <strong className="font-semibold text-gray-800">ek kredi</strong> alabilirsiniz.
+            {t("Aylık krediniz yetmezse paketinizi istediğiniz an yükseltebilir ya da")}{" "}
+            <strong className="font-semibold text-gray-800">{t("ek kredi")}</strong>{t(" alabilirsiniz.")}
           </p>
         )}
 
@@ -78,13 +80,13 @@ export default function PricingSection({ initialCatalog = STATIC_CATALOG, showHe
                 whileHover={{ scale: 1.02 }}
                 className="inline-flex min-h-14 items-center justify-center gap-2.5 rounded-xl bg-gradient-to-r from-[#008C87] to-[#00A58E] px-10 text-lg font-semibold text-white shadow-lg shadow-teal-700/20 transition-colors hover:from-teal-800 hover:to-teal-700"
               >
-                {catalog.welcomeCredits > 0 ? `${formatTL(catalog.welcomeCredits)} ücretsiz krediyle başlayın` : "Ücretsiz başla"} <ArrowRight size={20} />
+                {t(catalog.welcomeCredits > 0 ? `${formatTL(catalog.welcomeCredits)} ücretsiz krediyle başlayın` : "Ücretsiz başla")} <ArrowRight size={20} />
               </motion.a>
             </div>
             <p className="mt-3 text-center text-sm text-gray-600">
-              {catalog.welcomeCredits > 0
+              {t(catalog.welcomeCredits > 0
                 ? "Kredi kartı gerekmez · Dakikalar içinde ilk analiz"
-                : "Hesap oluşturmak ücretsiz · Kredi kartı gerekmez"}
+                : "Hesap oluşturmak ücretsiz · Kredi kartı gerekmez")}
             </p>
           </>
         )}

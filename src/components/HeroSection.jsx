@@ -1,9 +1,10 @@
 "use client";
 
+import { useT } from "../lib/i18n";
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { useReducedMotion } from "framer-motion";
-import { ArrowRight, Gift, ChartNoAxesColumnIncreasing, CheckCircle2, Link2, PlayCircle, Plus, ShieldCheck, Sparkles, Store, TriangleAlert, XCircle } from "lucide-react";
+import { ArrowRight, Gift, ChartNoAxesColumnIncreasing, CheckCircle2, Link2, PlayCircle, Plus, Radar, Sparkles, Store, TriangleAlert, XCircle } from "lucide-react";
 import styles from "./HeroSection.module.css";
 import HeroDemo, { DEMO_SCENES } from "./HeroDemo";
 import { formatTL } from "../lib/billing/catalog";
@@ -11,6 +12,7 @@ import { useWelcomeOffer } from "../lib/billing/useWelcomeOffer";
 import { PHARMACY_COUNT } from "../lib/productFacts";
 
 export default function HeroSection() {
+  const t = useT();
   const reduceMotion = useReducedMotion();
   const [pickedScene, setScene] = useState(null);
   const [run, setRun] = useState(0);
@@ -48,23 +50,21 @@ export default function HeroSection() {
         <div className={styles.grid}>
           <div className={styles.copy}>
             <div className={styles.eyebrow}>
-              <Store aria-hidden="true" size={16} /> ECZANELER İÇİN
+              <Store aria-hidden="true" size={16} /> {t("ECZANELER İÇİN")}
             </div>
             <h1 id="hero-title" className={styles.title}>
-              Reçete ve Rapor Kontrolünde
-              <span>Yapay Zekâ Desteği</span>
+              {t("Reçete ve Rapor Kontrolünde")}
+              <span>{t("Yapay Zekâ Desteği")}</span>
             </h1>
             <p className={styles.description}>
-              <strong>Yapay zekâ ile reçete ve rapor kontrolünü saniyelere indirin.</strong>{" "}
-              RaporinAI, reçetelerinizi güncel SUT kurallarına göre otomatik analiz eder;
-              doz ve rapor uyumsuzluklarını tespit eder, nedenini açıkça gösterir.
-              Kesinti risklerini faturalandırmadan önce fark edin.
+              <strong>{t("Yapay zekâ ile reçete ve rapor kontrolünü saniyelere indirin.")}</strong>{" "}
+              {t("RaporinAI yalnızca raporlu reçeteleri değil, A, B ve C grubundaki tüm reçeteleri güncel SUT kurallarına göre otomatik analiz eder; doz ve rapor uyumsuzluklarını tespit eder, nedenini açıkça gösterir. Kesinti risklerini faturalandırmadan önce fark edin.")}
             </p>
 
             <ul className={styles.benefits}>
-              <li><span className={styles.benefitIcon}><Link2 aria-hidden="true" size={19} /></span>Medula entegrasyonu</li>
-              <li><span className={styles.benefitIcon}><ChartNoAxesColumnIncreasing aria-hidden="true" size={19} /></span>Toplu analiz</li>
-              <li><span className={styles.benefitIcon}><ShieldCheck aria-hidden="true" size={19} /></span>Doz kontrolü</li>
+              <li><span className={styles.benefitIcon}><Link2 aria-hidden="true" size={19} /></span>{t("Medula entegrasyonu")}</li>
+              <li><span className={styles.benefitIcon}><Radar aria-hidden="true" size={19} /></span>{t("Canlı Takip")}</li>
+              <li><span className={styles.benefitIcon}><ChartNoAxesColumnIncreasing aria-hidden="true" size={19} /></span>{t("Toplu Reçete Analizi")}</li>
             </ul>
 
             {offer?.credits > 0 ? (
@@ -75,21 +75,21 @@ export default function HeroSection() {
                   <Gift aria-hidden="true" size={24} />
                 </span>
                 <div className={styles.offerText}>
-                  <p className={styles.offerLabel}>Hoş geldin hediyesi</p>
+                  <p className={styles.offerLabel}>{t("Hoş geldin hediyesi")}</p>
                   <p className={styles.offerAmount}>
-                    <span>{formatTL(offer.credits)} kredi</span> ücretsiz
+                    <span>{t(`${formatTL(offer.credits)} kredi`)}</span> {t("ücretsiz")}
                   </p>
-                  <p className={styles.offerNote}>Kredi kartı gerekmez</p>
+                  <p className={styles.offerNote}>{t("Kredi kartı gerekmez")}</p>
                 </div>
                 <Link href="/kayit" className={`${styles.primary} ${styles.offerButton}`}>
-                  Ücretsiz kayıt ol
+                  {t("Ücretsiz kayıt ol")}
                   <ArrowRight aria-hidden="true" size={19} />
                 </Link>
               </div>
             ) : (
               <div className={styles.actions}>
                 <Link href="/kayit" className={styles.primary}>
-                  Ücretsiz başla
+                  {t("Ücretsiz başla")}
                   <ArrowRight aria-hidden="true" size={19} />
                 </Link>
               </div>
@@ -97,7 +97,7 @@ export default function HeroSection() {
             <div className={styles.meta}>
               <a href="#nasil-calisir" className={styles.watch}>
                 <PlayCircle aria-hidden="true" size={20} />
-                Nasıl çalıştığını gör
+                {t("Nasıl çalıştığını gör")}
               </a>
               <span className={styles.metaDivider} aria-hidden="true" />
               <div className={styles.proof}>
@@ -107,8 +107,8 @@ export default function HeroSection() {
                   <span><Store size={19} /></span>
                 </span>
                 <p>
-                  <strong>{PHARMACY_COUNT}</strong> eczane
-                  <span>RaporinAI kullanıyor</span>
+                  <strong>{t(PHARMACY_COUNT)}</strong> {t("eczane")}
+                  <span>{t("RaporinAI kullanıyor")}</span>
                 </p>
               </div>
             </div>
@@ -118,7 +118,7 @@ export default function HeroSection() {
             <Plus aria-hidden="true" className={styles.cross} size={65} strokeWidth={5} />
             <Plus aria-hidden="true" className={`${styles.cross} ${styles.crossSmall}`} size={43} strokeWidth={5} />
             <div aria-hidden="true" className={styles.annotation}>
-              Eczanenizin <br />yapay zeka asistanı.
+              {t("Eczanenizin")} <br />{t("yapay zeka asistanı.")}
               <svg viewBox="0 0 40 48" fill="none"><path d="M11 3C32 19 27 28 13 39m0 0 2-12m-2 12 13-2" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" /></svg>
             </div>
 
@@ -134,24 +134,24 @@ export default function HeroSection() {
 
             <div className={styles.result}>
               <div className={styles.resultHeading}>
-                <span><Sparkles aria-hidden="true" size={17} /> Açıklamalı analiz</span>
-                <small>SUT kriterlerine göre</small>
+                <span><Sparkles aria-hidden="true" size={17} /> {t("Açıklamalı analiz")}</span>
+                <small>{t("SUT kriterlerine göre")}</small>
               </div>
-              <ul className={styles.resultGrid} aria-label="Analizde gösterilen sonuç türleri">
-                <li className={styles.status}><CheckCircle2 aria-hidden="true" size={19} /> Uygun</li>
-                <li className={styles.status}><TriangleAlert aria-hidden="true" size={19} /> Dikkat edilmeli</li>
-                <li className={styles.status}><XCircle aria-hidden="true" size={19} /> Uygun değil</li>
+              <ul className={styles.resultGrid} aria-label={t("Analizde gösterilen sonuç türleri")}>
+                <li className={styles.status}><CheckCircle2 aria-hidden="true" size={19} /> {t("Uygun")}</li>
+                <li className={styles.status}><TriangleAlert aria-hidden="true" size={19} /> {t("Dikkat edilmeli")}</li>
+                <li className={styles.status}><XCircle aria-hidden="true" size={19} /> {t("Uygun değil")}</li>
               </ul>
             </div>
 
             <div className="sr-only" aria-live="polite" aria-atomic="true">
-              <h2>{activeScene.title}</h2>
-              <p>{activeScene.description}</p>
+              <h2>{t(activeScene.title)}</h2>
+              <p>{t(activeScene.description)}</p>
             </div>
-            <div role="group" aria-label="Nasıl çalışır adımları" className={styles.tabs}>
+            <div role="group" aria-label={t("Nasıl çalışır adımları")} className={styles.tabs}>
               {DEMO_SCENES.map((item, index) => (
                 <button key={item.id} type="button" aria-pressed={index === scene} onClick={() => showScene(index)} className={styles.tab}>
-                  <span aria-hidden="true" className={styles.tabNumber}>{index + 1}</span>{item.label}
+                  <span aria-hidden="true" className={styles.tabNumber}>{index + 1}</span>{t(item.label)}
                   {index === scene && playing && !reduceMotion && (
                     <span key={run} aria-hidden="true" className={styles.tabProgress} style={{ animationDuration: `${item.duration}ms` }} />
                   )}
@@ -161,7 +161,7 @@ export default function HeroSection() {
 
           </div>
         </div>
-        <div aria-hidden="true" className={styles.signature}>TEKNOLOJİYLE DAHA GÜÇLÜ ECZANELER</div>
+        <div aria-hidden="true" className={styles.signature}>{t("TEKNOLOJİYLE DAHA GÜÇLÜ ECZANELER")}</div>
       </div>
 
     </section>
