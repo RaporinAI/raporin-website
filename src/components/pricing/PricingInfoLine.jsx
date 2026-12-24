@@ -3,21 +3,24 @@ import { Coins, FileCheck2, Gift } from "lucide-react";
 import { formatTL } from "../../lib/billing/catalog";
 
 /**
- * Paketlerin üstündeki tek, sakin bilgi satırı: kredi tanımı, ücretsiz raporsuz kontrol ve (verilirse) hoş geldin
- * kredisi. Vurgu paketlerde kalır; satırdaki tek renkli vurgu "ücretsiz" kelimesidir, çünkü fiyat kararını etkiler.
+ * Paketlerin üstündeki tek, sakin bilgi satırı: kredi tanımı, kredi harcamayan raporsuz kontrol ve (verilirse) hoş geldin
+ * kredisi. Vurgu paketlerde kalır; satırdaki tek renkli vurgu "kredilerinizden düşmez" ifadesidir, çünkü fiyat kararını etkiler.
+ * Raporsuz analiz koşulsuz ücretsiz değildir: paket ya da kalan kredi yoksa backend 402 döner; "ücretsiz" yazılmaz.
  * İki madde bilerek aynı kelimeyi ("analiz") kullanır: kredinin karşılığı analizdir, karşılaştırma bir bakışta okunur.
  * Arama ve yapay zekâ metinlerinde (llms.txt, SSS, asistan) "raporsuz reçete kontrolü" kalır.
  * Ana sayfa (PricingSection) ve fiyat sayfası aynı satırı kullanır. Telefonda maddeler alt alta, ayraçsız durur.
  *
+ * Fiyat sayfası sunucuda çizdiği için dil context'ten değil `t` ile gelir (varsayılan Türkçe).
+ *
  * @param welcomeCredits 0 ya da boşsa hediye maddesi gösterilmez (fiyat sayfasında hero zaten gösteriyor).
  */
-export default function PricingInfoLine({ welcomeCredits = 0, className = "" }) {
+export default function PricingInfoLine({ welcomeCredits = 0, className = "", t = (text) => text }) {
   const items = [
     {
       Icon: Coins,
       content: (
         <>
-          <strong className="font-semibold text-slate-800">1 kredi</strong> = 1 raporlu reçete analizi
+          <strong className="font-semibold text-slate-800">{t("1 kredi")}</strong> {t("= 1 raporlu reçete analizi")}
         </>
       ),
     },
@@ -25,7 +28,7 @@ export default function PricingInfoLine({ welcomeCredits = 0, className = "" }) 
       Icon: FileCheck2,
       content: (
         <>
-          Raporsuz reçete analizi <strong className="font-semibold text-teal-700">ücretsiz</strong>
+          {t("Raporsuz reçete analizi")} <strong className="font-semibold text-teal-700">{t("kredilerinizden düşmez")}</strong>
         </>
       ),
     },
@@ -33,7 +36,7 @@ export default function PricingInfoLine({ welcomeCredits = 0, className = "" }) 
       Icon: Gift,
       content: (
         <>
-          Kayıtta <strong className="font-semibold text-slate-800">{formatTL(welcomeCredits)} kredi hediye</strong>
+          {t("Kayıtta")} <strong className="font-semibold text-slate-800">{t(formatTL(welcomeCredits))} {t("kredi hediye")}</strong>
         </>
       ),
     },

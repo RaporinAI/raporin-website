@@ -94,7 +94,7 @@ export function pricingFacts(catalog, now = new Date()) {
     ...yearlyRows.map(yearlySentence),
     monthlyLine,
     "1 kredi = 1 reçete analizi; reçetedeki raporlu ilaçların hepsi aynı krediyle analiz edilir.",
-    "Raporsuz reçetelerin (raporsuz ilaçların) kontrolü tamamen ücretsizdir; kredi harcamaz.",
+    "Raporsuz reçetelerin (raporsuz ilaçların) kontrolü kredilerinizden düşmez.",
     welcome,
     "Taahhüt yoktur; eczanedeki çalışan kullanıcıları ve bilgisayar sayısı için ek ücret alınmaz.",
   ].filter(Boolean);

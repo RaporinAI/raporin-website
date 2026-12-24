@@ -3,7 +3,7 @@ import { motion } from "framer-motion";
 import Image from "next/image";
 import Link from "next/link";
 import { FaLightbulb, FaBrain, FaRocket, FaChartLine, FaLinkedin, FaExternalLinkAlt, FaNewspaper } from "react-icons/fa";
-import FooterEN from "../../../components/en/FooterEN";
+import Footer from "../../../components/Footer";
 
 export default function AboutPageEN() {
   const teamMembers = [
@@ -383,7 +383,7 @@ export default function AboutPageEN() {
               Get Started
             </Link>
             <Link
-              href="/en#contact"
+              href="/en#iletisim"
               className="inline-block px-8 py-4 bg-transparent border-2 border-white text-white font-semibold rounded-full hover:bg-white/10 transition-all"
             >
               Contact Us
@@ -392,7 +392,7 @@ export default function AboutPageEN() {
         </motion.div>
       </section>
 
-      <FooterEN />
+      <Footer />
     </main>
   );
 }

@@ -1,9 +1,11 @@
 "use client";
+import { useT } from "../lib/i18n";
 import { motion } from "framer-motion";
 import { FaQuoteLeft, FaStar } from "react-icons/fa";
 import { PHARMACY_COUNT } from "../lib/productFacts";
 
 export default function TestimonialsSection() {
+  const t = useT();
   /**
    * Eczacılardan gelen gerçek geri bildirimler.
    *
@@ -57,13 +59,13 @@ export default function TestimonialsSection() {
           className="text-center mb-16"
         >
           <h2 className="text-4xl md:text-5xl font-bold text-gray-900 mb-4">
-            Eczacılar{" "}
+            {t("Eczacılar")}{" "}
             <span className="text-transparent bg-clip-text bg-gradient-to-r from-teal-500 to-emerald-600">
-              Ne Diyor?
+              {t("Ne Diyor?")}
             </span>
           </h2>
           <p className="text-lg text-gray-600 max-w-2xl mx-auto">
-            RaporinAI kullanan eczacıların deneyimlerini ve başarı hikayelerini keşfedin.
+            {t("RaporinAI kullanan eczacıların deneyimlerini ve başarı hikayelerini keşfedin.")}
           </p>
         </motion.div>
 
@@ -81,9 +83,9 @@ export default function TestimonialsSection() {
               className="bg-white rounded-2xl p-6 text-center shadow-lg border border-teal-100 hover:shadow-xl transition-shadow"
             >
               <div className="text-3xl md:text-4xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-teal-600 to-emerald-600 mb-2">
-                {stat.number}
+                {t(stat.number)}
               </div>
-              <div className="text-sm text-gray-600 font-medium">{stat.label}</div>
+              <div className="text-sm text-gray-600 font-medium">{t(stat.label)}</div>
             </div>
           ))}
         </motion.div>
@@ -123,14 +125,14 @@ export default function TestimonialsSection() {
                           isFeatured ? "text-xl sm:text-2xl" : "text-base sm:text-lg"
                         }`}
                       >
-                        &ldquo;{testimonial.headline}&rdquo;
+                        &ldquo;{t(testimonial.headline)}&rdquo;
                       </p>
                       <p
                         className={`mt-3 text-gray-600 leading-relaxed ${
                           isFeatured ? "text-lg" : "text-sm"
                         }`}
                       >
-                        {testimonial.comment}
+                        {t(testimonial.comment)}
                       </p>
                     </>
                   ) : (
@@ -139,7 +141,7 @@ export default function TestimonialsSection() {
                         isFeatured ? "text-lg sm:text-xl" : ""
                       }`}
                     >
-                      &ldquo;{testimonial.comment}&rdquo;
+                      &ldquo;{t(testimonial.comment)}&rdquo;
                     </p>
                   )}
 
@@ -149,12 +151,12 @@ export default function TestimonialsSection() {
                     </div>
                     <div className="text-sm">
                       <p className="font-semibold text-gray-900">
-                        {testimonial.author || "Eczacı"}
+                        {t(testimonial.author || "Eczacı")}
                       </p>
                       <p className="text-xs text-gray-500">
                         {testimonial.city
-                          ? `${testimonial.city} · Doğrulanmış kullanıcı`
-                          : "Doğrulanmış kullanıcı"}
+                          ? `${testimonial.city} · ${t("Doğrulanmış kullanıcı")}`
+                          : t("Doğrulanmış kullanıcı")}
                       </p>
                     </div>
                   </div>
@@ -175,16 +177,16 @@ export default function TestimonialsSection() {
         >
           <div className="bg-gradient-to-r from-teal-50 to-emerald-50 rounded-2xl p-8 border border-teal-100">
             <h3 className="text-2xl font-bold text-gray-900 mb-3">
-              Siz de Başarı Hikayenizi Yazın
+              {t("Siz de Başarı Hikayenizi Yazın")}
             </h3>
             <p className="text-gray-600 mb-6 max-w-2xl mx-auto">
-              Binlerce eczacının güvendiği RaporinAI ile SGK kesintilerinizi azaltın ve zamandan tasarruf edin.
+              {t("Binlerce eczacının güvendiği RaporinAI ile SGK kesintilerinizi azaltın ve zamandan tasarruf edin.")}
             </p>
             <a
               href="/kayit"
               className="inline-block px-8 py-4 bg-gradient-to-r from-teal-600 to-emerald-600 text-white font-semibold rounded-full hover:shadow-xl transition-all hover:scale-105"
             >
-              Ücretsiz Deneyin
+              {t("Ücretsiz Deneyin")}
             </a>
           </div>
         </motion.div>

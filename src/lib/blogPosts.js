@@ -2,6 +2,26 @@
 // böylece yeni yazı eklendiğinde sitemap'e elle eklemek gerekmez.
 export const blogPosts = [
   {
+    slug: "en-iyi-eczane-recete-kontrol-programi-nasil-secilir",
+    title: "En İyi Eczane Reçete Kontrol Programı Nasıl Seçilir?",
+    excerpt:
+      "Reçete kontrol programı seçerken kapsam, gerekçeli sonuç, Medula uyumu, SUT güncelliği, KVKK ve fiyat nasıl karşılaştırılır? 8 kriter, kontrol tablosu ve 5 adımlık deneme planı.",
+    date: "24 Aralık 2026",
+    publishedAt: "2026-12-24",
+    category: "Rehber",
+    image: "/blog3.png",
+  },
+  {
+    slug: "yapay-zeka-recete-rapor-kontrol-programi-nasil-calisir",
+    title: "Yapay Zeka Destekli Reçete ve Rapor Kontrol Programları Nasıl Çalışır?",
+    excerpt:
+      "Reçete Medula'dan nasıl alınır, yapay zeka raporu nasıl okur, SUT kuralları nasıl uygulanır, sonuç nasıl üretilir? Örnekle anlatım, sınırlar ve eczacının rolü.",
+    date: "24 Aralık 2026",
+    publishedAt: "2026-12-24",
+    category: "Rehber",
+    image: "/blog4.png",
+  },
+  {
     slug: "fatura-donemi-oncesi-recete-kontrolu",
     title: "Eczanelerde Fatura Dönemi Öncesi Reçete Kontrolü: SGK Kesintisi Riskini Nasıl Azaltabilirsiniz?",
     excerpt:

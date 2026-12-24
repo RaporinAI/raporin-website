@@ -1,4 +1,5 @@
 "use client";
+import { useT } from "../../lib/i18n";
 import { useId, useState } from "react";
 import { motion } from "framer-motion";
 import { Check, Info, Rocket } from "lucide-react";
@@ -45,6 +46,7 @@ function launchDeal(price) {
  * varsa ⓘ ile açılır (dokunmatik ekranda da çalışsın diye tıklamayla).
  */
 function CardNote({ note, source }) {
+  const t = useT();
   const [open, setOpen] = useState(false);
   const sourceId = useId();
   return (
@@ -52,14 +54,14 @@ function CardNote({ note, source }) {
       <p className="flex items-start gap-2 font-semibold text-teal-800">
         <Check size={16} className="mt-0.5 shrink-0 text-[#17C6A3]" aria-hidden="true" />
         <span>
-          {note}
+          {t(note)}
           {source && (
             <button
               type="button"
               onClick={() => setOpen((value) => !value)}
               aria-expanded={open}
               aria-controls={sourceId}
-              aria-label="Karşılaştırmanın dayanağı"
+              aria-label={t("Karşılaştırmanın dayanağı")}
               className="ml-1 inline-flex translate-y-0.5 items-center text-slate-400 hover:text-teal-700"
             >
               <Info size={14} aria-hidden="true" />
@@ -81,13 +83,14 @@ function CardNote({ note, source }) {
  * Beta indirimi gören eczanede ({@code betaEndsAt}) çizilmez: onun odağı beta avantajıdır.
  */
 export function LaunchPricingNote({ plans, betaEndsAt = null, className = "" }) {
+  const t = useT();
   const any = plans.some((plan) => Object.values(plan.prices).some((price) => launchDeal(price)));
   if (!any || betaEndsAt) return null;
   return (
     <p
       className={`inline-flex items-center gap-1 rounded-full bg-gradient-to-r from-[#FFF1EA] to-[#FFE4E6] px-2.5 py-0.5 text-xs font-bold text-[#9A2B1E] ring-1 ring-[#FF6B3D]/25 ${className}`}
     >
-      <Rocket size={12} aria-hidden="true" /> Lansmana özel fiyatlar
+      <Rocket size={12} aria-hidden="true" /> {t("Lansmana özel fiyatlar")}
     </p>
   );
 }
@@ -128,6 +131,7 @@ function listPriceText(plan, price, yearly) {
  *               (amount yoksa yalnızca başlık ve açıklama; ör. aylıktan yıllığa geçişte tutar ödeme sayfasında)
  */
 function PlanCard({ plan, yearly, index, compact, action, recommended, betaEndsAt }) {
+  const t = useT();
   const period = yearly ? "YEARLY" : "MONTHLY";
   const price = plan.prices[period];
   if (!price) return null;
@@ -189,23 +193,23 @@ function PlanCard({ plan, yearly, index, compact, action, recommended, betaEndsA
           } ${compact ? "left-6" : "left-8"}`}
         >
           {featured ? (
-            "Size özel %50 indirim"
+            t("Size özel %50 indirim")
           ) : bigDeal ? (
             <>
-              <Rocket size={13} aria-hidden="true" /> Lansmana özel
+              <Rocket size={13} aria-hidden="true" /> {t("Lansmana özel")}
             </>
           ) : (
-            "Önerilen"
+            t("Önerilen")
           )}
         </span>
       )}
 
-      <h3 className="text-xl font-bold text-gray-900">{plan.name}</h3>
-      <p className="mt-1 min-h-[2.5rem] text-sm text-gray-500">{plan.description}</p>
+      <h3 className="text-xl font-bold text-gray-900">{t(plan.name)}</h3>
+      <p className="mt-1 min-h-[2.5rem] text-sm text-gray-500">{t(plan.description)}</p>
 
       <div className="mt-4">
         <span className="inline-block rounded-lg border border-gray-200 bg-white px-3 py-1 text-sm font-semibold text-gray-700">
-          {credits ? `${formatTL(credits)} kredi / ay` : "∞ Sınırsız kredi"}
+          {t(credits ? `${formatTL(credits)} kredi / ay` : "∞ Sınırsız kredi")}
         </span>
       </div>
 
@@ -213,7 +217,7 @@ function PlanCard({ plan, yearly, index, compact, action, recommended, betaEndsA
       <div className="mt-6 min-h-[1.25rem] text-sm text-gray-400">
         {price.listPrice != null && (
           <>
-            {listPriceText(plan, price, yearly)} <span className="line-through">{formatTL(price.listPrice)} ₺</span>
+            {t(listPriceText(plan, price, yearly))} <span className="line-through">{t(`${formatTL(price.listPrice)} ₺`)}</span>
           </>
         )}
       </div>
@@ -230,25 +234,25 @@ function PlanCard({ plan, yearly, index, compact, action, recommended, betaEndsA
                   : "rounded-md bg-[#17C6A3] px-2 py-0.5 text-xs font-bold text-white shadow-sm"
             }
           >
-            {campaign}
+            {t(campaign)}
           </span>
         )}
       </div>
       <div className="flex flex-wrap items-baseline gap-x-1">
         <span className={`font-extrabold tracking-tight text-gray-900 ${compact ? "text-3xl" : "text-4xl"}`}>
-          {formatTL(price.netPrice)} ₺
+          {t(`${formatTL(price.netPrice)} ₺`)}
         </span>
-        <span className="text-sm text-gray-500">+KDV /{yearly ? "yıl" : "ay"}</span>
+        <span className="text-sm text-gray-500">{t(yearly ? "+KDV /yıl" : "+KDV /ay")}</span>
       </div>
-      <p className="mt-1 text-sm text-gray-500">{subline}</p>
-      {yearly && <p className="text-xs font-medium text-gray-400">Yıllık tek ödeme</p>}
+      <p className="mt-1 text-sm text-gray-500">{t(subline)}</p>
+      {yearly && <p className="text-xs font-medium text-gray-400">{t("Yıllık tek ödeme")}</p>}
       {featured && <BetaOfferDeadline endsAt={betaEndsAt} />}
 
       <dl className="mt-6 space-y-3 border-t border-[#17C6A3]/20 pt-6 text-sm">
         {creditRows.map(([label, value]) => (
           <div key={label} className="flex items-center justify-between gap-3">
-            <dt className="text-gray-500">{label}</dt>
-            <dd className="font-semibold text-gray-900">{value}</dd>
+            <dt className="text-gray-500">{t(label)}</dt>
+            <dd className="font-semibold text-gray-900">{t(value)}</dd>
           </div>
         ))}
       </dl>
@@ -259,7 +263,7 @@ function PlanCard({ plan, yearly, index, compact, action, recommended, betaEndsA
           {plan.features.map((feature) => (
             <li key={feature} className="flex items-start gap-2">
               <Check size={16} className="mt-0.5 shrink-0 text-[#17C6A3]" aria-hidden="true" />
-              {feature}
+              {t(feature)}
             </li>
           ))}
         </ul>
@@ -273,10 +277,10 @@ function PlanCard({ plan, yearly, index, compact, action, recommended, betaEndsA
           <p className="text-xs font-extrabold tracking-wide text-[#5A3E00]">YILLIKTA {otherYearly.campaignLabel}</p>
           <div className="mt-2 flex flex-wrap items-baseline gap-x-2">
             {otherYearly.listPrice != null && (
-              <span className="text-sm text-[#5A3E00]/60 line-through">{formatTL(otherYearly.listPrice)} ₺</span>
+              <span className="text-sm text-[#5A3E00]/60 line-through">{t(`${formatTL(otherYearly.listPrice)} ₺`)}</span>
             )}
-            <span className="text-2xl font-extrabold text-[#5A3E00]">{formatTL(otherYearly.netPrice)} ₺</span>
-            <span className="text-sm text-[#5A3E00]/80">+KDV /yıl</span>
+            <span className="text-2xl font-extrabold text-[#5A3E00]">{t(`${formatTL(otherYearly.netPrice)} ₺`)}</span>
+            <span className="text-sm text-[#5A3E00]/80">{t("+KDV /yıl")}</span>
           </div>
           <BetaOfferDeadline endsAt={betaEndsAt} />
         </div>
@@ -284,12 +288,12 @@ function PlanCard({ plan, yearly, index, compact, action, recommended, betaEndsA
       {otherYearly && !otherYearly.highlight && !betaEndsAt && launchDeal(otherYearly)?.big && (
         <div className="mt-6 rounded-2xl border-2 border-[#FF6B3D]/60 bg-gradient-to-br from-[#FFF4EE] to-[#FFE4E6] p-4 shadow-md shadow-[#FF6B3D]/15">
           <p className="flex items-center gap-1.5 text-xs font-extrabold tracking-wide text-[#C2410C]">
-            <Rocket size={13} aria-hidden="true" /> YILLIKTA LANSMANA ÖZEL %{launchDeal(otherYearly).percent} İNDİRİM
+            <Rocket size={13} aria-hidden="true" /> {t(`YILLIKTA LANSMANA ÖZEL %${launchDeal(otherYearly).percent} İNDİRİM`)}
           </p>
           <div className="mt-2 flex flex-wrap items-baseline gap-x-2">
-            <span className="text-sm text-[#9A2B1E]/60 line-through">{formatTL(otherYearly.listPrice)} ₺</span>
-            <span className="text-2xl font-extrabold text-[#9A2B1E]">{formatTL(otherYearly.netPrice)} ₺</span>
-            <span className="text-sm text-[#9A2B1E]/80">+KDV /yıl</span>
+            <span className="text-sm text-[#9A2B1E]/60 line-through">{t(`${formatTL(otherYearly.listPrice)} ₺`)}</span>
+            <span className="text-2xl font-extrabold text-[#9A2B1E]">{t(`${formatTL(otherYearly.netPrice)} ₺`)}</span>
+            <span className="text-sm text-[#9A2B1E]/80">{t("+KDV /yıl")}</span>
           </div>
         </div>
       )}
@@ -341,6 +345,7 @@ function PlanCard({ plan, yearly, index, compact, action, recommended, betaEndsA
 
 /** Aylık/Yıllık seçici; "Yıllık" butonunda yıllık tasarruf etiketi (varsa), yıllık seçiliyken altında kampanya açıklaması. */
 export function BillingToggle({ yearly, onChange, yearlyLabel = null, yearlyNote = null }) {
+  const t = useT();
   return (
     <div className="flex flex-col items-center gap-3">
       <div className="inline-flex rounded-full border border-gray-200 bg-white p-1 shadow-sm">
@@ -356,30 +361,31 @@ export function BillingToggle({ yearly, onChange, yearlyLabel = null, yearlyNote
               yearly === option.value ? "bg-[#17C6A3] text-white" : "text-gray-600 hover:text-gray-900"
             }`}
           >
-            {option.label}
+            {t(option.label)}
             {option.value && yearlyLabel && (
               <span
                 className={`whitespace-nowrap rounded-full px-2 py-0.5 text-[11px] font-bold ${
                   yearly ? "bg-white text-[#0F918B]" : "bg-[#17C6A3] text-white"
                 }`}
               >
-                {yearlyLabel}
+                {t(yearlyLabel)}
               </span>
             )}
           </button>
         ))}
       </div>
-      {yearly && yearlyNote && <p className="text-center text-sm text-gray-500">{yearlyNote}</p>}
+      {yearly && yearlyNote && <p className="text-center text-sm text-gray-500">{t(yearlyNote)}</p>}
     </div>
   );
 }
 
 /** Paket kartları: sitedeki fiyatlandırma ve Hesabım > Paketim aynı kartları kullanır. */
 export default function PlanCards({ plans, yearly, compact = false, action, className = "", betaEndsAt = null }) {
+  const t = useT();
   const period = yearly ? "YEARLY" : "MONTHLY";
   const visible = plans.filter((plan) => plan.prices[period]);
   if (visible.length === 0) {
-    return <p className={`text-center text-sm text-gray-500 ${className}`}>Bu dönem için satışta paket yok.</p>;
+    return <p className={`text-center text-sm text-gray-500 ${className}`}>{t("Bu dönem için satışta paket yok.")}</p>;
   }
   // Görsel hiyerarşi için tek vurgu: bu görünümde beta fiyatı ya da büyük lansman fırsatı varsa yalnızca o öne
   // çıkar, "Önerilen" gösterilmez; yoksa rozetli ilk paket "Önerilen" olur.

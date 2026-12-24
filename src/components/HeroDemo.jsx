@@ -1,5 +1,6 @@
 "use client";
 
+import { useT } from "../lib/i18n";
 import { useEffect, useRef } from "react";
 import Image from "next/image";
 import { CalendarDays, CheckCircle2, ChevronLeft, ChevronRight, CircleUser, ClipboardCheck, Clock, FileCheck2, FileText, Globe, List, MousePointerClick, Search, ShieldAlert, Square, X, XCircle } from "lucide-react";
@@ -14,7 +15,7 @@ export const DEMO_SCENES = [
     id: "toplu-analiz",
     duration: 7800,
     label: "Toplu analiz",
-    title: "Medula’dan gelen tüm raporlu ilaçlar tek tıkla SUT’a göre analiz edilir",
+    title: "A, B ve C grubu tüm reçeteler, raporlu ve raporsuz ilaçlarıyla tek tıkla SUT’a göre analiz edilir",
     description: "Her reçete Uygun, Dikkat veya Uygun değil olarak işaretlenir.",
   },
   {
@@ -90,7 +91,8 @@ function Count({ to, from = 0, delay = 0, duration = 1 }) {
 }
 
 function Pill({ status, className = "", style }) {
-  return <span className={`${styles.pill} ${styles[status]} ${className}`} style={style}>{STATUS_LABEL[status]}</span>;
+  const t = useT();
+  return <span className={`${styles.pill} ${styles[status]} ${className}`} style={style}>{t(STATUS_LABEL[status])}</span>;
 }
 
 function Spinner() {
@@ -98,82 +100,87 @@ function Spinner() {
 }
 
 function Sidebar() {
+  const t = useT();
   return (
     <aside className={styles.sidebar}>
       <div className={styles.logo}><Image src="/logo.png" alt="" width={120} height={25} sizes="120px" loading="eager" /></div>
-      <p className={styles.menuLabel}>MENÜ</p>
+      <p className={styles.menuLabel}>{t("MENÜ")}</p>
       <ul className={styles.menu}>
         <li><Globe size={12} /> Medula</li>
-        <li className={styles.menuActive}><List size={12} /> Reçete Kontrol</li>
-        <li><FileText size={12} /> PDF Rapor Kontrol</li>
-        <li><FileCheck2 size={12} /> PDF Rapor Sonuçları</li>
+        <li className={styles.menuActive}><List size={12} /> {t("Reçete Kontrol")}</li>
+        <li><FileText size={12} /> {t("PDF Rapor Kontrol")}</li>
+        <li><FileCheck2 size={12} /> {t("PDF Rapor Sonuçları")}</li>
       </ul>
-      <div className={styles.user}><CircleUser size={16} /> Test Kullanıcı</div>
+      <div className={styles.user}><CircleUser size={16} /> {t("Test Kullanıcı")}</div>
     </aside>
   );
 }
 
 function Summary({ scene }) {
+  const t = useT();
   const live = scene === 0;
   return (
     <div className={styles.card}>
       <span className={styles.calendar}><CalendarDays size={16} /></span>
       <div>
-        <p className={styles.period}>2026 Kasım · A Grubu</p>
-        <p className={styles.periodMeta}>273 reçete · 765 ilaç · 487 raporlu ilaç</p>
-        <p className={styles.updated}>Son güncelleme: 02 Ara 2026 23:12</p>
+        <p className={styles.period}>{t("2026 Kasım · A Grubu")}</p>
+        <p className={styles.periodMeta}>{t("273 reçete · 765 ilaç · 487 raporlu ilaç")}</p>
+        <p className={styles.updated}>{t("Son güncelleme: 02 Ara 2026 23:12")}</p>
       </div>
       <div className={styles.progress}>
         <p>
-          {live ? <Count to={TOTAL} delay={ANALYSIS_AT} duration={3.6} /> : TOTAL} / {TOTAL} raporlu ilaç analiz edildi · %
-          {live ? <Count to={100} delay={ANALYSIS_AT} duration={3.6} /> : 100}
+          {live ? <Count to={TOTAL} delay={ANALYSIS_AT} duration={3.6} /> : TOTAL} / {TOTAL} {t("raporlu ilaç analiz edildi ·")} {t.pct[0]}
+          {live ? <Count to={100} delay={ANALYSIS_AT} duration={3.6} /> : 100}{t.pct[1]}
         </p>
         <span className={styles.track}>
           <span className={`${styles.bar} ${live ? styles.fill : styles.full}`} style={d(ANALYSIS_AT)} />
         </span>
       </div>
-      <span className={`${styles.runButton} ${live ? styles.spotlight : ""}`} style={d(CLICK_AT)}>Toplu Analiz</span>
+      <span className={`${styles.runButton} ${live ? styles.spotlight : ""}`} style={d(CLICK_AT)}>{t("Toplu Analiz")}</span>
     </div>
   );
 }
 
 function Chips({ scene }) {
+  const t = useT();
   const value = (key) => (scene === 0 ? <Count to={COUNTS[key]} delay={ANALYSIS_AT} duration={3.6} /> : COUNTS[key]);
   return (
     <div className={styles.chips}>
-      <span className={styles.chipAll}>Tümü {TOTAL}</span>
-      <span className={`${styles.chipRed} ${scene === 1 ? styles.chipAlert : ""}`}>Uygun değil {value("red")}</span>
-      <span className={styles.chipAmber}>Dikkat {value("amber")}</span>
-      <span className={styles.chipGreen}>Uygun {value("green")}</span>
+      <span className={styles.chipAll}>{t("Tümü")} {TOTAL}</span>
+      <span className={`${styles.chipRed} ${scene === 1 ? styles.chipAlert : ""}`}>{t("Uygun değil")} {value("red")}</span>
+      <span className={styles.chipAmber}>{t("Dikkat")} {value("amber")}</span>
+      <span className={styles.chipGreen}>{t("Uygun")} {value("green")}</span>
     </div>
   );
 }
 
 function StatusCell({ row, index, scene }) {
+  const t = useT();
   if (scene === 1) return <Pill status={row.status} />;
   const start = ANALYSIS_AT + 0.1 + index * 0.42;
   return (
     <span className={styles.statusStack}>
-      <span className={`${styles.pill} ${styles.idle} ${styles.out}`} style={d(start)}>Kontrol Edilmedi</span>
-      <span className={`${styles.pill} ${styles.busy} ${styles.blink}`} style={{ "--d": `${start}s`, "--d2": `${start + 0.45}s` }}>Analiz ediliyor</span>
+      <span className={`${styles.pill} ${styles.idle} ${styles.out}`} style={d(start)}>{t("Kontrol Edilmedi")}</span>
+      <span className={`${styles.pill} ${styles.busy} ${styles.blink}`} style={{ "--d": `${start}s`, "--d2": `${start + 0.45}s` }}>{t("Analiz ediliyor")}</span>
       <Pill status={row.status} className={`${styles.pop} ${row.status === "red" ? styles.flash : ""}`} style={d(start + 0.45)} />
     </span>
   );
 }
 
 function Table({ scene }) {
+  const t = useT();
   return (
     <div className={styles.table}>
       <div className={styles.thead}>
         <span />
-        <span>Reçete No</span>
-        <span>Tarih</span>
-        <span>Kapsam</span>
-        <span>İlaç Sayısı</span>
-        <span>Durum</span>
-        <span>Not</span>
-        <span>Karekod</span>
-        <span>İlaç Alım</span>
+        <span>{t("Reçete No")}</span>
+        <span>{t("Tarih")}</span>
+        <span>{t("Kapsam")}</span>
+        <span>{t("İlaç Sayısı")}</span>
+        <span>{t("Durum")}</span>
+        <span>{t("Not")}</span>
+        <span>{t("Karekod")}</span>
+        <span>{t("İlaç Alım")}</span>
       </div>
       {ROWS.map((row, index) => {
         const selected = scene === 1 && index === SELECTED_ROW;
@@ -182,11 +189,11 @@ function Table({ scene }) {
             {selected ? <ChevronLeft size={10} /> : <ChevronRight size={10} />}
             <span className={styles.masked} style={{ width: 38 + ((index * 7) % 12) }} />
             <span>{row.date}</span>
-            <span>{row.scope}</span>
-            <span>{row.drugs} <em>({row.reported} raporlu)</em></span>
+            <span>{t(row.scope)}</span>
+            <span>{row.drugs} <em>({row.reported} {t("raporlu")})</em></span>
             <StatusCell row={row} index={index} scene={scene} />
             <span className={styles.muted}>—</span>
-            <span className={styles.karekod}><CheckCircle2 size={10} /> Okundu</span>
+            <span className={styles.karekod}><CheckCircle2 size={10} /> {t("Okundu")}</span>
             <span>{row.date}</span>
           </div>
         );
@@ -214,66 +221,67 @@ function PanelHeader({ title, subtitle }) {
 }
 
 function BulkPanel({ live }) {
+  const t = useT();
   return (
     <div className={styles.panelBody}>
-      <PanelHeader title="Toplu Analiz" subtitle="RaporinAI Toplu Analiz Paneli" />
+      <PanelHeader title={t("Toplu Analiz")} subtitle={t("RaporinAI Toplu Analiz Paneli")} />
       <div className={styles.notice}>
         <span className={`${styles.layer} ${live ? styles.out : styles.hidden}`} style={d(ANALYSIS_AT + 3.6)}>
-          <b><CheckCircle2 size={11} /> Toplu analiz devam ediyor.</b>
-          <small>İşlem arka planda devam eder.</small>
+          <b><CheckCircle2 size={11} /> {t("Toplu analiz devam ediyor.")}</b>
+          <small>{t("İşlem arka planda devam eder.")}</small>
         </span>
         <span className={`${styles.layer} ${live ? styles.in : ""}`} style={d(ANALYSIS_AT + 3.6)}>
-          <b><CheckCircle2 size={11} /> Toplu analiz tamamlandı.</b>
-          <small>{TOTAL} raporlu ilaç SUT kriterlerine göre kontrol edildi.</small>
+          <b><CheckCircle2 size={11} /> {t("Toplu analiz tamamlandı.")}</b>
+          <small>{TOTAL} {t("raporlu ilaç SUT kriterlerine göre kontrol edildi.")}</small>
         </span>
       </div>
       <div className={styles.panelProgress}>
-        <span>{live ? <Count to={TOTAL} delay={ANALYSIS_AT} duration={3.6} /> : TOTAL} / {TOTAL} tamamlandı</span>
-        <span className={styles.percent}>%{live ? <Count to={100} delay={ANALYSIS_AT} duration={3.6} /> : 100}</span>
+        <span>{live ? <Count to={TOTAL} delay={ANALYSIS_AT} duration={3.6} /> : TOTAL} / {TOTAL} {t("tamamlandı")}</span>
+        <span className={styles.percent}>{t.pct[0]}{live ? <Count to={100} delay={ANALYSIS_AT} duration={3.6} /> : 100}{t.pct[1]}</span>
       </div>
       <span className={styles.track}>
         <span className={`${styles.bar} ${live ? styles.fill : styles.full}`} style={d(ANALYSIS_AT)} />
       </span>
-      <p className={styles.panelLabel}>Şu an analiz ediliyor</p>
+      <p className={styles.panelLabel}>{t("Şu an analiz ediliyor")}</p>
       <div className={styles.drugCard}>
-        <span className={styles.drugMeta}>Reçete No <span className={styles.masked} /></span>
+        <span className={styles.drugMeta}>{t("Reçete No")} <span className={styles.masked} /></span>
         <b>EMPAFEL 10 MG FILM KAPLI TABLET</b>
-        <span className={styles.drugMeta}>Barkod: 8699540030763</span>
+        <span className={styles.drugMeta}>{t("Barkod: 8699540030763")}</span>
         <Spinner />
       </div>
-      <p className={styles.panelLabel}>Tamamlananlar</p>
+      <p className={styles.panelLabel}>{t("Tamamlananlar")}</p>
       {COMPLETED.map((item, index) => (
         <div key={item.name} className={`${styles.drugCard} ${live ? styles.rise : ""}`} style={d(ANALYSIS_AT + 0.5 + index * 0.75)}>
-          <span className={styles.drugMeta}>Reçete No <span className={styles.masked} /></span>
+          <span className={styles.drugMeta}>{t("Reçete No")} <span className={styles.masked} /></span>
           <b>{item.name}</b>
           <Pill status={item.status} className={styles.drugPill} />
         </div>
       ))}
       <div className={styles.panelActions}>
-        <span><Clock size={10} /> Arka Planda Devam Et</span>
-        <span className={styles.stop}><Square size={9} /> İşlemi Durdur</span>
+        <span><Clock size={10} /> {t("Arka Planda Devam Et")}</span>
+        <span className={styles.stop}><Square size={9} /> {t("İşlemi Durdur")}</span>
       </div>
     </div>
   );
 }
 
 function AnalysisPanel() {
+  const t = useT();
   return (
     <div className={`${styles.panelBody} ${styles.rise}`} style={d(0.35)}>
-      <span className={styles.back}><ChevronLeft size={9} /> Reçete <span className={styles.masked} /></span>
-      <PanelHeader title="Akıllı Rapor Analizi" subtitle="RaporinAI Rapor Analiz Paneli" />
+      <span className={styles.back}><ChevronLeft size={9} /> {t("Reçete")} <span className={styles.masked} /></span>
+      <PanelHeader title={t("Akıllı Rapor Analizi")} subtitle={t("RaporinAI Rapor Analiz Paneli")} />
       <div className={styles.analysis}>
-        <div className={`${styles.verdict} ${styles.pop}`} style={d(0.65)}><XCircle size={13} /> UYGUN DEĞİL</div>
+        <div className={`${styles.verdict} ${styles.pop}`} style={d(0.65)}><XCircle size={13} /> {t("UYGUN DEĞİL")}</div>
         <p className={`${styles.drugName} ${styles.rise}`} style={d(0.8)}>ATOR 20 MG 30 FILM TABLET</p>
         <div className={`${styles.aiSummary} ${styles.rise}`} style={d(0.95)}>
-          <p className={styles.sectionLabel}>AI DEĞERLENDİRME ÖZETİ</p>
+          <p className={styles.sectionLabel}>{t("AI DEĞERLENDİRME ÖZETİ")}</p>
           <p className={styles.summaryText}>
-            Diyabet tanısı ve LDL 143.36 mg/dL kriterleri karşılanıyor. Ancak SUT 4.2.28.A(3) gereği tetkik rapordan
-            önceki son 6 ay içinde yapılmalı; LDL ölçümü rapordan ~13 ay önce. İlaç başlangıç kriterleri yönünden uygunsuz.
+            {t("Diyabet tanısı ve LDL 143.36 mg/dL kriterleri karşılanıyor. Ancak SUT 4.2.28.A(3) gereği tetkik rapordan önceki son 6 ay içinde yapılmalı; LDL ölçümü rapordan ~13 ay önce. İlaç başlangıç kriterleri yönünden uygunsuz.")}
           </p>
         </div>
         <div className={`${styles.sutHead} ${styles.rise}`} style={d(1.25)}>
-          <p className={styles.sectionLabel}><ClipboardCheck size={9} /> SUT KRİTERLERİ</p>
+          <p className={styles.sectionLabel}><ClipboardCheck size={9} /> {t("SUT KRİTERLERİ")}</p>
           <span>3 / 4</span>
         </div>
         <span className={styles.sutTrack}>
@@ -287,10 +295,10 @@ function AnalysisPanel() {
           >
             <p className={styles.criterionTitle}>
               <span className={styles.criterionNo}>{index + 1}</span>
-              <b>{item.code}:</b> {item.title}
+              <b>{item.code}:</b> {t(item.title)}
               {item.ok ? <CheckCircle2 size={10} className={styles.ok} /> : <XCircle size={10} className={styles.fail} />}
             </p>
-            <p className={styles.criterionAnalysis}><b>Rapor Analizi:</b> {item.analysis}</p>
+            <p className={styles.criterionAnalysis}><b>{t("Rapor Analizi:")}</b> {t(item.analysis)}</p>
           </div>
         ))}
       </div>
@@ -300,6 +308,7 @@ function AnalysisPanel() {
 
 // Uygunsuzluğu eczacıya tek bakışta anlatan vurgu: geçerli tetkik aralığı (son 6 ay) ile gerçek ölçüm tarihi.
 function Callout() {
+  const t = useT();
   return (
     <>
       <div className={`${styles.spotDim} ${styles.in}`} style={d(3.5)} />
@@ -307,23 +316,23 @@ function Callout() {
         <div className={styles.calloutHead}>
           <span className={styles.calloutIcon}><ShieldAlert size={16} /></span>
           <div>
-            <b>Kesinti riski yakalandı</b>
+            <b>{t("Kesinti riski yakalandı")}</b>
             <small>ATOR 20 MG 30 FILM TABLET · SUT 4.2.28.A(3)</small>
           </div>
         </div>
         <div className={styles.compare}>
           <div className={`${styles.stat} ${styles.statBad} ${styles.pop}`} style={d(4.2)}>
-            <strong><Count to={13} delay={4.3} duration={0.9} /> ay</strong>
-            <span>LDL tetkiki rapordan önce</span>
+            <strong><Count to={13} delay={4.3} duration={0.9} /> {t("ay")}</strong>
+            <span>{t("LDL tetkiki rapordan önce")}</span>
           </div>
           <span className={`${styles.versus} ${styles.in}`} style={d(5)}>&gt;</span>
           <div className={`${styles.stat} ${styles.statOk} ${styles.pop}`} style={d(5.1)}>
-            <strong>6 ay</strong>
-            <span>SUT’un izin verdiği en fazla süre</span>
+            <strong>{t("6 ay")}</strong>
+            <span>{t("SUT’un izin verdiği en fazla süre")}</span>
           </div>
         </div>
         <p className={`${styles.calloutFoot} ${styles.rise}`} style={d(5.8)}>
-          <CheckCircle2 size={11} /> Faturalandırmadan önce fark edildi, reçete düzeltilebilir.
+          <CheckCircle2 size={11} /> {t("Faturalandırmadan önce fark edildi, reçete düzeltilebilir.")}
         </p>
       </div>
       <span className={`${styles.connector} ${styles.in}`} style={d(4)} />
@@ -343,6 +352,7 @@ function Cursor({ scene }) {
 }
 
 export default function HeroDemo({ scene, run }) {
+  const t = useT();
   const rootRef = useRef(null);
 
   useEffect(() => {
@@ -360,17 +370,17 @@ export default function HeroDemo({ scene, run }) {
       <div key={`${run}-${scene}`} className={`${styles.canvas} ${scene === 0 ? styles.sceneIn : ""}`}>
         <div className={styles.titlebar}>
           <span className={styles.lights}><i /><i /><i /></span>
-          RaporinAI Desktop v1.1.20 - Test Kullanıcı - Eczane
+          {t("RaporinAI Desktop v1.1.20 - Test Kullanıcı - Eczane")}
         </div>
         <Sidebar />
         <main className={styles.main}>
-          <p className={styles.pageTitle}>Reçete Kontrol</p>
+          <p className={styles.pageTitle}>{t("Reçete Kontrol")}</p>
           <Summary scene={scene} />
           <Chips scene={scene} />
           <div className={styles.filters}>
-            <span>A Grubu</span>
-            <span><CalendarDays size={9} /> 2026 / Kasım</span>
-            <span className={styles.search}><Search size={9} /> İlaç/barkod ara</span>
+            <span>{t("A Grubu")}</span>
+            <span><CalendarDays size={9} /> {t("2026 / Kasım")}</span>
+            <span className={styles.search}><Search size={9} /> {t("İlaç/barkod ara")}</span>
           </div>
           <Table scene={scene} />
         </main>
@@ -384,8 +394,8 @@ export default function HeroDemo({ scene, run }) {
         </div>
         {scene === 0 && (
           <div className={styles.hint}>
-            <b><MousePointerClick size={12} /> Tek tıkla toplu analiz</b>
-            <small>{TOTAL} raporlu ilaç SUT’a göre kontrol edilir</small>
+            <b><MousePointerClick size={12} /> {t("Tek tıkla toplu analiz")}</b>
+            <small>{TOTAL} {t("raporlu ilaç SUT’a göre kontrol edilir")}</small>
           </div>
         )}
         {scene === 1 && <Callout />}

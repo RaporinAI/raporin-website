@@ -1,5 +1,6 @@
 "use client";
 
+import { useT } from "../../lib/i18n";
 import { useEffect, useId, useLayoutEffect, useRef, useState } from "react";
 import fx from "./fx.module.css";
 
@@ -67,6 +68,7 @@ function keyframes(name, duration, entries, valueOf) {
 }
 
 function SceneCanvas({ scene }) {
+  const t = useT();
   const canvasRef = useRef(null);
   const uid = useId().replace(/[^a-zA-Z0-9]/g, "");
   const [plan, setPlan] = useState(null);
@@ -110,9 +112,9 @@ function SceneCanvas({ scene }) {
           </span>
         )}
       </div>
-      {(scene.captions || []).map(([t, t2, text, Icon]) => (
-        <div key={text} className={fx.caption} style={{ "--d": `${t}s`, "--d2": `${t2}s` }}>
-          {Icon && <Icon size={26} />} {text}
+      {(scene.captions || []).map(([from, to, text, Icon]) => (
+        <div key={text} className={fx.caption} style={{ "--d": `${from}s`, "--d2": `${to}s` }}>
+          {Icon && <Icon size={26} />} {t(text)}
         </div>
       ))}
     </div>

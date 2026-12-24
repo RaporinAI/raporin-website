@@ -1,5 +1,6 @@
 "use client";
 
+import { useT } from "../../lib/i18n";
 import { useEffect, useRef } from "react";
 import Image from "next/image";
 import {
@@ -65,6 +66,7 @@ function Skel({ w, dark }) {
 
 /* 1. Aktarım: Medula'dan RaporinAI'ye reçeteler akar, liste dolar. */
 function ImportScene() {
+  const t = useT();
   const PRESS = 0.6;
   const FLOW = 1.0;
   return (
@@ -72,7 +74,7 @@ function ImportScene() {
       <div className={`${s.node} ${fx.rise}`} style={{ left: 190, top: 270, ...d(0.1) }}>
         <div className={s.nodeBox}><Globe size={64} strokeWidth={1.6} /></div>
         <p className={s.nodeLabel}>Medula</p>
-        <p className={s.nodeSub}>Dönemin reçeteleri</p>
+        <p className={s.nodeSub}>{t("Dönemin reçeteleri")}</p>
       </div>
       <span className={`${s.track} ${s.trackGrow}`} style={{ left: 370, top: 347, width: 330, ...d(FLOW - 0.2) }} />
       {Array.from({ length: 6 }, (_, i) => (
@@ -83,16 +85,16 @@ function ImportScene() {
         <div className={s.head}>
           <Image src={AMBLEM} alt="" width={42} height={42} sizes="42px" />
           <div className={s.grow}>
-            <p className={s.title}>2026 Kasım</p>
-            <p className={s.sub}><Count to={342} delay={FLOW + 0.3} duration={3.2} /> reçete aktarıldı</p>
+            <p className={s.title}>{t("2026 Kasım")}</p>
+            <p className={s.sub}><Count to={342} delay={FLOW + 0.3} duration={3.2} /> {t("reçete aktarıldı")}</p>
           </div>
-          <span className={`${s.btn} ${s.btnPress}`} style={d(PRESS)}><DownloadCloud size={19} /> Medula&apos;dan Aktar</span>
+          <span className={`${s.btn} ${s.btnPress}`} style={d(PRESS)}><DownloadCloud size={19} /> {t("Medula'dan Aktar")}</span>
         </div>
         {Array.from({ length: 6 }, (_, i) => (
           <div key={i} className={`${s.row} ${fx.rise}`} style={d(FLOW + 1.1 + i * 0.42)}>
             <span className={s.doc}><FileText size={20} /></span>
             <span className={s.rowText}><Skel w={150 + ((i * 37) % 90)} dark /><Skel w={90 + ((i * 23) % 60)} /></span>
-            <Pill2 tone="idle">Kontrol bekliyor</Pill2>
+            <Pill2 tone="idle">{t("Kontrol bekliyor")}</Pill2>
           </div>
         ))}
       </div>
@@ -115,6 +117,7 @@ const ANALYZE_ROWS = [
 ];
 
 function AnalyzeScene() {
+  const t = useT();
   const PRESS = 0.7;
   const START = 1.2;
   return (
@@ -123,15 +126,15 @@ function AnalyzeScene() {
         <div className={s.head}>
           <Image src={AMBLEM} alt="" width={42} height={42} sizes="42px" />
           <div className={s.grow}>
-            <p className={s.title}>2026 Kasım</p>
-            <p className={s.sub}><Count to={487} delay={START} duration={3.6} /> / 487 raporlu ilaç analiz edildi</p>
+            <p className={s.title}>{t("2026 Kasım")}</p>
+            <p className={s.sub}><Count to={487} delay={START} duration={3.6} /> {t("/ 487 raporlu ilaç analiz edildi")}</p>
           </div>
-          <span className={`${s.btn} ${s.btnPress}`} style={d(PRESS)}><ListChecks size={19} /> Toplu Analiz</span>
+          <span className={`${s.btn} ${s.btnPress}`} style={d(PRESS)}><ListChecks size={19} /> {t("Toplu Analiz")}</span>
         </div>
         <div className={s.chips}>
-          <Pill2 tone="green">Uygun <Count to={431} delay={START} duration={3.6} /></Pill2>
-          <Pill2 tone="amber">Dikkat <Count to={46} delay={START} duration={3.6} /></Pill2>
-          <Pill2 tone="red">Uygun değil <Count to={10} delay={START} duration={3.6} /></Pill2>
+          <Pill2 tone="green">{t("Uygun")} <Count to={431} delay={START} duration={3.6} /></Pill2>
+          <Pill2 tone="amber">{t("Dikkat")} <Count to={46} delay={START} duration={3.6} /></Pill2>
+          <Pill2 tone="red">{t("Uygun değil")} <Count to={10} delay={START} duration={3.6} /></Pill2>
         </div>
         <div style={{ position: "relative" }}>
           <span className={s.scan} style={{ top: 0, "--dist": `${72 * 4}px`, "--dur": "3s", ...d(START) }} />
@@ -142,9 +145,9 @@ function AnalyzeScene() {
                 <span className={s.doc}><FileText size={20} /></span>
                 <span className={s.rowText}><Skel w={170 + ((i * 41) % 110)} dark /><Skel w={100 + ((i * 29) % 70)} /></span>
                 <span className={s.statusSlot}>
-                  <Pill2 tone="idle" className={fx.out} style={d(at)}>Kontrol bekliyor</Pill2>
-                  <span className={`${s.pill} ${s.busy} ${fx.blink}`} style={{ "--d": `${at}s`, "--d2": `${at + 0.5}s` }}><span className={s.spin} /> Analiz ediliyor</span>
-                  <Pill2 tone={tone} className={fx.pop} style={d(at + 0.5)}>{label}</Pill2>
+                  <Pill2 tone="idle" className={fx.out} style={d(at)}>{t("Kontrol bekliyor")}</Pill2>
+                  <span className={`${s.pill} ${s.busy} ${fx.blink}`} style={{ "--d": `${at}s`, "--d2": `${at + 0.5}s` }}><span className={s.spin} /> {t("Analiz ediliyor")}</span>
+                  <Pill2 tone={tone} className={fx.pop} style={d(at + 0.5)}>{t(label)}</Pill2>
                 </span>
               </div>
             );
@@ -166,6 +169,7 @@ export const periodAnalyze = {
 
 /* 3. Sonuç: uygun olmayan reçete açılır; kriterler ve doz karşılaştırması. */
 function ResultScene() {
+  const t = useT();
   const OPEN = 0.9;
   return (
     <div className={s.stage}>
@@ -173,7 +177,7 @@ function ResultScene() {
         <div className={s.row} style={{ height: 94, borderBottom: 0 }}>
           <span className={s.doc}><FileText size={20} /></span>
           <span className={s.rowText}><Skel w={170} dark /><Skel w={100} /></span>
-          <Pill2 tone="red">Uygun değil</Pill2>
+          <Pill2 tone="red">{t("Uygun değil")}</Pill2>
         </div>
       </div>
       <span className={`${s.track} ${s.trackGrow}`} style={{ left: 584, top: 377, width: 80, ...d(OPEN - 0.2) }} />
@@ -181,29 +185,29 @@ function ResultScene() {
       <div className={`${s.card} ${fx.rise}`} style={{ left: 668, top: 70, width: 680, height: 670, ...d(OPEN) }}>
         <div className={s.head}>
           <span className={s.doc}><Pill size={20} /></span>
-          <div className={s.grow}><p className={s.title}>LIPITOR 20 MG</p><p className={s.sub}>90 film tablet</p></div>
-          <Pill2 tone="red">Uygun değil</Pill2>
+          <div className={s.grow}><p className={s.title}>LIPITOR 20 MG</p><p className={s.sub}>{t("90 film tablet")}</p></div>
+          <Pill2 tone="red">{t("Uygun değil")}</Pill2>
         </div>
         <div className={s.section}>
-          <p className={`${s.label} ${fx.rise}`} style={d(OPEN + 0.5)}>SUT KRİTERLERİ · 3 / 3</p>
+          <p className={`${s.label} ${fx.rise}`} style={d(OPEN + 0.5)}>{t("SUT KRİTERLERİ · 3 / 3")}</p>
           {["Tanı rapora uygun", "LDL değeri ve tarihi uygun", "Uzman hekim raporu"].map((text, i) => (
-            <p key={text} className={`${s.check} ${fx.rise}`} style={d(OPEN + 0.75 + i * 0.3)}><CheckCircle2 size={24} className={s.ok} /> {text}</p>
+            <p key={text} className={`${s.check} ${fx.rise}`} style={d(OPEN + 0.75 + i * 0.3)}><CheckCircle2 size={24} className={s.ok} /> {t(text)}</p>
           ))}
         </div>
         <div className={s.section} style={{ paddingTop: 30 }}>
-          <p className={`${s.label} ${fx.rise}`} style={d(OPEN + 1.9)}>REÇETE / RAPOR DOZU</p>
+          <p className={`${s.label} ${fx.rise}`} style={d(OPEN + 1.9)}>{t("REÇETE / RAPOR DOZU")}</p>
           <div className={`${s.doseRow} ${fx.rise}`} style={d(OPEN + 2.1)}>
-            <span>Reçete</span>
+            <span>{t("Reçete")}</span>
             <span className={s.barTrack}><span className={`${s.bar} ${s.barRed}`} style={{ width: "100%", ...d(OPEN + 2.3) }} /></span>
-            <b>40 mg/gün</b>
+            <b>{t("40 mg/gün")}</b>
           </div>
           <div className={`${s.doseRow} ${fx.rise}`} style={d(OPEN + 2.3)}>
-            <span>Rapor</span>
+            <span>{t("Rapor")}</span>
             <span className={s.barTrack}><span className={`${s.bar} ${s.barTeal}`} style={{ width: "50%", ...d(OPEN + 2.5) }} /></span>
-            <b>20 mg/gün</b>
+            <b>{t("20 mg/gün")}</b>
           </div>
         </div>
-        <div className={`${s.alertBox} ${s.alertPulse}`} style={d(OPEN + 3.4)}><XCircle size={24} /> Reçetedeki doz, rapordaki dozu aşıyor</div>
+        <div className={`${s.alertBox} ${s.alertPulse}`} style={d(OPEN + 3.4)}><XCircle size={24} /> {t("Reçetedeki doz, rapordaki dozu aşıyor")}</div>
       </div>
     </div>
   );
@@ -222,6 +226,7 @@ export const periodResult = {
 
 /* 1. Reçete kaydedilir, RaporinAI yakalar, kart açılır. */
 function SaveScene() {
+  const t = useT();
   const SAVE = 1.0;
   const TRAVEL = 1.35;
   const DETECT = TRAVEL + 0.85;
@@ -230,15 +235,15 @@ function SaveScene() {
   return (
     <div className={s.stage}>
       <div className={`${s.window} ${fx.rise}`} style={{ left: 110, top: 150, width: 560, height: 510, ...d(0.1) }}>
-        <div className={s.windowBar}><i /><i /><i /><span>Eczane programı ya da Medula</span></div>
+        <div className={s.windowBar}><i /><i /><i /><span>{t("Eczane programı ya da Medula")}</span></div>
         <div className={s.formGrid}>
           {[150, 120, 170, 110].map((w, i) => <span key={i} className={s.formField}><Skel w={70} /><Skel w={w} dark /></span>)}
         </div>
         {[220, 180, 240, 160].map((w, i) => (
           <div key={i} className={s.listLine}><em /><Skel w={w} dark /><span style={{ marginLeft: "auto" }}><Skel w={50} /></span></div>
         ))}
-        <span className={`${s.savedNote} ${fx.pop}`} style={d(SAVE + 0.25)}><CheckCircle2 size={18} /> Reçete kaydedildi</span>
-        <span className={`${s.saveBtn} ${s.savePress}`} style={d(SAVE)}><Save size={19} /> Kaydet</span>
+        <span className={`${s.savedNote} ${fx.pop}`} style={d(SAVE + 0.25)}><CheckCircle2 size={18} /> {t("Reçete kaydedildi")}</span>
+        <span className={`${s.saveBtn} ${s.savePress}`} style={d(SAVE)}><Save size={19} /> {t("Kaydet")}</span>
       </div>
 
       <span className={`${s.track} ${s.trackGrow}`} style={{ left: 690, top: 404, width: 380, ...d(TRAVEL - 0.3) }} />
@@ -254,19 +259,19 @@ function SaveScene() {
       </div>
 
       <div className={`${s.detectPill} ${fx.blink}`} style={{ left: 1164, top: 500, "--d": `${DETECT}s`, "--d2": `${RESULT + 0.1}s` }}>
-        <span className={fx.out} style={d(CHECK)}><CheckCircle2 size={20} color="#16a34a" /> Yeni reçete algılandı · <b className={s.mono}>3PU8DL7</b></span>
-        <span className={fx.in} style={d(CHECK)}><span className={s.spin} style={{ borderColor: "#ccefe6", borderTopColor: "#0f918b" }} /> Kontrol ediliyor · <b className={s.mono}>3PU8DL7</b></span>
+        <span className={fx.out} style={d(CHECK)}><CheckCircle2 size={20} color="#16a34a" /> {t("Yeni reçete algılandı ·")} <b className={s.mono}>3PU8DL7</b></span>
+        <span className={fx.in} style={d(CHECK)}><span className={s.spin} style={{ borderColor: "#ccefe6", borderTopColor: "#0f918b" }} /> {t("Kontrol ediliyor ·")} <b className={s.mono}>3PU8DL7</b></span>
       </div>
 
       <div className={`${s.alertCard} ${fx.popUp}`} style={{ left: 820, top: 80, width: 500, ...d(RESULT + 0.15) }}>
         <div className={s.alertHead}>
           <span className={s.alertIcon}><AlertTriangle size={26} /></span>
-          <div className={s.grow}><p className={s.alertTitle}>Dikkat</p><p className={s.sub}><span className={s.mono}>3PU8DL7</span> · az önce kaydedildi</p></div>
+          <div className={s.grow}><p className={s.alertTitle}>{t("Dikkat")}</p><p className={s.sub}><span className={s.mono}>3PU8DL7</span> {t("· az önce kaydedildi")}</p></div>
           <X size={22} color="#94a3b8" />
         </div>
         <div className={s.alertBody}>
           <b>LIPITOR 20 MG</b>
-          <span>LDL değeri raporda yok</span>
+          <span>{t("LDL değeri raporda yok")}</span>
         </div>
       </div>
     </div>
@@ -288,6 +293,7 @@ const MEDS = [["green", "FLUDEX SR 1.5 MG", "Uygun"], ["amber", "LIPITOR 20 MG",
 const TAG = { green: s.green, amber: s.amber, gray: s.idle };
 
 function PanelScene() {
+  const t = useT();
   const P2 = 1.9;
   const P3 = 3.9;
   return (
@@ -295,7 +301,7 @@ function PanelScene() {
       <div className={`${s.mini} ${fx.rise}`} style={{ left: 100, top: 110, width: 370, height: 570, ...d(0.1) }}>
         <div className={s.miniHead}>
           <Image src={AMBLEM} alt="" width={34} height={34} sizes="34px" />
-          <div className={s.grow}><p className={s.miniTitle}>Canlı takip</p><span className={s.live}><i /> Takipte</span></div>
+          <div className={s.grow}><p className={s.miniTitle}>{t("Canlı takip")}</p><span className={s.live}><i /> {t("Takipte")}</span></div>
         </div>
         {TODAY.map(([tone, Icon], i) => (
           <div key={i} className={`${s.miniRow} ${i === 0 ? s.highlight : ""}`} style={i === 0 ? d(1.3) : undefined}>
@@ -309,30 +315,30 @@ function PanelScene() {
 
       <div className={`${s.mini} ${fx.rise}`} style={{ left: 540, top: 110, width: 370, height: 570, ...d(P2) }}>
         <div className={s.miniHead}>
-          <span className={s.grow}><p className={`${s.miniTitle} ${s.mono}`}>3PU8DL7</p><span className={s.sub} style={{ fontSize: 14 }}>4 ilaç · 3 raporlu</span></span>
-          <Pill2 tone="amber">Dikkat</Pill2>
+          <span className={s.grow}><p className={`${s.miniTitle} ${s.mono}`}>3PU8DL7</p><span className={s.sub} style={{ fontSize: 14 }}>{t("4 ilaç · 3 raporlu")}</span></span>
+          <Pill2 tone="amber">{t("Dikkat")}</Pill2>
         </div>
         {MEDS.map(([tone, name, label], i) => (
           <div key={name} className={`${s.medRow} ${s[`med_${tone}`]} ${i === 1 ? s.riseFocus : fx.rise}`}
             style={{ ...d(P2 + 0.3 + i * 0.15), "--d2": `${P3 - 0.6}s` }}>
-            {name}<span className={`${s.tag} ${TAG[tone]}`}>{label}</span>
+            {name}<span className={`${s.tag} ${TAG[tone]}`}>{t(label)}</span>
           </div>
         ))}
       </div>
       <span className={`${s.arrow} ${fx.pop}`} style={{ left: 919, top: 369, ...d(P3 - 0.3) }}><ArrowRight size={24} /></span>
 
       <div className={`${s.mini} ${fx.rise}`} style={{ left: 980, top: 110, width: 370, height: 570, ...d(P3) }}>
-        <div className={s.miniHead}><span className={s.grow}><p className={s.miniTitle}>LIPITOR 20 MG</p><span className={s.sub} style={{ fontSize: 14 }}>Analiz sonucu</span></span></div>
-        <div className={`${s.banner} ${fx.pop}`} style={d(P3 + 0.3)}><AlertTriangle size={22} /> Dikkat</div>
+        <div className={s.miniHead}><span className={s.grow}><p className={s.miniTitle}>LIPITOR 20 MG</p><span className={s.sub} style={{ fontSize: 14 }}>{t("Analiz sonucu")}</span></span></div>
+        <div className={`${s.banner} ${fx.pop}`} style={d(P3 + 0.3)}><AlertTriangle size={22} /> {t("Dikkat")}</div>
         <div className={s.section} style={{ padding: "18px 24px 0", gap: 12 }}>
-          <p className={s.label}>SUT KRİTERLERİ · 2 / 3</p>
+          <p className={s.label}>{t("SUT KRİTERLERİ · 2 / 3")}</p>
           {[[true, "Tanı uygun"], [true, "Uzman hekim raporu"], [false, "LDL değeri raporda yok"]].map(([ok, text], i) => (
             <p key={text} className={`${s.check} ${fx.rise}`} style={{ fontSize: 16.5, ...d(P3 + 0.6 + i * 0.25) }}>
-              {ok ? <CheckCircle2 size={22} className={s.ok} /> : <XCircle size={22} className={s.fail} />} {text}
+              {ok ? <CheckCircle2 size={22} className={s.ok} /> : <XCircle size={22} className={s.fail} />} {t(text)}
             </p>
           ))}
-          <p className={s.label} style={{ marginTop: 10 }}>DOZ</p>
-          <p className={`${s.check} ${fx.rise}`} style={{ fontSize: 16.5, ...d(P3 + 1.5) }}><CheckCircle2 size={22} className={s.ok} /> Reçete dozu uygun</p>
+          <p className={s.label} style={{ marginTop: 10 }}>{t("DOZ")}</p>
+          <p className={`${s.check} ${fx.rise}`} style={{ fontSize: 16.5, ...d(P3 + 1.5) }}><CheckCircle2 size={22} className={s.ok} /> {t("Reçete dozu uygun")}</p>
         </div>
       </div>
     </div>
@@ -351,6 +357,7 @@ export const livePanel = {
 /* ================================================================== PDF */
 
 function PdfScene() {
+  const t = useT();
   const MASK = 1.4;
   const TRAVEL = 3.0;
   const RESULT = 4.3;
@@ -359,10 +366,10 @@ function PdfScene() {
     <div className={s.stage}>
       <div className={`${s.pdf} ${fx.rise}`} style={{ left: 130, top: 150, width: 400, height: 470, ...d(0.1) }}>
         <span className={s.pdfTag}>PDF</span>
-        <p className={s.title} style={{ fontSize: 20, marginBottom: 14 }}>Rapor</p>
+        <p className={s.title} style={{ fontSize: 20, marginBottom: 14 }}>{t("Rapor")}</p>
         {personal.map(([label, w], i) => (
           <div key={label} className={s.pdfLine}>
-            <span>{label}</span>
+            <span>{t(label)}</span>
             <span className={s.pdfValue}>
               <span className={fx.out} style={d(MASK + 0.3 + i * 0.25)}><Skel w={w} dark /></span>
               <span className={`${s.locked} ${fx.pop}`} style={d(MASK + 0.3 + i * 0.25)}><Lock size={13} /> ••••••</span>
@@ -370,11 +377,11 @@ function PdfScene() {
           </div>
         ))}
         {[["Tanı", 150], ["Etkin madde", 130], ["Tedavi şeması", 100]].map(([label, w]) => (
-          <div key={label} className={s.pdfLine}><span>{label}</span><Skel w={w} dark /></div>
+          <div key={label} className={s.pdfLine}><span>{t(label)}</span><Skel w={w} dark /></div>
         ))}
         <span className={s.sweep} style={d(MASK)} />
       </div>
-      <div className={`${s.shield} ${fx.popUp}`} style={{ left: 150, top: 646, ...d(MASK + 1.2) }}><ShieldCheck size={22} /> Kişisel bilgiler bilgisayarınızda maskelendi</div>
+      <div className={`${s.shield} ${fx.popUp}`} style={{ left: 150, top: 646, ...d(MASK + 1.2) }}><ShieldCheck size={22} /> {t("Kişisel bilgiler bilgisayarınızda maskelendi")}</div>
 
       <span className={`${s.track} ${s.trackGrow}`} style={{ left: 550, top: 384, width: 300, ...d(TRAVEL - 0.3) }} />
       <span className={s.dot} style={{ left: 550, top: 385, "--dist": "300px", ...d(TRAVEL) }} />
@@ -382,13 +389,13 @@ function PdfScene() {
       <div className={`${s.card} ${fx.rise}`} style={{ left: 870, top: 150, width: 450, height: 470, ...d(RESULT) }}>
         <div className={s.head}>
           <Image src={AMBLEM} alt="" width={42} height={42} sizes="42px" />
-          <div className={s.grow}><p className={s.title}>PLAVIX 75 MG</p><p className={s.sub}>Akıllı Rapor Analizi</p></div>
+          <div className={s.grow}><p className={s.title}>PLAVIX 75 MG</p><p className={s.sub}>{t("Akıllı Rapor Analizi")}</p></div>
         </div>
         <div className={s.section}>
-          <span className={fx.pop} style={d(RESULT + 0.3)}><Pill2 tone="green">Uygun</Pill2></span>
-          <p className={`${s.label} ${fx.rise}`} style={{ marginTop: 8, ...d(RESULT + 0.5) }}>SUT KRİTERLERİ · 3 / 3</p>
+          <span className={fx.pop} style={d(RESULT + 0.3)}><Pill2 tone="green">{t("Uygun")}</Pill2></span>
+          <p className={`${s.label} ${fx.rise}`} style={{ marginTop: 8, ...d(RESULT + 0.5) }}>{t("SUT KRİTERLERİ · 3 / 3")}</p>
           {["Tanı ve işlem belgelenmiş", "Kardiyoloji uzman raporu", "Rapor süresi geçerli"].map((text, i) => (
-            <p key={text} className={`${s.check} ${fx.rise}`} style={d(RESULT + 0.7 + i * 0.3)}><CheckCircle2 size={24} className={s.ok} /> {text}</p>
+            <p key={text} className={`${s.check} ${fx.rise}`} style={d(RESULT + 0.7 + i * 0.3)}><CheckCircle2 size={24} className={s.ok} /> {t(text)}</p>
           ))}
         </div>
       </div>

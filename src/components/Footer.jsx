@@ -1,4 +1,5 @@
 "use client";
+import { useT } from "../lib/i18n";
 import Link from "next/link";
 import Image from "next/image";
 import CookieSettingsLink from "./CookieSettingsLink";
@@ -8,6 +9,7 @@ import { FaTwitter, FaLinkedin, FaInstagram, FaEnvelope, FaBuilding, FaMapMarker
 import { WHATSAPP_NUMBER, WHATSAPP_DISPLAY } from "../lib/contact";
 
 export default function Footer() {
+  const t = useT();
   const currentYear = new Date().getFullYear();
 
   return (
@@ -18,7 +20,7 @@ export default function Footer() {
           <div className="lg:col-span-1">
             <Image src="/logo.png" alt="RaporinAI" width={150} height={60} className="mb-4" />
             <p className="text-gray-600 text-sm leading-relaxed mb-4">
-              Yapay zeka destekli yeni nesil eczane reçete ve rapor kontrol programı, eczanelerin dijital dönüşüm partneri.
+              {t("Yapay zeka destekli yeni nesil eczane reçete ve rapor kontrol programı, eczanelerin dijital dönüşüm partneri.")}
             </p>
             <div className="flex gap-3">
               <a href="https://x.com/raporinai?s=11&t=8Lo_CQSYIVbXaj_1yPJAeA" target="_blank" rel="noopener noreferrer" className="w-10 h-10 bg-teal-100 hover:bg-teal-600 text-teal-600 hover:text-white rounded-full flex items-center justify-center transition-all">
@@ -35,21 +37,21 @@ export default function Footer() {
 
           {/* Hızlı Linkler */}
           <div>
-            <h3 className="font-bold text-gray-900 mb-4">Hızlı Linkler</h3>
+            <h3 className="font-bold text-gray-900 mb-4">{t("Hızlı Linkler")}</h3>
             <ul className="space-y-2">
               <li>
-                <Link href="/hakkimizda" className="text-gray-600 hover:text-teal-600 transition-colors text-sm">
-                  Hakkımızda
+                <Link href={t.href("/hakkimizda")} className="text-gray-600 hover:text-teal-600 transition-colors text-sm">
+                  {t("Hakkımızda")}
                 </Link>
               </li>
               <li>
-                <Link href="/#ozellikler" className="text-gray-600 hover:text-teal-600 transition-colors text-sm">
-                  Özellikler
+                <Link href={t.href("/#ozellikler")} className="text-gray-600 hover:text-teal-600 transition-colors text-sm">
+                  {t("Özellikler")}
                 </Link>
               </li>
               <li>
                 <Link href="/fiyatlandirma" className="text-gray-600 hover:text-teal-600 transition-colors text-sm">
-                  Fiyatlandırma
+                  {t("Fiyatlandırma")}
                 </Link>
               </li>
               <li>
@@ -58,8 +60,8 @@ export default function Footer() {
                 </Link>
               </li>
               <li>
-                <Link href="/#iletisim" className="text-gray-600 hover:text-teal-600 transition-colors text-sm">
-                  İletişim
+                <Link href={t.href("/#iletisim")} className="text-gray-600 hover:text-teal-600 transition-colors text-sm">
+                  {t("İletişim")}
                 </Link>
               </li>
             </ul>
@@ -67,7 +69,7 @@ export default function Footer() {
 
           {/* İletişim */}
           <div>
-            <h3 className="font-bold text-gray-900 mb-4">İletişim</h3>
+            <h3 className="font-bold text-gray-900 mb-4">{t("İletişim")}</h3>
             <ul className="space-y-3">
               <li className="flex items-start gap-3 text-sm text-gray-600">
                 <FaEnvelope className="text-teal-600 mt-1 flex-shrink-0" />
@@ -99,7 +101,7 @@ export default function Footer() {
 
           {/* İş Birlikleri */}
           <div>
-            <h3 className="font-bold text-gray-900 mb-4">İş Birlikleri</h3>
+            <h3 className="font-bold text-gray-900 mb-4">{t("İş Birlikleri")}</h3>
             <div className="w-fit">
               <Image
                 src="/acc-ing-26.png"
@@ -114,7 +116,7 @@ export default function Footer() {
 
         {/* Çözümler — anahtar kelime sayfalarına iç bağlantı */}
         <div className="border-t border-gray-200 pt-8">
-          <h3 className="font-bold text-gray-900 mb-4">Çözümler</h3>
+          <h3 className="font-bold text-gray-900 mb-4">{t("Çözümler")}</h3>
           <ul className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-8 gap-y-2">
             {solutionSlugs.map((slug) => (
               <li key={slug}>
@@ -122,7 +124,7 @@ export default function Footer() {
                   href={`/${slug}`}
                   className="text-gray-600 hover:text-teal-600 transition-colors text-sm"
                 >
-                  {solutionPages[slug].navLabel}
+                  {t(solutionPages[slug].navLabel)}
                 </Link>
               </li>
             ))}
@@ -131,7 +133,7 @@ export default function Footer() {
 
         {/* Hukuki Metinler — Çözümler bloğuyla aynı ızgara düzeni */}
         <div className="border-t border-gray-200 pt-8 mt-8">
-          <h3 className="font-bold text-gray-900 mb-4">Hukuki Metinler</h3>
+          <h3 className="font-bold text-gray-900 mb-4">{t("Hukuki Metinler")}</h3>
           <ul className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-8 gap-y-2">
             {LEGAL_DOCUMENTS.map((doc) => (
               <li key={doc.href}>
@@ -139,7 +141,7 @@ export default function Footer() {
                   href={doc.href}
                   className="text-gray-600 hover:text-teal-600 transition-colors text-sm"
                 >
-                  {doc.navTitle}
+                  {t(doc.navTitle)}
                 </Link>
               </li>
             ))}
@@ -150,7 +152,7 @@ export default function Footer() {
         <div className="border-t border-gray-200 pt-8 mt-8 flex justify-center">
           <Image
             src="/payment/iyzico-logo-band.svg"
-            alt="iyzico ile Öde, Mastercard, Visa, American Express, Troy"
+            alt={t("iyzico ile Öde, Mastercard, Visa, American Express, Troy")}
             width={429}
             height={32}
             unoptimized
@@ -162,14 +164,14 @@ export default function Footer() {
         <div className="border-t border-gray-200 pt-8 mt-8">
           <div className="flex flex-col md:flex-row justify-between items-center gap-4">
             <p className="text-sm text-gray-600 text-center md:text-left">
-              © {currentYear} RaporinAI. Tüm hakları saklıdır.
+              © {currentYear} {t("RaporinAI. Tüm hakları saklıdır.")}
             </p>
 
             <div className="flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-sm">
               <Link href="/kvkk" className="text-gray-600 hover:text-teal-600 transition-colors">
-                KVKK ve Hukuki Metinler
+                {t("KVKK ve Hukuki Metinler")}
               </Link>
-              <CookieSettingsLink label="Çerez Ayarları" className="no-underline hover:underline" />
+              <CookieSettingsLink label={t("Çerez Ayarları")} className="no-underline hover:underline" />
             </div>
           </div>
         </div>
