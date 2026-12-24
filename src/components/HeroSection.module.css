@@ -42,9 +42,11 @@
 .cross { position: absolute; top: 15px; left: 15%; color: #8ceee0; opacity: .38; }
 .crossSmall { left: 48%; top: 0; opacity: .22; }
 .device { position: relative; }
-.frame { padding: 10px; padding-top: 18px; border: 1px solid #bed8d8; border-radius: 24px 24px 13px 13px; background: linear-gradient(130deg, #f7fcfd, #d3e3e6 35%, #9fb9c0 85%, #e4eff0); box-shadow: inset 0 0 0 2px #ffffffdf, 0 26px 45px -22px #176c6b70; }
-.camera { position: absolute; width: 5px; height: 5px; border-radius: 50%; top: 7px; left: 50%; background: #a3bfc5; box-shadow: 0 0 0 3px #e1edef; }
-.screen { position: relative; display: block; width: 100%; aspect-ratio: 2880 / 1624; overflow: hidden; border: 1px solid #afc9ca; border-radius: 9px; background: #fff; }
+.frame { padding: 9px; padding-top: 17px; border-radius: 22px 22px 12px 12px; background: linear-gradient(160deg, #1b2a2c, #0a1314 45%, #131f20); box-shadow: 0 0 0 1.5px #c9d6d8, 0 0 0 2.5px #8fa4a8, inset 0 0 0 1px #ffffff14, 0 40px 70px -30px #0b4f4d8c, 0 14px 30px -14px #0b4f4d59; }
+.camera { position: absolute; width: 5px; height: 5px; border-radius: 50%; top: 6px; left: 50%; background: #29444a; box-shadow: 0 0 0 1.5px #0c1819, inset 0 0 2px #6fb4c4; }
+.screen { position: relative; display: block; width: 100%; aspect-ratio: 2880 / 1624; overflow: hidden; border-radius: 8px; background: #fff; }
+/* Camın üstündeki çok hafif yansıma */
+.screen::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(118deg, #ffffff2e, #ffffff0a 26%, transparent 26.4%); box-shadow: inset 0 0 0 1px #0000000f; }
 .base { position: relative; width: 104%; height: 17px; margin-left: -2%; border-radius: 2px 2px 60% 60% / 2px 2px 100% 100%; background: linear-gradient(#e4eff0, #abc6cc 50%, #779ca6); box-shadow: 0 12px 15px -6px #326e7340; }
 .base::before { content: ""; position: absolute; top: 0; left: 40%; width: 20%; height: 5px; background: #9cb9bf; border-radius: 0 0 8px 8px; }
 .result { position: relative; z-index: 2; width: 86%; margin: -4px auto 0; padding: 15px 17px; border: 1px solid #fff; border-radius: 17px; background: #fffffff5; box-shadow: 0 15px 40px #0a918b1a; transform: rotate(-2deg); }
@@ -62,10 +64,12 @@
 .tabs { display: flex; justify-content: center; gap: 5px; margin: 15px auto 0; }
 .tab { position: relative; overflow: hidden; display: flex; align-items: center; justify-content: center; gap: 6px; min-height: 44px; padding: 9px 13px; border: 1px solid transparent; border-radius: 30px; font-size: 11px; color: #647a85; font-weight: 600; cursor: pointer; transition: background .2s, color .2s; }
 .tab:hover { background: #e1f8f0; color: #087c76; }
-.tab[aria-pressed="true"] { background: white; color: #087e76; border-color: #c3eae1; box-shadow: 0 3px 9px #176c6b08; }
-.tabNumber { display: grid; place-items: center; width: 17px; height: 17px; border-radius: 50%; font-size: 9px; color: #fff; background: #9fb4bc; }
-.tab[aria-pressed="true"] .tabNumber { background: #00b29a; }
-.tabProgress { position: absolute; left: 14px; right: 14px; bottom: 6px; height: 2px; border-radius: 2px; background: #00b29a; transform-origin: left; animation: tabProgress linear both; }
+.tab[aria-pressed="true"] { background: #0b7f77; color: #fff; box-shadow: 0 8px 20px #0b7f7740; }
+.tabLabel { position: relative; }
+.tabNumber { position: relative; display: grid; place-items: center; width: 17px; height: 17px; border-radius: 50%; font-size: 9px; color: #fff; background: #9fb4bc; }
+.tab[aria-pressed="true"] .tabNumber { background: #fff; color: #0b7f77; }
+/* Aktif adım, sahne ilerledikçe koyulaşarak dolar. */
+.tabProgress { position: absolute; inset: 0; background: #055c56; transform-origin: left; animation: tabProgress linear both; }
 @keyframes tabProgress { from { transform: scaleX(0); } to { transform: scaleX(1); } }
 .signature { display: flex; justify-content: center; align-items: center; gap: 18px; margin-top: 22px; color: #779ca5; font-size: 9px; letter-spacing: .27em; font-weight: 600; text-align: center; }
 .signature::before, .signature::after { content: ""; width: 50px; height: 1px; background: #cce6e3; }

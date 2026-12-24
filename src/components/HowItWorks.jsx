@@ -5,7 +5,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { motion } from "framer-motion";
 import { CalendarRange, ChevronDown, ChevronRight, FileText, Pause, Play, Radar, RotateCcw } from "lucide-react";
 import Player from "./how/Player";
-import { livePanel, liveSave, pdfCheck, periodAnalyze, periodImport, periodResult } from "./how/schematicScenes";
+import { livePanel, liveSave, pdfCheck, periodAnalyze, periodImport, periodResult } from "./how/appScenes";
 
 // Özellikler bölümündeki "Nasıl çalıştığını izle" bağlantısı bu olayla belirli bir kullanım şeklini açar.
 export const HOW_IT_WORKS_EVENT = "raporin:how-it-works";
@@ -41,6 +41,7 @@ export default function HowItWorks() {
   const [run, setRun] = useState(0);
   const [playing, setPlaying] = useState(true);
   const [inView, setInView] = useState(false);
+  const [near, setNear] = useState(false);
   const [reduceMotion, setReduceMotion] = useState(false);
   const sectionRef = useRef(null);
   const current = MODES[mode];
@@ -53,6 +54,19 @@ export default function HowItWorks() {
     update();
     media.addEventListener("change", update);
     return () => media.removeEventListener("change", update);
+  }, []);
+
+  // Canlandırma bölüme yaklaşınca kurulur; sayfa açılışını yavaşlatmaz.
+  useEffect(() => {
+    const el = sectionRef.current;
+    if (!el) return undefined;
+    const observer = new IntersectionObserver(([entry]) => {
+      if (!entry.isIntersecting) return;
+      setNear(true);
+      observer.disconnect();
+    }, { rootMargin: "700px 0px" });
+    observer.observe(el);
+    return () => observer.disconnect();
   }, []);
 
   // Bölüm ekrana girince sahne baştan oynar; ekrandan çıkınca ilerleme durur.
@@ -71,14 +85,10 @@ export default function HowItWorks() {
 
   // Seçili kullanım şeklinin adımları sırayla oynar, bitince aynı şeklin başına döner. Başka bir şekle
   // kendiliğinden geçilmez: eczacı neyi izlediğini kaybetmesin.
-  useEffect(() => {
-    if (!animating) return undefined;
-    const timer = setTimeout(() => {
-      setStep((step + 1) % current.scenes.length);
-      setRun((r) => r + 1);
-    }, scene.duration);
-    return () => clearTimeout(timer);
-  }, [animating, step, run, scene.duration, current.scenes.length]);
+  const next = () => {
+    setStep((step + 1) % current.scenes.length);
+    setRun((r) => r + 1);
+  };
 
   const show = useCallback((modeIndex, stepIndex = 0) => {
     setMode(modeIndex);
@@ -195,8 +205,8 @@ export default function HowItWorks() {
           {/* Canlandırma */}
           <div className="lg:col-span-8 xl:col-span-9">
             <div className="relative rounded-2xl bg-gradient-to-br from-teal-100 via-white to-emerald-100 p-2 sm:p-3 shadow-2xl shadow-teal-900/15 ring-1 ring-teal-100">
-              <div className="relative w-full overflow-hidden rounded-xl ring-1 ring-slate-200/70" style={{ aspectRatio: "1440 / 810" }}>
-                <Player scene={scene} run={run} />
+              <div className="relative w-full aspect-[4/5] sm:aspect-[1440/812] overflow-hidden rounded-xl ring-1 ring-slate-200/70">
+                {near && <Player scene={scene} run={run} playing={animating} still={reduceMotion} onEnd={next} />}
               </div>
               <div className="mt-3 flex items-center gap-3 px-1">
                 <button
