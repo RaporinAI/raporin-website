@@ -6,21 +6,28 @@ import Link from "next/link";
 import { useReducedMotion } from "framer-motion";
 import { ArrowRight, Gift, ChartNoAxesColumnIncreasing, CheckCircle2, Link2, PlayCircle, Plus, Radar, Sparkles, Store, TriangleAlert, XCircle } from "lucide-react";
 import styles from "./HeroSection.module.css";
-import HeroDemo, { DEMO_SCENES } from "./HeroDemo";
+import Player, { INTRO } from "./how/Player";
+import { HERO_SCENES } from "./how/appScenes";
 import { formatTL } from "../lib/billing/catalog";
 import { useWelcomeOffer } from "../lib/billing/useWelcomeOffer";
 import { PHARMACY_COUNT } from "../lib/productFacts";
+
+const chapter = (index) => ({ ...HERO_SCENES[index], index, total: HERO_SCENES.length });
 
 export default function HeroSection() {
   const t = useT();
   const reduceMotion = useReducedMotion();
   const [pickedScene, setScene] = useState(null);
   const [run, setRun] = useState(0);
+  const [jumped, setJumped] = useState(false); // sahneye adım düğmesiyle mi gelindi
   const [playing, setPlaying] = useState(true);
   const stageRef = useRef(null);
   // Hareket azaltma tercihinde, kullanıcı bir adım seçene kadar son (sonuç) sahnesi sabit gösterilir.
-  const scene = pickedScene ?? (reduceMotion ? DEMO_SCENES.length - 1 : 0);
-  const activeScene = DEMO_SCENES[scene];
+  const scene = pickedScene ?? (reduceMotion ? HERO_SCENES.length - 1 : 0);
+  const activeScene = HERO_SCENES[scene];
+  const nextScene = (scene + 1) % HERO_SCENES.length;
+  // Sayfa açılınca ilk sahne doğrudan başlar; sonraki her geçişte bölüm kartı gösterilir.
+  const hasIntro = pickedScene !== null;
   const offer = useWelcomeOffer();
 
   // Demo yalnızca ekranda görünürken döner.
@@ -33,13 +40,8 @@ export default function HeroSection() {
     return () => observer.disconnect();
   }, []);
 
-  useEffect(() => {
-    if (!playing || reduceMotion) return undefined;
-    const timer = setTimeout(() => setScene((scene + 1) % DEMO_SCENES.length), activeScene.duration);
-    return () => clearTimeout(timer);
-  }, [playing, reduceMotion, scene, run, activeScene.duration]);
-
   const showScene = (index) => {
+    setJumped(true);
     setScene(index);
     setRun((value) => value + 1);
   };
@@ -126,7 +128,8 @@ export default function HeroSection() {
               <div className={styles.frame}>
                 <span aria-hidden="true" className={styles.camera} />
                 <div className={styles.screen}>
-                  <HeroDemo scene={scene} run={run} />
+                  <Player scene={activeScene} run={run} playing={playing} still={Boolean(reduceMotion)} onEnd={() => { setJumped(false); setScene(nextScene); }}
+                    intro={hasIntro ? { ...chapter(scene), fade: jumped } : undefined} outro={chapter(nextScene)} />
                 </div>
               </div>
               <div aria-hidden="true" className={styles.base} />
@@ -145,16 +148,16 @@ export default function HeroSection() {
             </div>
 
             <div className="sr-only" aria-live="polite" aria-atomic="true">
-              <h2>{t(activeScene.title)}</h2>
-              <p>{t(activeScene.description)}</p>
+              <h2>{t(activeScene.heading)}</h2>
+              <p>{t(activeScene.text)}</p>
             </div>
             <div role="group" aria-label={t("Nasıl çalışır adımları")} className={styles.tabs}>
-              {DEMO_SCENES.map((item, index) => (
+              {HERO_SCENES.map((item, index) => (
                 <button key={item.id} type="button" aria-pressed={index === scene} onClick={() => showScene(index)} className={styles.tab}>
-                  <span aria-hidden="true" className={styles.tabNumber}>{index + 1}</span>{t(item.label)}
                   {index === scene && playing && !reduceMotion && (
-                    <span key={run} aria-hidden="true" className={styles.tabProgress} style={{ animationDuration: `${item.duration}ms` }} />
+                    <span key={run} aria-hidden="true" className={styles.tabProgress} style={{ animationDuration: `${item.duration + (hasIntro ? INTRO * 1000 : 0)}ms` }} />
                   )}
+                  <span aria-hidden="true" className={styles.tabNumber}>{index + 1}</span><span className={styles.tabLabel}>{t(item.label)}</span>
                 </button>
               ))}
             </div>

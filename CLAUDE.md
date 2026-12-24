@@ -12,6 +12,7 @@ GitHub reposu `RaporinAI/raporin-website`; yerel klasör adı `raporin-ai`.
 - `src/lib/pricingPlans.js`: katalog boş gelirse gösterilen statik fiyat yedeği; fiyatlar değişince bunu da güncelle.
 - Fiyatlar sayfalarda sunucuda güncel katalogdan çizilir (`src/lib/billing/publicCatalog.js`, `revalidate = 300`); düz metin fiyat özeti (SSS, `/fiyatlandirma`, `llms.txt`, şema) `src/lib/billing/pricingFacts.js` ile üretilir, metne elle fiyat yazılmaz. Eczane sayısı `productFacts.PHARMACY_COUNT`, KVKK vurguları `productFacts.securityFacts`.
 - İngilizce ana sayfa (`/en`) Türkçe ana sayfanın aynısıdır: aynı bileşenler, metinler `t("Türkçe metin")` ile yazılır (`useT`, `src/lib/i18n/`), İngilizcesi `src/lib/i18n/en.js` sözlüğünden gelir. Ana sayfa bileşenlerinde ya da admin paneldeki paket metinlerinde değişiklik olunca sözlüğü de güncelle; karşılığı olmayan metin `/en`'de Türkçe kalır (`scripts/check-geo.py` uyarır). `/en` sayfaları hiçbir zaman indekslenmez (`noindex`, sitemap ve `llms.txt` dışında).
+- Ana sayfadaki canlandırmalar (üstteki dizüstü ve "Nasıl Çalışır?"): `src/components/how/`. Ekran görüntüsü değil, masaüstü arayüzünün canlı öğelerle kurulmuş hâli; ekranlar `AppScreens.jsx`, akış ve saniyeler `appScenes.jsx`, saat ve imleç `Player.jsx`. Masaüstü ekranı değişince buradan güncellenir; metinleri İngilizce sözlükte de bulunur.
 - SEO ve pazarlama: `SEO-GUIDE.md`, `GEO-GUIDE.md`, `GTM_KURULUM_REHBERI.md`, `src/app/sitemap.js`, `robots.js`, `llms.txt`.
 
 ## Duyuru bandı (menünün altındaki şerit)

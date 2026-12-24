@@ -1,142 +1,180 @@
 "use client";
 
+import { useCallback, useEffect, useRef, useState } from "react";
 import { useT } from "../../lib/i18n";
-import { useEffect, useId, useLayoutEffect, useRef, useState } from "react";
-import fx from "./fx.module.css";
+import a from "./app.module.css";
 
-// Canlandırma oynatıcısı. Sahne 1440×810'luk bir tuvalde gerçek uygulama ekranını çizer; oynatıcı
-// sahnedeki hedefleri (data-t) ölçer, imleci ve kamerayı (yakınlaşma/kaydırma) bu hedeflere göre üretir.
-// Böylece düğmenin yeri değişse de imleç ve kamera doğru yere gider.
-export const CANVAS_W = 1440;
-export const CANVAS_H = 810;
+// Canlandırma oynatıcısı. Sahneler ekran görüntüsü değil, uygulama arayüzünün canlı öğelerle kurulmuş hâlidir:
+// tek bir saat (saniye) akar, sahne o andaki durumu çizer (sayaç, satır sonucu, açılan panel), imleç de
+// sahnedeki düğmeyi (data-t) bulup üstüne gider ve basar. Duraklatınca saat durur.
+// Arayüz büyütülüp küçültülmez; kabın genişliğine göre üç dizilişten biriyle (lg, md, sm) çizilir.
+const LAYOUTS = [
+  { size: "sm", max: 520, width: 430 },
+  { size: "md", max: 860, width: 820 },
+  { size: "lg", max: Infinity, width: 1120 },
+];
+const TICK = 1 / 30;
+const TRAVEL = 0.9; // imlecin bir hedefe gidiş süresi
+const PRESS = 0.18;
+const RIPPLE = 0.7;
+// Bölüm kartı: önceki sahnenin sonunda ekrana girer (CARD_IN), yeni sahne başlamadan INTRO saniye kalır, son CARD_OUT'ta çekilir.
+export const INTRO = 2.3;
+const CARD_IN = 0.45;
+const CARD_OUT = 0.65;
 
-const useIsoLayoutEffect = typeof window === "undefined" ? useEffect : useLayoutEffect;
+const clamp = (value) => Math.max(0, Math.min(1, value));
+const smooth = (p) => p * p * p * (10 - 15 * p + 6 * p * p);
 
-/** Hedefin tuvaldeki yeri. Animasyon dönüşümleri yok sayılır; data-scale taşıyan kaplar hesaba katılır. */
-function measure(canvas, name) {
-  const el = canvas.querySelector(`[data-t="${name}"]`);
-  if (!el) return null;
-  let x = 0;
-  let y = 0;
-  let w = el.offsetWidth;
-  let h = el.offsetHeight;
-  let e = el;
-  while (e && e !== canvas) {
-    x += e.offsetLeft;
-    y += e.offsetTop;
-    const parent = e.offsetParent;
-    const s = parent?.dataset?.scale ? Number(parent.dataset.scale) : 1;
-    if (s !== 1) {
-      x *= s; y *= s; w *= s; h *= s;
-    }
-    e = parent;
-  }
-  return { x, y, w, h };
+/** Sahnenin o anki durumu: `after(sn)`, `ramp(baş, son)` (0-1; yavaş başlar, hızlanır, yumuşak biter) ve imlecin üstünde olduğu öğe için `target(ad)`. */
+function snapshot(scene, time, still) {
+  const steps = scene.cursor ?? [];
+  const index = still ? -1 : steps.findLastIndex(([arrive]) => time >= arrive - 0.12);
+  const step = steps[index];
+  const leaving = steps[index + 1] && time > steps[index + 1][0] - TRAVEL + 0.12;
+  return {
+    time,
+    after: (s) => time >= s,
+    between: (from, to) => time >= from && time < to,
+    ramp: (from, to) => {
+      const p = clamp((time - from) / (to - from));
+      return p === 1 ? 1 : 0.3 * p + 0.7 * smooth(p);
+    },
+    target: (name) => ({
+      "data-t": name,
+      "data-hover": (step?.[1] === name && !leaving) || undefined,
+      "data-down": (step?.[1] === name && step[2] !== undefined && time >= step[2] && time < step[2] + PRESS) || undefined,
+    }),
+  };
 }
 
-/** "hedef" ya da "hedef@ax,ay" (0-1 arası çapa) ya da {x, y}. */
-function point(canvas, at) {
-  if (at && typeof at === "object" && at.at) {
-    const p = point(canvas, at.at);
-    return { x: p.x + (at.dx || 0), y: p.y + (at.dy || 0) };
-  }
-  if (typeof at !== "string") return at;
-  const [name, anchor] = at.split("@");
-  const [ax, ay] = anchor ? anchor.split(",").map(Number) : [0.5, 0.5];
-  const r = measure(canvas, name);
-  if (!r) return { x: CANVAS_W / 2, y: CANVAS_H / 2 };
-  return { x: r.x + r.w * ax, y: r.y + r.h * ay };
-}
-
-/** Kamera: "all" ya da { at, w } (hedef merkezli, w genişliğinde bölge). */
-function cameraTransform(canvas, view) {
-  if (view === "all" || !view) return "translate(0px, 0px) scale(1)";
-  const w = Math.min(CANVAS_W, view.w);
-  const h = (w * CANVAS_H) / CANVAS_W;
-  const c = point(canvas, view.at);
-  const cx = c.x + (view.dx || 0);
-  const cy = c.y + (view.dy || 0);
-  const rx = Math.max(0, Math.min(CANVAS_W - w, cx - w / 2));
-  const ry = Math.max(0, Math.min(CANVAS_H - h, cy - h / 2));
-  const s = CANVAS_W / w;
-  return `translate(${(-rx * s).toFixed(1)}px, ${(-ry * s).toFixed(1)}px) scale(${s.toFixed(4)})`;
-}
-
-function keyframes(name, duration, entries, valueOf) {
-  const frames = entries.map(([t, v]) => `${Math.min(100, (t / duration) * 100).toFixed(2)}% { transform: ${valueOf(v)}; }`);
-  return `@keyframes ${name} { ${frames.join(" ")} }`;
-}
-
-function SceneCanvas({ scene }) {
+/** İki sahne arasında ekranı kaplayan bölüm başlığı. */
+function ChapterCard({ card, phase }) {
   const t = useT();
-  const canvasRef = useRef(null);
-  const uid = useId().replace(/[^a-zA-Z0-9]/g, "");
-  const [plan, setPlan] = useState(null);
-  const { Content } = scene;
-  const duration = scene.duration / 1000;
-
-  useIsoLayoutEffect(() => {
-    const canvas = canvasRef.current;
-    if (!canvas) return;
-    const camera = scene.camera?.length ? scene.camera : [[0, "all"]];
-    const cursor = scene.cursor || [];
-    const css = [
-      keyframes(`cam${uid}`, duration, [[0, camera[0][1]], ...camera, [duration, camera[camera.length - 1][1]]],
-        (v) => cameraTransform(canvas, v)),
-    ];
-    if (cursor.length) {
-      css.push(keyframes(`cur${uid}`, duration, [[0, cursor[0][1]], ...cursor, [duration, cursor[cursor.length - 1][1]]],
-        (v) => {
-          const p = point(canvas, v);
-          return `translate(${(p.x - 3).toFixed(1)}px, ${(p.y - 2).toFixed(1)}px)`;
-        }));
-    }
-    const clicks = (scene.clicks || []).map(([t, at]) => ({ t, ...point(canvas, at) }));
-    setPlan({ css: css.join("\n"), clicks });
-  }, [scene, uid, duration]);
-
-  const ease = "cubic-bezier(.65, 0, .35, 1)";
   return (
-    <div ref={canvasRef} className={fx.canvas}>
-      {plan && <style>{plan.css}</style>}
-      <div className={fx.camera} style={plan ? { animation: `cam${uid} ${duration}s ${ease} both` } : undefined}>
-        <Content />
-        {plan?.clicks.map((c, i) => (
-          <span key={i} className={fx.ripple} style={{ left: c.x, top: c.y, "--d": `${c.t}s` }} />
-        ))}
-        {plan && scene.cursor?.length > 0 && (
-          <span className={fx.cursor} style={{ animation: `cur${uid} ${duration}s ${ease} both` }}>
-            <svg viewBox="0 0 16 20" width="22" height="28" aria-hidden="true">
-              <path d="M1 1v15l4-3.6 2.7 6 2.6-1.2-2.6-5.8H13z" fill="#0f172a" stroke="#fff" strokeWidth="1.3" strokeLinejoin="round" />
-            </svg>
-          </span>
-        )}
-      </div>
-      {(scene.captions || []).map(([from, to, text, Icon]) => (
-        <div key={text} className={fx.caption} style={{ "--d": `${from}s`, "--d2": `${to}s` }}>
-          {Icon && <Icon size={26} />} {t(text)}
-        </div>
-      ))}
+    <div className={a.chapter} data-phase={phase} data-fade={(card.fade && phase === "hold") || undefined}>
+      <span className={a.aurora}><i /><i /><i /></span>
+      <span className={a.chapterIcon}><card.Icon size={34} strokeWidth={1.6} /></span>
+      <b><span>{t(card.label)}</span></b>
+      <p>{t(card.tagline)}</p>
+      <span className={a.chapterDots}>{Array.from({ length: card.total }, (_, i) => <i key={i} data-on={i === card.index || undefined} />)}</span>
     </div>
   );
 }
 
-export default function Player({ scene, run }) {
-  const rootRef = useRef(null);
+function Stage({ scene, layout, playing, still, onEnd, intro, outro }) {
+  const duration = scene.duration / 1000;
+  const canvasRef = useRef(null);
+  const cursorRef = useRef(null);
+  const start = intro && !still ? -INTRO : 0; // eksi saniyelerde bölüm kartı durur
+  const clock = useRef(start);
+  const places = useRef([]);
+  const endRef = useRef(onEnd);
+  const [time, setTime] = useState(start);
+  const { scale, width, height, size } = layout;
+
+  useEffect(() => { endRef.current = onEnd; }, [onEnd]);
+
+  /** Hedefin tuvaldeki yeri: [x, y] oranı ya da data-t adı. Öğe henüz çizilmediyse null. */
+  const locate = useCallback((target) => {
+    const canvas = canvasRef.current;
+    if (Array.isArray(target)) return { x: target[0] * width, y: target[1] * height };
+    const el = canvas?.querySelector(`[data-t="${target}"]`);
+    if (!el) return null;
+    const box = canvas.getBoundingClientRect();
+    const r = el.getBoundingClientRect();
+    const wide = r.width / scale > 260;
+    return { x: (r.left - box.left + r.width * (wide ? 0.3 : 0.55)) / scale, y: (r.top - box.top + r.height * 0.6) / scale };
+  }, [scale, width, height]);
+
+  const moveCursor = useCallback((now) => {
+    const el = cursorRef.current;
+    const steps = scene.cursor;
+    if (!el || !steps) return;
+    // Varılan yer sabitlenir: basılan düğme kapanan panelle birlikte kayarsa imleç peşinden gitmez.
+    const at = (i) => {
+      if (i < 0) return (places.current.start ??= locate(scene.start ?? [0.6, 0.85]) ?? locate([0.6, 0.85]));
+      if (now < steps[i][0] || !places.current[i]) places.current[i] = locate(steps[i][1]) ?? places.current[i];
+      return places.current[i] ?? at(i - 1);
+    };
+    const i = steps.findLastIndex(([arrive]) => now >= arrive - TRAVEL);
+    const from = at(i - 1);
+    const to = i < 0 ? from : at(i);
+    const p = i < 0 ? 1 : smooth(clamp((now - steps[i][0] + TRAVEL) / TRAVEL));
+    // Elle hareket ettirilmiş gibi hafif kavisli yol.
+    const bend = Math.sin(p * Math.PI) * 0.09;
+    const x = from.x + (to.x - from.x) * p + (to.y - from.y) * bend;
+    const y = from.y + (to.y - from.y) * p - (to.x - from.x) * bend;
+    const press = steps[i]?.[2] !== undefined && now >= steps[i][2] && now < steps[i][2] + PRESS;
+    el.style.transform = `translate(${x.toFixed(1)}px, ${y.toFixed(1)}px) translateZ(0)`;
+    el.dataset.down = press;
+    el.dataset.ripple = steps[i]?.[2] !== undefined && now >= steps[i][2] && now < steps[i][2] + RIPPLE;
+  }, [scene, locate]);
 
   useEffect(() => {
-    const el = rootRef.current;
-    if (!el) return undefined;
-    const update = () => el.style.setProperty("--scale", String(el.clientWidth / CANVAS_W));
-    update();
-    const observer = new ResizeObserver(update);
-    observer.observe(el);
+    if (still || !playing) return undefined;
+    let frame;
+    let last;
+    const loop = (now) => {
+      clock.current += last === undefined ? 0 : Math.min(0.1, (now - last) / 1000);
+      last = now;
+      setTime(Math.min(duration, Math.floor(clock.current / TICK) * TICK));
+      moveCursor(clock.current);
+      if (clock.current >= duration) {
+        endRef.current?.();
+        return;
+      }
+      frame = requestAnimationFrame(loop);
+    };
+    frame = requestAnimationFrame(loop);
+    return () => cancelAnimationFrame(frame);
+  }, [playing, still, duration, moveCursor]);
+
+  const { Content } = scene;
+  return (
+    <div ref={canvasRef} className={a.canvas} data-size={size} data-still={still || undefined} style={{ width, height, transform: `scale(${scale})` }}>
+      <Content ui={snapshot(scene, still ? duration : time, still)} size={size} />
+      {!still && scene.cursor && (
+        <span ref={cursorRef} className={a.cursor}>
+          <i />
+          <svg viewBox="0 0 16 20" width="20" height="25">
+            <path d="M1 1v15l4-3.6 2.7 6 2.6-1.2-2.6-5.8H13z" fill="#0b1220" stroke="#fff" strokeWidth="1.4" strokeLinejoin="round" />
+          </svg>
+        </span>
+      )}
+      {!still && intro && time < 0 && <ChapterCard card={intro} phase={time < -CARD_OUT ? "hold" : "out"} />}
+      {!still && outro && time >= duration - CARD_IN && <ChapterCard card={outro} phase="in" />}
+    </div>
+  );
+}
+
+/**
+ * @param run     Artınca sahne baştan oynar.
+ * @param playing false iken saat durur.
+ * @param still   Hareket azaltma tercihi: sahnenin son hâli sabit gösterilir.
+ * @param intro   Sahneden önce gösterilecek bölüm kartı: { Icon, label, tagline, index, total, fade }.
+ *                `fade`: önceki sahne kartla bitmediyse (adıma basıldıysa) kart belirerek gelir.
+ * @param outro   Sahnenin sonunda ekrana giren, sıradaki bölümün kartı (sıradaki sahne aynı kartla başlar).
+ * @param onEnd   Sahne bitince çağrılır; sıradakine geçmek çağıranın işidir.
+ */
+export default function Player({ scene, run, playing = true, still = false, onEnd, intro, outro }) {
+  const rootRef = useRef(null);
+  const [layout, setLayout] = useState(null);
+
+  useEffect(() => {
+    const observer = new ResizeObserver(([entry]) => {
+      const { width: w, height: h } = entry.contentRect;
+      if (!w || !h) return;
+      const { size, width } = LAYOUTS.find((l) => w < l.max);
+      const scale = w / width;
+      setLayout({ size, width, scale, height: h / scale });
+    });
+    observer.observe(rootRef.current);
     return () => observer.disconnect();
   }, []);
 
   return (
-    <div ref={rootRef} className={fx.root} aria-hidden="true">
-      <SceneCanvas key={`${run}-${scene.id}`} scene={scene} />
+    <div ref={rootRef} className={a.root} aria-hidden="true">
+      {layout && <Stage key={`${run}-${scene.id}-${layout.size}`} scene={scene} layout={layout} playing={playing} still={still} onEnd={onEnd} intro={intro} outro={outro} />}
     </div>
   );
 }
