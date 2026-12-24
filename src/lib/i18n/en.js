@@ -104,8 +104,8 @@ const TEXT = {
   "Canlandırmayı oynat": "Play animation",
   "Bu adımı baştan oynat": "Replay this step",
   "Dönemi Medula'dan aktarın": "Import the period from Medula",
-  "Fatura türünü ve dönemi seçip \"Medula'dan Aktar\" deyin. Dönemin bütün reçeteleri raporlarıyla birlikte RaporinAI'ye gelir.":
-    "Choose the invoice type and period, then click \"Import from Medula\". All prescriptions of the period arrive in RaporinAI with their reports.",
+  "Fatura türünü (A, B veya C Grubu) ve dönemi seçip \"Medula'dan Aktar\" deyin. Dönemin bütün reçeteleri raporlarıyla birlikte RaporinAI'ye gelir.":
+    "Choose the invoice type (Group A, B or C) and period, then click \"Import from Medula\". All prescriptions of the period arrive in RaporinAI with their reports.",
   "Medula'dan Aktar": "Import from Medula",
   "Gerekçeyi ve dozu görün": "See the reason and the dose",
   "Reçeteye basın: hangi SUT kriterinin karşılanıp karşılanmadığını ve reçete dozunun rapordaki dozu aşıp aşmadığını gerekçesiyle görün.":
@@ -144,6 +144,8 @@ const TEXT = {
   "Tümü": "All",
   "Dikkat": "Caution",
   "A Grubu": "Group A",
+  "B Grubu": "Group B",
+  "C Grubu": "Group C",
   "Aralık 2026": "December 2026",
   "Kasım 2026": "November 2026",
   "Ekim 2026": "October 2026",
@@ -160,7 +162,8 @@ const TEXT = {
   "Durum": "Status",
   "Kontrol Tarihi": "Checked On",
   "A Grubu Aralık 2026 dönemi için reçete bulunamadı": "No prescriptions found for Group A, December 2026",
-  "Kontrol edeceğiniz dönemi seçin": "Select the period you want to check",
+  "Fatura türü": "Invoice type",
+  "Fatura türünü ve dönemi seçin": "Select the invoice type and period",
   "Reçeteleri Medula'dan İçe Aktar": "Import Prescriptions from Medula",
   "Aktarım tamamlandı": "Import completed",
   "A Grubu reçeteleri aktarılıyor": "Importing Group A prescriptions",

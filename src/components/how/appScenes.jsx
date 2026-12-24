@@ -17,14 +17,16 @@ const typed = (text, ui, from, speed = 14) => text.slice(0, Math.max(0, Math.flo
 export const periodImport = {
   id: "aktarim",
   title: "Dönemi Medula'dan aktarın",
-  desc: "Fatura türünü ve dönemi seçip \"Medula'dan Aktar\" deyin. Dönemin bütün reçeteleri raporlarıyla birlikte RaporinAI'ye gelir.",
-  duration: 10400,
-  cursor: [[1, "period", 1.2], [2.1, "december", 2.35], [3.4, "import", 3.7], [4.8, [0.7, 0.88]], [9.7, "start"]],
+  desc: "Fatura türünü (A, B veya C Grubu) ve dönemi seçip \"Medula'dan Aktar\" deyin. Dönemin bütün reçeteleri raporlarıyla birlikte RaporinAI'ye gelir.",
+  duration: 14200,
+  // Fatura türü menüsünde A, B ve C'nin üstünden geçilir; sonraki sahneler A Grubu verisiyle sürer.
+  cursor: [[1, "group", 1.2], [2, "groupA"], [2.55, "groupB"], [3.1, "groupC"], [4, "groupA", 4.25], [5.1, "period", 5.3], [6.1, "december", 6.35], [7.3, "import", 7.55], [8.6, [0.7, 0.88]], [13.5, "start"]],
   Content: function ImportScene({ ui, size }) {
-    const open = ui.between(3.9, 7.7);
+    const open = ui.between(7.75, 11.5);
     return (
-      <Shell page="Reçete Kontrol" size={size} dim={open && "modal"} overlay={<ImportDialog open={open} count={Math.round(TOTALS.prescriptions * ui.ramp(4.3, 7))} />}>
-        <PrescriptionList ui={ui} size={size} periodOpen={ui.between(1.3, 2.45)} period={ui.after(7.6) ? "loaded" : ui.after(2.45) ? "empty" : null} entering />
+      <Shell page="Reçete Kontrol" size={size} dim={open && "modal"} overlay={<ImportDialog open={open} count={Math.round(TOTALS.prescriptions * ui.ramp(8.1, 10.8))} />}>
+        <PrescriptionList ui={ui} size={size} group={ui.after(4.4)} groupOpen={ui.between(1.3, 4.4)}
+          periodOpen={ui.between(5.4, 6.45)} period={ui.after(11.4) ? "loaded" : ui.after(6.45) ? "empty" : null} entering />
       </Shell>
     );
   },
