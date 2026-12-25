@@ -43,7 +43,7 @@ export default function TestimonialsSection() {
   const stats = [
     { number: PHARMACY_COUNT, label: "Aktif Eczane" },
     { number: "%98", label: "Doğruluk Oranı" },
-    { number: "250K+", label: "Kontrol Edilen Reçete" },
+    { number: "500K+", label: "Kontrol Edilen Reçete" },
     { number: "4.9/5", label: "Kullanıcı Memnuniyeti" }
   ];
 

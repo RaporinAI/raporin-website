@@ -1,5 +1,6 @@
 import HeroSection from "../../components/HeroSection.jsx";
 import FeaturesSection from "../../components/FeaturesSection.jsx";
+import ConnectSection from "../../components/ConnectSection.jsx";
 import HowItWorks from "../../components/HowItWorks.jsx";
 import TestimonialsSection from "../../components/TestimonialsSection.jsx";
 import FAQSection from "../../components/FAQSection.jsx";
@@ -19,6 +20,7 @@ export default async function HomePageEN() {
       <div className="pt-28">
         <HeroSection />
         <FeaturesSection />
+        <ConnectSection />
         <HowItWorks />
         <TestimonialsSection />
         <PricingSection initialCatalog={catalog} />
