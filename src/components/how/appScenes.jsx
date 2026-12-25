@@ -4,6 +4,7 @@ import { ClipboardCheck, Radar, Sparkles } from "lucide-react";
 import {
   BulkDrawer, ImportDialog, LiveWatch, MaskDialog, PdfPage, PdfResultDrawer, PharmacyWindow, PrescriptionDrawer, PrescriptionList, Shell, TOTALS,
 } from "./AppScreens";
+import { ConnectPage, MedulaPage } from "./ConnectScreens";
 import a from "./app.module.css";
 
 // Ana sayfadaki canlandırmaların akışı: hangi saniyede ne olur. Ekranların kendisi AppScreens.jsx'te, saat ve imleç Player.jsx'te.
@@ -125,6 +126,37 @@ export const pdfCheck = {
           </>
         )}>
         <PdfPage ui={ui} query={ui.after(2.95) ? "" : typed("PLAV", ui, 1.1, 7)} suggest={ui.between(1.5, 2.95)} picked={ui.after(2.95)} upload={ui.ramp(4.45, 5.4)} checking={ui.between(10.75, 12)} />
+      </Shell>
+    );
+  },
+};
+
+/* ================================================================== Raporin Connect */
+
+export const connectCode = {
+  id: "connect-kod",
+  title: "Eczanede kodu alın",
+  desc: "Eczanede açık kalacak bilgisayarda Raporin Connect'e girip \"Kod al\" deyin. Kurulum bir kez yapılır, kod 24 saat geçerlidir.",
+  duration: 8600,
+  start: [0.7, 0.85],
+  cursor: [[1.5, "getCode", 1.8], [3, [0.86, 0.52]], [6, "keep"]],
+  Content: function CodeScene({ ui, size }) {
+    return <Shell page="Raporin Connect" size={size}><ConnectPage ui={ui} view={ui.after(1.95) ? "code" : "start"} /></Shell>;
+  },
+};
+
+export const connectOpen = {
+  id: "connect-medula",
+  title: "Dışarıda Medula'yı açın",
+  desc: "Yanınızdaki bilgisayarda kodu yazıp \"Bağlan\" deyin. Sonra evden, kafeden ya da tatilden Medula'yı açmanız yeterli.",
+  duration: 12400,
+  start: [0.75, 0.85],
+  cursor: [[1, "code", 1.2], [2.3, [0.66, 0.78]], [4.4, "connect", 4.7], [8, "openMedula", 8.3], [10, [0.55, 0.8]]],
+  Content: function OpenScene({ ui, size }) {
+    const medula = ui.after(8.5);
+    return (
+      <Shell page={medula ? "Medula" : "Raporin Connect"} size={size}>
+        {medula ? <MedulaPage /> : <ConnectPage ui={ui} view={ui.after(5.9) ? "live" : "enter"} typed={Math.min(8, Math.max(0, Math.floor((ui.time - 1.5) * 3.5)))} busy={ui.after(4.85)} />}
       </Shell>
     );
   },

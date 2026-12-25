@@ -1,0 +1,33 @@
+/* Raporin Connect ağı: üç yuvarlak nokta ve onları birleştiren hatlar. Hatlar bölüm ekrana girince ya da yer
+   değişince bir kez kurulur (hat çizilir, üstünden bir ışık geçer), sonra durur. */
+.wrap { container-type: inline-size; }
+.flow { --node: 124px; display: grid; width: fit-content; margin: 0 auto; }
+.stop { position: relative; display: flex; align-items: center; gap: 24px; }
+.picture { flex: none; width: var(--node); height: var(--node); border-radius: 50%; box-shadow: 0 0 0 5px #fff, 0 0 0 7px #7fdcc8, 0 0 0 17px rgba(23, 198, 163, .1); }
+.link { position: relative; z-index: 1; display: grid; place-items: center; width: var(--node); height: 84px; }
+.net { width: 84px; height: 84px; transform: rotate(90deg); overflow: visible; }
+@media (min-width: 768px) {
+  .flow { --gap: clamp(72px, 14cqw, 168px); --node: calc((100cqw - 2 * var(--gap) - 36px) / 3); grid-template-columns: var(--node) var(--gap) var(--node) var(--gap) var(--node); padding: 18px 0 0; }
+  .stop { flex-direction: column; gap: 32px; }
+  .link { width: var(--gap); height: var(--node); }
+  .net { width: var(--gap); height: var(--gap); transform: none; }
+}
+
+.scene { animation: fade .4s ease-out both; }
+@keyframes fade { from { opacity: 0; } to { opacity: 1; } }
+
+.line, .halo { stroke-dasharray: 1; stroke-dashoffset: 0; }
+.pulse { opacity: 0; }
+.net[data-run="wait"] .line, .net[data-run="wait"] .halo { stroke-dashoffset: 1; stroke-opacity: 0; }
+.net[data-run="wait"] .hub { opacity: 0; }
+.net[data-run="play"] .line, .net[data-run="play"] .halo { animation: draw .7s var(--wait) ease-in-out both; }
+.net[data-run="play"] .hub { animation: fade .3s calc(var(--wait) + .35s) ease-out both; }
+.net[data-run="play"] .pulse { animation: travel .9s calc(var(--wait) + .9s) ease-in-out both; }
+@keyframes draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+@keyframes travel { 0% { opacity: 0; transform: translateX(0); } 15%, 85% { opacity: 1; } 100% { opacity: 0; transform: translateX(104px); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .scene, .net * { animation: none !important; }
+  .net .line, .net .halo { stroke-dashoffset: 0 !important; stroke-opacity: 1 !important; }
+  .net .hub { opacity: 1 !important; }
+}

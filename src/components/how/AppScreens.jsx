@@ -6,10 +6,11 @@ import {
   ArrowLeft, Bell, CalendarDays, Check, ChevronDown, ChevronRight, CircleCheck, CircleX, ClipboardCheck, Copy, FileSearch, FileText,
   Globe, List, MessageCircle, RefreshCw, Search, Settings, Sparkles, SquareArrowOutUpRight, TriangleAlert, X,
 } from "lucide-react";
+import { FaLink } from "react-icons/fa";
 import { useT } from "../../lib/i18n";
 import a from "./app.module.css";
 
-// Masaüstü uygulamasının (2.8.2) ekranları, canlı öğelerle. Metinler ve renkler uygulamadakiyle aynıdır; hasta ve
+// Masaüstü uygulamasının (2.9.0) ekranları, canlı öğelerle. Metinler ve renkler uygulamadakiyle aynıdır; hasta ve
 // reçete bilgileri uydurma örnektir. Uygulamanın ekranı değişince buradan güncellenir. Akışlar: appScenes.jsx.
 
 export const VERDICT = { ok: "Uygun", warn: "Dikkat", bad: "Uygun değil" };
@@ -76,7 +77,7 @@ function ScrollPane({ to, children, className = "" }) {
 /** @param dim arkadaki ekran geri çekilir: "panel" (sağdan çekmece) ya da "modal" (ortada pencere, arkası bulanır) */
 export function Shell({ page, size, dim, overlay, children }) {
   const t = useT();
-  const MENU = [["Medula", Globe], ["Reçete Kontrol", ClipboardCheck], ["PDF Rapor", FileText], ["Bildirimler", Bell], ["Değerlendirmelerim", MessageCircle]];
+  const MENU = [["Medula", Globe], ["Reçete Kontrol", ClipboardCheck], ["PDF Rapor", FileText], ["Bildirimler", Bell], ["Değerlendirmelerim", MessageCircle], ["Raporin Connect", FaLink]];
   return (
     <div className={a.app}>
       {size !== "sm" && (

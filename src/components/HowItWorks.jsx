@@ -4,8 +4,9 @@ import { useT } from "../lib/i18n";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { motion } from "framer-motion";
 import { CalendarRange, ChevronDown, ChevronRight, FileText, Pause, Play, Radar, RotateCcw } from "lucide-react";
+import { FaLink } from "react-icons/fa";
 import Player from "./how/Player";
-import { livePanel, liveSave, pdfCheck, periodAnalyze, periodImport, periodResult } from "./how/appScenes";
+import { connectCode, connectOpen, livePanel, liveSave, pdfCheck, periodAnalyze, periodImport, periodResult } from "./how/appScenes";
 
 // Özellikler bölümündeki "Nasıl çalıştığını izle" bağlantısı bu olayla belirli bir kullanım şeklini açar.
 export const HOW_IT_WORKS_EVENT = "raporin:how-it-works";
@@ -31,6 +32,13 @@ const MODES = [
     label: "PDF ile tekil kontrol",
     tagline: "Elinizdeki tek raporu hemen kontrol edin",
     scenes: [pdfCheck],
+  },
+  {
+    id: "connect",
+    Icon: FaLink,
+    label: "Raporin Connect",
+    tagline: "Eczane dışından da Medula'ya girin",
+    scenes: [connectCode, connectOpen],
   },
 ];
 
@@ -126,7 +134,7 @@ export default function HowItWorks() {
             <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#17C6A3] to-[#0F918B]">{t("Çalışır?")}</span>
           </h2>
           <p className="text-gray-600 text-lg max-w-2xl mx-auto">
-            {t("RaporinAI'yi üç şekilde kullanabilirsiniz. İhtiyacınıza göre birini ya da hepsini birlikte kullanın.")}
+            {t("RaporinAI'yi dört şekilde kullanabilirsiniz. İhtiyacınıza göre birini ya da hepsini birlikte kullanın.")}
           </p>
         </motion.div>
 
