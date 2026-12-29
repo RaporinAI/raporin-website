@@ -33,12 +33,11 @@ const FAQS = [
     category: "Veri güvenliği",
     questions: [
       { q: "RaporinAI KVKK'ya uygun mu?", a: "Evet. RaporinAI kişisel verileri 6698 sayılı KVKK kapsamında, yalnızca hizmetin gerektirdiği ölçüde işler. Reçeteler Medula'dan aktarılırken hastanın TC kimlik numarası ve tam adı ile doktorun adı eczanenin bilgisayarında ayıklanır, sunuculara gönderilmez." },
-      { q: "Hasta bilgileri RaporinAI'de güvende mi?", a: "Evet. Hastanın tam adı yalnızca reçetenin aktarıldığı bilgisayarda, şifreli olarak durur. Reçete ve analiz kayıtları Türkiye'deki sunucularda saklanır." },
       { q: "Hastamın adı ve TC'si sunucularınıza geliyor mu?", a: "Hayır. Reçeteler Medula'dan aktarılırken TC kimlik numarası gönderilmez, addan da yalnızca baş harfler (A*** Y***) gönderilir. Tam ad, reçetenin aktarıldığı bilgisayarda şifreli olarak saklanır." },
       { q: "Hasta adını neden bazı bilgisayarlarda baş harflerle görüyorum?", a: "Tam ad yalnızca reçetenin aktarıldığı bilgisayarda bulunur. Ekibinizin diğer bilgisayarlarına sunucudan yalnızca baş harfler gelir." },
       { q: "Doktorun hangi bilgileri gönderiliyor?", a: "Yalnızca branşı ve çalıştığı sağlık tesisi; SUT kuralları bunlara göre değişir. Doktorun adı ve diploma numarası gönderilmez." },
       { q: "Medula şifremi görebiliyor musunuz?", a: "Hayır. Medula şifreniz sunucularımıza gönderilmez. Otomatik girişi açarsanız şifreniz yalnızca kendi bilgisayarınızda, şifrelenerek saklanır." },
-      { q: "Verilerim nerede saklanıyor?", a: "Eczane hesabınız, reçete ve analiz kayıtlarınız Türkiye'deki sunucularda saklanır." },
+      { q: "Verilerim nerede saklanıyor?", a: "Eczane hesabınız ve analiz kayıtlarınız Türkiye'deki sunucularda saklanır." },
       { q: "Reçeteyi genel bir yapay zeka sohbet botuna yapıştırmaktan farkı ne?", a: "Sohbet botuna yapıştırdığınız metin, içindeki hasta adı ve TC kimlik numarasıyla birlikte gider. RaporinAI reçeteyi Medula'dan kendisi okur ve bu alanları göndermeden önce ayıklar." },
     ],
   },
