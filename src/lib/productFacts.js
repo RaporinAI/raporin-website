@@ -18,7 +18,7 @@ export const product = {
     { label: "Kontrol kapsamı", value: "SUT kriterleri, rapor koşulları, reçete–rapor doz uyumu ve raporsuz ilaçların yazım kuralları" },
     { label: "Çalışma biçimi", value: "Tekil ilaç analizi, fatura dönemindeki reçetelerin toplu analizi ve kaydedilen reçetelerin canlı takibi" },
     { label: "Ücret", value: "Yıllık ve aylık abonelik paketleri; öne çıkan paket reçete sınırı olmayan Sınırsız yıllık pakettir. Güncel fiyatlar: https://raporin.com/fiyatlandirma" },
-    { label: "Veri güvenliği", value: "Analizler hasta kimliğinden bağımsız (anonim) yapılır; hasta TC kimlik numarası, adı soyadı ve rapor numarası sunuculara gönderilmez ve saklanmaz. Veriler Türkiye’de saklanır." },
+    { label: "Veri güvenliği", value: "RaporinAI KVKK’ya uygun çalışır. Reçeteler Medula’dan aktarılırken hastanın TC kimlik numarası ve tam adı ile doktorun adı eczanenin bilgisayarında ayıklanır, sunuculara gönderilmez. Kayıtlar Türkiye’de saklanır." },
   ],
   features: [
     "Medula’dan reçete aktarımı",
@@ -28,7 +28,7 @@ export const product = {
     "Kaydedilen reçetelerin canlı takibi",
     "Reçete–rapor doz karşılaştırması",
     "SUT kriterlerine göre açıklamalı analiz sonuçları",
-    "Hasta kimliğinden bağımsız (anonim) analiz",
+    "Hasta ve doktor kimlik bilgilerinin eczanenin bilgisayarında ayıklanması",
     "Verilerin Türkiye’de saklanması",
   ],
 };
@@ -40,8 +40,8 @@ export const product = {
  */
 export const securityFacts = [
   {
-    title: "Analizler anonim yapılır",
-    body: "Analiz hastadan bağımsızdır: hasta TC kimlik numarası, adı soyadı ve rapor numarası sunucularımıza gönderilmez ve saklanmaz.",
+    title: "Kimlik bilgileri eczanede kalır",
+    body: "Reçeteler Medula'dan aktarılırken hastanın TC kimlik numarası ve tam adı, doktorun adı ve rapor numarası eczanenin bilgisayarında ayıklanır, sunucularımıza gönderilmez.",
   },
   {
     title: "Veriler Türkiye'de saklanır",
@@ -57,6 +57,38 @@ export const securityFacts = [
     link: { href: "/kvkk/eczaneler-icin-aydinlatma-metni", label: "Eczaneler için aydınlatma metni" },
   },
 ];
+
+/**
+ * Medula'dan reçete aktarımında hangi bilgi eczanenin bilgisayarında kalır, hangisi sunucuya gider (ana sayfa,
+ * PrivacySection). Masaüstünün gönderdiği alanlar değişince güncellenir. `sent` başlıca bilgilerdir, tam liste değildir
+ * (hastanın doğum tarihi ve cinsiyeti de gönderilir); metinlerde "tam liste" ya da "yalnızca bunlar" denmez.
+ */
+export const privacyFlow = {
+  stays: ["Hasta adı soyadı", "Hasta TC kimlik numarası", "Doktor adı ve diploma numarası", "Medula şifreniz"],
+  sent: ["Tanı ve rapor bilgileri", "İlaç bilgileri", "Doz ve kullanım şekli", "Doktorun branşı"],
+};
+
+/** /veri-guvenligi içeriğinin son güncellenme günü: sayfada, şemada ve sitemap'te yazar. İçerik değişince güncellenir. */
+export const DATA_SECURITY_UPDATED_AT = "2026-12-29";
+
+/** privacyFlow'un açıklamalı hâli (/veri-guvenligi ve web asistanı). `sent` için aynı kural geçerlidir: başlıca bilgiler. */
+export const dataFlow = {
+  stays: [
+    { title: "Hastanın tam adı", body: "Reçetenin aktarıldığı bilgisayarda şifreli saklanır; reçete yeniden aktarılmazsa 180 gün sonra silinir." },
+    { title: "Hastanın TC kimlik numarası", body: "Sunucularımıza gönderilmez." },
+    { title: "Doktorun adı ve diploma numarası", body: "Sunucularımıza gönderilmez." },
+    { title: "Rapor ve rapor takip numarası", body: "Numaranın kendisi gönderilmez." },
+    { title: "Medula şifreniz", body: "Otomatik girişi açarsanız yalnızca bilgisayarınızda, şifrelenerek saklanır." },
+  ],
+  sent: [
+    { title: "Reçete bilgileri", body: "Reçete numarası, tarihleri, tanılar, ilaçlar, doz ve kullanım şekli." },
+    { title: "Rapor bilgileri", body: "Tarihler, tanılar, etkin madde ve dozlar, tetkik değerleri ve doktorun rapora yazdığı açıklama." },
+    { title: "E-reçete notları", body: "Doktorun notlarındaki hasta adı, TC kimlik ve cep telefonu numaraları gönderilmeden önce gizlenir." },
+    { title: "Hastanın baş harfleri", body: "Reçeteyi listede ayırt edebilmeniz için (A*** Y***)." },
+    { title: "İlaç ve rapor geçmişi", body: "Devam tedavisi ve doz kontrolü için hastanın Medula'daki önceki ilaçları ve raporları." },
+    { title: "Doktorun branşı ve sağlık tesisi", body: "SUT'taki branş ve tesis koşullarını kontrol etmek için." },
+  ],
+};
 
 /** SoftwareApplication şeması; `offers` güncel katalogdan (pricingFacts) gelir, yoksa basılmaz. */
 export function buildSoftwareSchema({ description, offers }) {

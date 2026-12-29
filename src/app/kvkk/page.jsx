@@ -20,7 +20,8 @@ export default function KvkkPage() {
       <p className="mt-4 text-gray-700 text-[15px] leading-relaxed">
         6698 sayılı Kişisel Verilerin Korunması Kanunu kapsamındaki aydınlatma metinleri, gizlilik
         politikası ile RaporinAI internet sitesi ve uygulamasının kullanımına, satışına ve
-        teslimatına ilişkin sözleşme ve koşulların tamamına aşağıdan ulaşabilirsiniz.
+        teslimatına ilişkin sözleşme ve koşulların tamamına aşağıdan ulaşabilirsiniz. Hasta bilgilerinin nasıl
+        korunduğunu <Link href="/veri-guvenligi" className="font-semibold text-[#0F918B] underline">Veri Güvenliği</Link> sayfasında sade bir dille anlattık.
       </p>
 
       <div className="mt-10 space-y-10">

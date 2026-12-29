@@ -81,9 +81,9 @@ const TEXT = {
   "Ekip üyelerine rol ve yetki atayın; rapor kontrolleri üzerine not bırakarak eczane içi iş akışını tek yerden yönetin.":
     "Assign roles and permissions to team members, and manage the pharmacy's workflow in one place by leaving notes on report checks.",
   "KVKK Uyumu ve Veri Güvenliği": "KVKK Compliance and Data Security",
-  "Analizler hasta kimliğinden bağımsız, anonim yapılır: hasta TC'si, adı soyadı ve rapor numarası sunucularımıza gönderilmez ve saklanmaz. Verileriniz Türkiye'de saklanır; Medula şifreniz sunucularımıza gönderilmez.":
-    "Analyses are anonymous and independent of patient identity: the patient's ID number, full name and report number are not sent to or stored on our servers. Your data is stored in Türkiye, and your Medula password is not sent to our servers.",
-  "Anonim analiz": "Anonymous analysis",
+  "Reçeteler aktarılırken hastanın TC'si ve tam adı ile doktorun adı bilgisayarınızda ayıklanır, sunucularımıza gönderilmez. Kayıtlar Türkiye'de saklanır; Medula şifreniz sizde kalır.":
+    "As prescriptions are imported, the patient's ID number and full name and the doctor's name are removed on your computer and are not sent to our servers. Records are stored in Türkiye, and you keep your Medula password.",
+  "Kimlik bilgileri sizde": "Identity details stay with you",
   "Veriler Türkiye'de": "Data in Türkiye",
   "Medula şifresi sizde": "You keep your Medula password",
   "Yapay Zeka Motoru": "AI Engine",
@@ -104,6 +104,31 @@ const TEXT = {
   "ECZANE": "PHARMACY",
   "RaporinAI'ye dahil, ek ücreti yok.": "Included with RaporinAI at no extra cost.",
 
+  // KVKK bölümü (PrivacySection)
+  "KVKK ve veri güvenliği": "KVKK and data security",
+  "Hastanızın kimliği": "Your patient's identity",
+  "eczanenizde kalır": "stays in your pharmacy",
+  "Reçeteler aktarılırken hasta ve doktorun kimlik bilgileri daha sizin bilgisayarınızdayken ayıklanır. Sunucularımıza yalnızca analiz için gereken bilgiler gönderilir.":
+    "As prescriptions are imported, patient and doctor identity details are removed while still on your computer. Only the information needed for the analysis is sent to our servers.",
+  "Bilgisayarınızda kalır": "Stays on your computer",
+  "Sunucularımıza gönderilmez": "Not sent to our servers",
+  "Hasta adı soyadı": "Patient's full name",
+  "Hasta TC kimlik numarası": "Patient's national ID number",
+  "Doktor adı ve diploma numarası": "Doctor's name and diploma number",
+  "Medula şifreniz": "Your Medula password",
+  "Analize gider": "Sent for analysis",
+  "SUT kontrolü için gereken bilgiler": "Information needed for the SUT check",
+  "Tanı ve rapor bilgileri": "Diagnosis and report details",
+  "İlaç bilgileri": "Medicine details",
+  "Doz ve kullanım şekli": "Dose and usage",
+  "Doktorun branşı": "Doctor's specialty",
+  "Ekibinizin diğer bilgisayarlarında hasta yalnızca baş harfleriyle görünür: A*** Y***":
+    "On your team's other computers the patient appears only by initials: A*** Y***",
+  "KVKK'ya uygun": "KVKK compliant",
+  "Kayıtlar Türkiye'de saklanır": "Records are stored in Türkiye",
+  "Verileriniz nasıl korunuyor?": "How is your data protected? (Turkish)",
+  "Veri Güvenliği": "Data Security (Turkish)",
+
   // Nasıl çalışır
   "Nasıl": "How It",
   "Çalışır?": "Works",
@@ -120,8 +145,8 @@ const TEXT = {
   "Canlandırmayı oynat": "Play animation",
   "Bu adımı baştan oynat": "Replay this step",
   "Dönemi Medula'dan aktarın": "Import the period from Medula",
-  "Fatura türünü (A, B veya C Grubu) ve dönemi seçip \"Medula'dan Aktar\" deyin. Dönemin bütün reçeteleri raporlarıyla birlikte RaporinAI'ye gelir.":
-    "Choose the invoice type (Group A, B or C) and period, then click \"Import from Medula\". All prescriptions of the period arrive in RaporinAI with their reports.",
+  "Fatura türünü (A, B veya C Grubu) ve dönemi seçip \"Medula'dan Aktar\" deyin. Dönemin bütün reçeteleri raporlarıyla birlikte gelir; hasta ve doktorun kimlik bilgileri bilgisayarınızda gizlenir.":
+    "Choose the invoice type (Group A, B or C) and period, then click \"Import from Medula\". All prescriptions of the period arrive with their reports; patient and doctor identity details are hidden on your computer.",
   "Medula'dan Aktar": "Import from Medula",
   "Gerekçeyi ve dozu görün": "See the reason and the dose",
   "Reçeteye basın: hangi SUT kriterinin karşılanıp karşılanmadığını ve reçete dozunun rapordaki dozu aşıp aşmadığını gerekçesiyle görün.":
@@ -220,7 +245,10 @@ const TEXT = {
   "Aktarım tamamlandı": "Import completed",
   "A Grubu reçeteleri aktarılıyor": "Importing Group A prescriptions",
   "Reçeteler okunuyor": "Reading prescriptions",
-  "Aktarılan reçeteler anlık olarak kaydedilir; bağlantı kopsa bile veri kaybı yaşanmaz.": "Imported prescriptions are saved instantly; no data is lost even if the connection drops.",
+  "Kimlik bilgileri gizleniyor": "Hiding identity details",
+  "Kimlik bilgileri bu bilgisayarda gizlendi": "Identity details hidden on this computer",
+  "Doktor": "Doctor",
+  "ÖRNEK HEKİM": "SAMPLE DOCTOR",
   "Toplu Analiz Tamamlandı": "Bulk Analysis Completed",
   "Toplu Analiz": "Bulk Analysis",
   "RaporinAI Toplu Analiz Paneli": "RaporinAI Bulk Analysis Panel",
@@ -382,11 +410,11 @@ const TEXT = {
   "Hayır. Medula'ya uygulamanın içindeki güvenli tarayıcıdan kendi bilgilerinizle girersiniz; şifreniz sunucularımıza gönderilmez. Otomatik girişi açarsanız bilgileriniz şifrelenerek yalnızca kendi bilgisayarınızda saklanır.":
     "No. You sign in to Medula with your own details through the secure browser inside the app; your password is not sent to our servers. If you turn on automatic login, your details are encrypted and stored only on your own computer.",
   "Hasta bilgileri güvende mi?": "Is patient information safe?",
-  "Evet. RaporinAI KVKK'ya uygun çalışır. Hasta ve doktorun kimlik bilgileri (TC kimlik numarası, ad soyad vb.) sunucularımıza gönderilmez; analiz yalnızca tanı kodu, etkin madde ve doz gibi anonim klinik bilgilerle yapılır.":
-    "Yes. RaporinAI complies with KVKK, Türkiye's data protection law. Identity details of the patient and doctor (ID number, full name, etc.) are not sent to our servers; the analysis uses only anonymous clinical data such as diagnosis code, active ingredient and dose.",
+  "Evet. RaporinAI KVKK'ya uygun çalışır. Reçeteler Medula'dan aktarılırken hastanın TC kimlik numarası ve tam adı ile doktorun adı eczanenizin bilgisayarında ayıklanır, sunucularımıza gönderilmez. Analiz tanı, ilaç, doz ve rapor bilgileriyle yapılır.":
+    "Yes. RaporinAI complies with KVKK, Türkiye's data protection law. As prescriptions are imported from Medula, the patient's ID number and full name and the doctor's name are removed on your pharmacy's computer and are not sent to our servers. The analysis uses diagnosis, medicine, dose and report details.",
   "Verilerim nerede saklanıyor?": "Where is my data stored?",
-  "Türkiye'de. Eczane hesabınız, reçete ve analiz kayıtlarınız Türkiye'deki sunucularda saklanır. Hasta kimlik bilgileri ise hiç saklanmaz.":
-    "In Türkiye. Your pharmacy account, prescriptions and analysis records are stored on servers in Türkiye. Patient identity details are not stored at all.",
+  "Türkiye'de. Eczane hesabınız, reçete ve analiz kayıtlarınız Türkiye'deki sunucularda saklanır. Hastanın tam adı yalnızca reçetenin aktarıldığı bilgisayarda, şifreli olarak durur.":
+    "In Türkiye. Your pharmacy account, prescriptions and analysis records are stored on servers in Türkiye. The patient's full name is kept only on the computer that imported the prescription, encrypted.",
   "Ücretsiz deneyebilir miyim?": "Can I try it for free?",
   "Evet. Kayıt olan her eczaneye kredi kartı istemeden hoş geldin kredisi tanımlanır. Bu krediyle kendi reçetelerinizi analiz ederek RaporinAI'yi deneyebilirsiniz; otomatik ücret alınmaz.":
     "Yes. Every pharmacy that signs up receives welcome credits, with no credit card required. You can use them to try RaporinAI on your own prescriptions; you are not charged automatically.",

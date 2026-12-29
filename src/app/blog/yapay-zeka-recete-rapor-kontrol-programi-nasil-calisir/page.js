@@ -75,7 +75,8 @@ export default function Page() {
       <h3 className={s.h3}>2. Kimlik bilgileri ayrılır</h3>
       <p>
         Bir ilacın SUT&apos;a uygunluğunu değerlendirmek için hastanın adına ya da TC kimlik numarasına ihtiyaç yoktur. İyi tasarlanmış bir program bu bilgileri analize katmaz.
-        RaporinAI&apos;de hasta TC kimlik numarası, adı soyadı ve rapor numarası sunuculara gönderilmez.
+        RaporinAI&apos;de hastanın TC kimlik numarası, tam adı ve rapor numarası sunuculara gönderilmez;
+        {" "}<Link href="/veri-guvenligi" className={s.link}>hangi bilginin eczanede kaldığını</Link> ayrıca anlattık.
       </p>
 
       <h3 className={s.h3}>3. Yapay zeka raporu okur</h3>

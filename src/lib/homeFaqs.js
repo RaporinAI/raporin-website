@@ -41,11 +41,11 @@ export const homeFaqs = [
       },
       {
         q: "Hasta bilgileri güvende mi?",
-        a: "Evet. RaporinAI KVKK'ya uygun çalışır. Hasta ve doktorun kimlik bilgileri (TC kimlik numarası, ad soyad vb.) sunucularımıza gönderilmez; analiz yalnızca tanı kodu, etkin madde ve doz gibi anonim klinik bilgilerle yapılır."
+        a: "Evet. RaporinAI KVKK'ya uygun çalışır. Reçeteler Medula'dan aktarılırken hastanın TC kimlik numarası ve tam adı ile doktorun adı eczanenizin bilgisayarında ayıklanır, sunucularımıza gönderilmez. Analiz tanı, ilaç, doz ve rapor bilgileriyle yapılır."
       },
       {
         q: "Verilerim nerede saklanıyor?",
-        a: "Türkiye'de. Eczane hesabınız, reçete ve analiz kayıtlarınız Türkiye'deki sunucularda saklanır. Hasta kimlik bilgileri ise hiç saklanmaz."
+        a: "Türkiye'de. Eczane hesabınız, reçete ve analiz kayıtlarınız Türkiye'deki sunucularda saklanır. Hastanın tam adı yalnızca reçetenin aktarıldığı bilgisayarda, şifreli olarak durur."
       }
     ]
   },

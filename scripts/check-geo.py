@@ -89,13 +89,32 @@ for path in paths:
 
     print("PASS rendered HTML, metadata and JSON-LD:", path)
 
-for path in ["/kvkk", "/en"]:
+for path in ["/kvkk", "/veri-guvenligi", "/en"]:
     html, _ = fetch(path)
     page = Page(html)
     assert not any(schema.get("@type") == "SoftwareApplication" for schema in page.schemas), path
     print("PASS site identity without inherited Turkish product schema:", path)
 
 # Kullanıcılar yalnızca Türk: İngilizce sayfalar hiçbir zaman indekslenmez.
+# Veri güvenliği sayfası: soru-cevap şeması görünür metinle aynı, canonical doğru, sitemap'te var.
+html, _ = fetch("/veri-guvenligi")
+page = Page(html)
+text = normalize(" ".join(page.text))
+assert page.h1s == 1, "one H1 required on /veri-guvenligi"
+assert [link.get("href") for link in page.links if link.get("rel") == "canonical"] == [CANONICAL + "/veri-guvenligi"]
+faqs = [schema for schema in page.schemas if schema.get("@type") == "FAQPage"]
+assert len(faqs) == 1, "FAQ duplication on /veri-guvenligi"
+for question in faqs[0]["mainEntity"]:
+    assert normalize(question["name"]) in text and normalize(question["acceptedAnswer"]["text"]) in text, question["name"]
+assert "/veri-guvenligi" in fetch("/sitemap.xml")[0]
+# Hasta verisi için "anonim" iddiası geri gelmesin (bkz. GEO-GUIDE.md); şirket unvanındaki "Anonim Şirketi" hariç.
+for path in ["/", "/fiyatlandirma", "/veri-guvenligi", "/llms.txt"]:
+    body = fetch(path)[0]
+    body = body if path == "/llms.txt" else " ".join(Page(body).text)
+    assert not re.search(r"anonim(?!\s+şirket)", body, re.I), (path, "anonymity claim")
+    assert not re.search(r"yurt\s*dışı|frankfurt|almanya", body, re.I), (path, "foreign location mention")
+print("PASS data security page and consistent privacy wording")
+
 for path in ["/en", "/en/about"]:
     html, _ = fetch(path)
     directives = [meta.get("content", "") for meta in Page(html).metas if meta.get("name") == "robots"]

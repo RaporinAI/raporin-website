@@ -168,6 +168,9 @@ export default function Footer() {
             </p>
 
             <div className="flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-sm">
+              <Link href="/veri-guvenligi" className="text-gray-600 hover:text-teal-600 transition-colors">
+                {t("Veri Güvenliği")}
+              </Link>
               <Link href="/kvkk" className="text-gray-600 hover:text-teal-600 transition-colors">
                 {t("KVKK ve Hukuki Metinler")}
               </Link>

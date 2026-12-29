@@ -4,7 +4,7 @@ import { memo, useEffect, useRef } from "react";
 import Image from "next/image";
 import {
   ArrowLeft, Bell, CalendarDays, Check, ChevronDown, ChevronRight, CircleCheck, CircleX, ClipboardCheck, Copy, FileSearch, FileText,
-  Globe, List, MessageCircle, RefreshCw, Search, Settings, Sparkles, SquareArrowOutUpRight, TriangleAlert, X,
+  Globe, List, MessageCircle, RefreshCw, Search, Settings, ShieldCheck, Sparkles, SquareArrowOutUpRight, TriangleAlert, X,
 } from "lucide-react";
 import { FaLink } from "react-icons/fa";
 import { useT } from "../../lib/i18n";
@@ -201,7 +201,11 @@ export function PrescriptionList({ ui, size, group = true, groupOpen, period, pe
   );
 }
 
-export function ImportDialog({ open, count }) {
+// Aktarılan reçetenin kimlik alanları: okunan değer ve bilgisayardan çıkan hâli. Baş harfler listedeki ilk satırla (ROWS) aynıdır.
+const IDENTITY = [["Hasta", "AYŞE YILMAZ", "A*** Y***"], ["T.C. Kimlik No", "123•••", "••••••"], ["Doktor", "ÖRNEK HEKİM", "••••••"]];
+
+/** @param hidden kaç kimlik alanı gizlendi (sırayla) */
+export function ImportDialog({ open, count, hidden }) {
   const t = useT();
   const done = count >= TOTALS.prescriptions;
   return (
@@ -210,7 +214,12 @@ export function ImportDialog({ open, count }) {
       <h4>{t("Aralık 2026")} · {t(done ? "Aktarım tamamlandı" : "A Grubu reçeteleri aktarılıyor")}</h4>
       <span className={a.track} data-live={!done || undefined}><i style={{ width: `${(count / TOTALS.prescriptions) * 100}%` }} /></span>
       <span className={a.counter}>{t("Reçeteler okunuyor")} · {count} / {TOTALS.prescriptions}</span>
-      <p>{t("Aktarılan reçeteler anlık olarak kaydedilir; bağlantı kopsa bile veri kaybı yaşanmaz.")}</p>
+      <div className={a.identity} data-done={hidden >= IDENTITY.length || undefined}>
+        <b><ShieldCheck size={16} /> {t(hidden >= IDENTITY.length ? "Kimlik bilgileri bu bilgisayarda gizlendi" : "Kimlik bilgileri gizleniyor")}</b>
+        {IDENTITY.map(([label, value, shown], i) => (
+          <span key={label}><small>{t(label)}</small><b className={a.secret} data-on={i < hidden || undefined}><s>{t(value)}</s><u>{shown}</u></b></span>
+        ))}
+      </div>
     </div>
   );
 }

@@ -134,6 +134,12 @@
 .modal .track { width: 100%; }
 .modal .track i { background: #10b981; }
 .counter { width: 100%; padding: 7px; border: 1px solid #99f6e4; border-radius: 20px; background: #ecfdf5; color: #0f766e; font-weight: 600; }
+.identity { display: grid; gap: 6px; width: 100%; padding: 11px 13px; border: 1px solid var(--line); border-radius: 11px; background: #f8fafc; font-size: 12.5px; transition: background .4s, border-color .4s; }
+.identity[data-done] { border-color: #99f6e4; background: #f0fdfa; }
+.identity > b { display: flex; align-items: center; justify-content: center; gap: 6px; margin-bottom: 2px; color: #0f766e; }
+.identity > span { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.canvas .identity .secret { text-align: right; white-space: nowrap; }
+.canvas .identity .secret u { left: auto; right: 0; }
 .bigCheck { display: grid; place-items: center; width: 42px; height: 42px; border-radius: 50%; color: #fff; background: #10b981; animation: settle .4s var(--ease); }
 .preview { gap: 0; width: min(500px, 94%); padding: 0 0 16px; overflow: hidden; }
 .preview header { display: flex; align-items: center; justify-content: space-between; width: 100%; padding: 12px 18px; color: #fff; background: linear-gradient(100deg, #15803d, #4ade80); }
