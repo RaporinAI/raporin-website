@@ -1,4 +1,5 @@
 import { blogPosts } from "../lib/blogPosts";
+import { DATA_SECURITY_UPDATED_AT } from "../lib/productFacts";
 import { solutionSlugs, solutionPages } from "../lib/solutionPages";
 
 const baseUrl = "https://raporin.com";
@@ -7,6 +8,7 @@ const baseUrl = "https://raporin.com";
 const staticRoutes = [
   { path: "", changeFrequency: "weekly", priority: 1 },
   { path: "/fiyatlandirma", changeFrequency: "weekly", priority: 0.9 },
+  { path: "/veri-guvenligi", updatedAt: DATA_SECURITY_UPDATED_AT, changeFrequency: "monthly", priority: 0.8 },
   { path: "/kayit", changeFrequency: "monthly", priority: 0.9 },
   { path: "/hakkimizda", changeFrequency: "monthly", priority: 0.8 },
   { path: "/blog", changeFrequency: "weekly", priority: 0.8 },
@@ -23,8 +25,9 @@ const staticRoutes = [
 ];
 
 export default function sitemap() {
-  const pages = staticRoutes.map(({ path, changeFrequency, priority }) => ({
+  const pages = staticRoutes.map(({ path, updatedAt, changeFrequency, priority }) => ({
     url: `${baseUrl}${path}`,
+    ...(updatedAt ? { lastModified: new Date(updatedAt) } : {}),
     changeFrequency,
     priority,
   }));

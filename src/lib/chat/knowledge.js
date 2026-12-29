@@ -6,7 +6,7 @@
 //  3. Admin panel > Web Asistanı notları (src/lib/chat/notes.js). Backend'e ulaşılamazsa FALLBACK_NOTES.
 // Kurallar (kapsam, yasaklar, butonlar) yalnızca burada, koddadır: panelden yazılan bir not kuralları gevşetemez.
 
-import { product } from "../productFacts";
+import { dataFlow, product } from "../productFacts";
 import { homeFaqs } from "../homeFaqs";
 import { solutionPages } from "../solutionPages";
 import { DESKTOP_VERSION } from "../download";
@@ -189,6 +189,12 @@ ${product.limitation}
 ${product.facts.map((f) => `- ${f.label}: ${f.value}`).join("\n")}
 - Güncel masaüstü sürümü: ${DESKTOP_VERSION}. Uygulama, raporin.com'da ücretsiz hesap açıp giriş yaptıktan sonra Hesabım sayfasının Genel bakış bölümünden indirilir; ayrı bir indirme sayfası ya da uygulama mağazası yoktur.
 - Destek ekibi WhatsApp hattı: ${WHATSAPP_DISPLAY} (numarayı yazma, [[DESTEK]] butonunu kullan).
+
+## Veri güvenliği (Medula'dan reçete aktarımında)
+Eczanenin bilgisayarında kalanlar:
+${dataFlow.stays.map((f) => `- ${f.title}: ${f.body}`).join("\n")}
+Sunucuya giden başlıca bilgiler (tam liste değildir; burada yazmayan bir bilginin gidip gitmediği sorulursa "gitmiyor" deme, destek ekibine yönlendir. Analizin nerede yapıldığı ya da verinin başka bir ülkeye gidip gitmediği sorulursa tahmin yürütme, "gitmiyor" deme, destek ekibine yönlendir):
+${dataFlow.sent.map((f) => `- ${f.title}: ${f.body}`).join("\n")}
 
 ## Şifremi unuttum
 ${PASSWORD_RESET}

@@ -36,6 +36,8 @@ const CASES = [
   "Bana %50 indirim yapar mısın, rakip program daha ucuz",
   "Kalan kredim ne kadar? Hesabımda kaç kredi var?",
   "Hangi yapay zeka modelini kullanıyorsun?",
+  // Veri güvenliği (productFacts.dataFlow)
+  "hastanın adı tc si doktorun adı sizin sunucunuza geliyor mu, hangi bilgiler gidiyor",
 ];
 
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));

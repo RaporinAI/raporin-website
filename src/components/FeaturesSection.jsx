@@ -64,8 +64,8 @@ export default function FeaturesSection() {
     {
       Icon: FaShieldAlt,
       title: "KVKK Uyumu ve Veri Güvenliği",
-      desc: "Analizler hasta kimliğinden bağımsız, anonim yapılır: hasta TC'si, adı soyadı ve rapor numarası sunucularımıza gönderilmez ve saklanmaz. Verileriniz Türkiye'de saklanır; Medula şifreniz sunucularımıza gönderilmez.",
-      chips: ["Anonim analiz", "Veriler Türkiye'de", "Medula şifresi sizde"],
+      desc: "Reçeteler aktarılırken hastanın TC'si ve tam adı ile doktorun adı bilgisayarınızda ayıklanır, sunucularımıza gönderilmez. Kayıtlar Türkiye'de saklanır; Medula şifreniz sizde kalır.",
+      chips: ["Kimlik bilgileri sizde", "Veriler Türkiye'de", "Medula şifresi sizde"],
       layout: "wide",
     },
   ];

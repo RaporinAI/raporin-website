@@ -28,6 +28,7 @@ export async function GET() {
     "## KVKK ve veri güvenliği",
     "",
     ...securityFacts.map(({ title, body }) => `- ${title}: ${body}`),
+    `- [Hangi bilgi eczanede kalır, hangisi analize gider](${SITE_URL}/veri-guvenligi)`,
     "",
     "## Çözümler",
     "",

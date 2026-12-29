@@ -128,7 +128,7 @@ export default async function PricingPage() {
     { Icon: Users, title: "Sınırsız kullanıcı ve bilgisayar", body: "Çalışanlarınıza ayrı kullanıcı açın; uygulamayı istediğiniz kadar bilgisayara kurun. Ek ücret yok." },
     { Icon: CalendarCheck, title: "Taahhüt yok", body: "Aboneliğinizi Hesabım > Paketim bölümünden istediğiniz an iptal edin; dönem sonuna kadar kullanmaya devam edin." },
     { Icon: Gift, title: "Ücretsiz deneme", body: facts.welcome },
-    { Icon: ShieldCheck, title: "Anonim analiz", body: "Hasta TC'si, adı soyadı ve rapor numarası sunucularımıza gönderilmez ve saklanmaz." },
+    { Icon: ShieldCheck, title: "Kimlik bilgileri sizde kalır", body: "Reçete aktarılırken hastanın TC'si ve tam adı ile doktorun adı bilgisayarınızda ayıklanır, sunucularımıza gönderilmez." },
     { Icon: MapPin, title: "Veriler Türkiye'de", body: "Eczane hesabınız, reçete ve analiz kayıtlarınız Türkiye'deki sunucularda saklanır." },
     { Icon: MessageCircle, title: "WhatsApp ve e-posta desteği", body: "Sorunuz olduğunda destek ekibimize WhatsApp veya e-postayla ulaşın." },
   ];
